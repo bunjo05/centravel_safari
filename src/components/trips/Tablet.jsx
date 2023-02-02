@@ -1,0 +1,161 @@
+import React, { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import Species from "../Species";
+import { BiRightArrowAlt } from "react-icons/bi";
+import { FaArrowAltCircleRight } from "react-icons/fa";
+import TripsData from "../TripsData";
+
+const Tablet = () => {
+  const routeParams = useParams();
+  const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
+
+  const [ActiveSelect, setActiveSelect] = useState("itinerarySelect");
+  const getActiveSelect = (id) => {
+    if (id === ActiveSelect) {
+      return "bg-[#fff] shadow-md rounded-md py-[50px]";
+    } else {
+      return "hidden";
+    }
+  };
+
+  const [ActiveButtonId, setActiveButtonId] = useState();
+
+  const getActiveButton = (id) => {
+    if (id === ActiveButtonId) {
+      return "Active";
+    } else {
+      return;
+    }
+  };
+
+  const ItinerarySelect = () => {
+    setActiveSelect("itinerary");
+    setActiveButtonId("itinerary");
+  };
+
+  const IncludesSelect = () => {
+    setActiveSelect("includes");
+    setActiveButtonId("includes");
+  };
+
+  const ExcludesSelect = () => {
+    setActiveSelect("excludes");
+    setActiveButtonId("excludes");
+  };
+
+  const AdviseSelect = () => {
+    setActiveSelect("advise");
+    setActiveButtonId("advise");
+  };
+
+  const SpecieSelect = () => {
+    setActiveSelect("species");
+    setActiveButtonId("species");
+  };
+
+  return (
+    <div className="flex gap-5">
+      <div>
+        <div className="px-[20px] py-[15px] rounded-md flex flex-col justify-between bg-[#f3f3]">
+          <button
+            onClick={ItinerarySelect}
+            className={"px-[7px] py-[5px] " + getActiveButton("itinerary")}
+          >
+            Itinerary
+          </button>
+          <button
+            onClick={IncludesSelect}
+            className={"px-[7px] py-[5px] " + getActiveButton("includes")}
+          >
+            Includes
+          </button>
+          <button
+            onClick={ExcludesSelect}
+            className={"px-[7px] py-[5px] " + getActiveButton("excludes")}
+          >
+            Excludes
+          </button>
+          <button
+            onClick={AdviseSelect}
+            className={"px-[7px] py-[5px] " + getActiveButton("advise")}
+          >
+            Advise
+          </button>
+          <button
+            onClick={SpecieSelect}
+            className={"px-[7px] py-[5px] " + getActiveButton("species")}
+          >
+            Species
+          </button>
+        </div>
+      </div>
+
+      <div className="">
+        <div className={"px-[10px] py-[15px] " + getActiveSelect("itinerary")}>
+          {trip.TripItinerary.map((values) => {
+            return (
+              <ul className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3">
+                <FaArrowAltCircleRight className="" />
+                <li>{values}</li>
+              </ul>
+            );
+          })}
+        </div>
+        <div className={"px-[7px] py-[15px] " + getActiveSelect("includes")}>
+          {trip.Tripincludes.map((values) => {
+            return (
+              <ul className="flex items-center gap-3">
+                <FaArrowAltCircleRight />
+                <li>{values}</li>
+              </ul>
+            );
+          })}
+        </div>
+        <div className={"px-[7px] py-[15px] " + getActiveSelect("excludes")}>
+          {trip.Tripexcludes.map((values) => {
+            return (
+              <ul className="flex items-center gap-3">
+                <FaArrowAltCircleRight />
+                <li>{values}</li>
+              </ul>
+            );
+          })}
+        </div>
+        <div className={"px-[7px] py-[15px] " + getActiveSelect("advise")}>
+          {trip.TripAdvise.map((values) => {
+            return (
+              <ul className="flex items-center gap-3 text-[15px] border-b-[1px] border-b-slate-600 py-[10px]">
+                <FaArrowAltCircleRight />
+                <li>{values}</li>
+              </ul>
+            );
+          })}
+        </div>
+        <div className={"px-[7px] py-[15px] " + getActiveSelect("species")}>
+          {trip.species.map((values) => {
+            return (
+              <div className="flex items-center gap-3">
+                <FaArrowAltCircleRight />
+                <p>{values}</p>
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-1">
+            {/* <BiRightArrowAlt className="text-[30px]" /> */}
+            <p>View all species and details about them - </p>
+
+            <Link
+              className="text-[#F3A800] underline hover:text-[#824026]"
+              to="/species"
+            >
+              {" "}
+              click here
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Tablet;
