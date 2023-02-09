@@ -97,13 +97,13 @@ const Navbar = () => {
         <li className="py-6 text-4xl">
           <NavLink to="/About">About</NavLink>
         </li>
+        <li className="py-6 text-4xl">
+          <NavLink to="/trips">Trips</NavLink>
+        </li>
 
         <li className="py-6 text-4xl">
           <NavLink to="/contact">Contact</NavLink>
         </li>
-        {/* <button className="bg-[#F3A800] text-[#000] p-1 pr-2 pl-2 hover:text-[#fff] rounded-lg">
-          Book Now
-        </button> */}
       </ul>
     </div>
   );

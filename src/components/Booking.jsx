@@ -1,17 +1,85 @@
-import React from "react";
+import React, { useState } from "react";
 import TripsData from "./TripsData";
 import { useParams } from "react-router-dom";
+import { FaArrowAltCircleRight } from "react-icons/fa";
 
 const Booking = () => {
   const routeParams = useParams();
   const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
+  const [defaultPrice, setDefaultPrice] = useState(trip.Solo);
+
+  let [individuals, setIndividuals] = useState("");
+  const [error, setError] = useState("");
+
+  const getNumberOfTravellers = (event) => {
+    if (individuals >= 1) {
+      setDefaultPrice(parseInt(trip.Solo) * parseInt(++individuals));
+    } else {
+      setError("Number should be more than 6");
+    }
+    // const value = event.target.value;
+    setIndividuals(event.target.value);
+    if (individuals <= 1) {
+      setError("Number should be more than 1");
+    } else {
+      setError("");
+    }
+  };
+
+  // const groupPrice = () => {
+  //   parseInt(trip.Solo) * parseInt(individuals)
+  // }
+
+  // const IncreaseNumber = () => {
+  //   setDefaultPrice(parseInt(trip.Solo) * parseInt(individuals));
+  //   // setDefaultPrice(console.log(parseInt(trip.Solo) * parseInt(individuals)));
+  //   // setActiveRadio("GroupSelection");
+  //   // setActiveRadioId("GroupSelection");
+  // };
+
+  const GroupSelect = () => {
+    // setDefaultPrice(parseInt(trip.Solo) * parseInt(individuals));
+    // setDefaultPrice(console.log(parseInt(trip.Solo) * parseInt(individuals)));
+    setActiveRadio("GroupSelection");
+    setActiveRadioId("GroupSelection");
+  };
+  const SoloSelect = () => {
+    setDefaultPrice(trip.Solo);
+    setActiveRadio("solo");
+    setActiveRadioId("solo");
+  };
+  const CoupleSelect = () => {
+    setDefaultPrice(trip.Couple);
+    setActiveRadio("couple");
+    setActiveRadioId("couple");
+  };
+
+  const [ActiveRadio, setActiveRadio] = useState("GroupSelect");
+  const getRadioSelect = (id) => {
+    if (id === ActiveRadio) {
+      return "grid grid-auto-fit gap-2";
+    } else {
+      return "hidden";
+    }
+  };
+
+  const [ActiveRadioId, setActiveRadioId] = useState();
+
+  const getActiveRadio = (id) => {
+    if (id === ActiveRadioId) {
+      return "Active";
+    } else {
+      return;
+    }
+  };
+
   return (
-    <div className="grid grid-auto-fit gap-10 py-[30px] pt-[100px]">
-      <div className="my-[10px] mx-[10px] shadow-lg flex flex-col items-center py-[10px] rounded-lg">
+    <div className="md:flex justify-evenly pt-[100px]">
+      <div className="my-[10px]  px-[10px] mx-[10px] shadow-lg flex flex-col items-center py-[10px] rounded-lg">
         <div className="flex my-[20px] m-2 p-2 gap-5 items-center  rounded-lg shadow-md">
           <img
-            className="w-[150px] mx-[2px] rounded-lg"
+            className="w-[190px] mx-[2px] rounded-lg"
             src={trip.image}
             alt=""
           />
@@ -20,21 +88,40 @@ const Booking = () => {
               {trip.TripName}
             </h2>
             <p>{trip.Description}</p>
+            <div className="flex items-center gap-2 text-[#824026]">
+              <p>Starting from </p>
+              <p className="font-bold underline text-[20px]">{trip.minPrice}</p>
+            </div>
           </div>
         </div>
 
-        <div className="flex gap-7 px-[10px]">
-          <div>
+        <div className="md:flex justify-evenly py-[20px] gap-20">
+          <div className="flex md:pb-0 pb-10 flex-col gap-2">
             <p className="font-bold">BOOKING FEE INCLUDES</p>
-            <p>{trip.Tripincludes}</p>
+            {trip.Tripincludes.map((values) => {
+              return (
+                <ul className="flex gap-2">
+                  <FaArrowAltCircleRight />
+                  <li>{values}</li>
+                </ul>
+              );
+            })}
           </div>
-          <div>
+
+          <div className="flex flex-col gap-2">
             <p className="font-bold"> BOOKING FEE EXCLUDES</p>
-            <p>{trip.Tripexcludes}</p>
+            {trip.Tripexcludes.map((values) => {
+              return (
+                <ul className="flex gap-2">
+                  <FaArrowAltCircleRight />
+                  <li>{values}</li>
+                </ul>
+              );
+            })}
           </div>
         </div>
       </div>
-      <form className="px-[30px] py-[20px] pt-[30px] mt-[20px] bg-[#fff] shadow-[#c3c3c3] shadow-md rounded-lg ">
+      <form className="px-[30px] w-full md:w-1/2 py-[20px] pt-[30px] mb-[10px] mt-[20px] bg-[#fff] shadow-[#c3c3c3] shadow-md rounded-lg ">
         <h2 className="text-[25px] text-center font-bold border-b-[2px] border-b-[#824026] mb-[30px]">
           Booking Form
         </h2>
@@ -80,24 +167,98 @@ const Booking = () => {
               placeholder="Phone Number with country code"
             />
           </div>
-          <div className="grid grid-auto-fit gap-2">
-            <label htmlFor="Sdate">Start Date</label>
-            <input type="date" name="Sdate" id="Sdate" />
-          </div>
-          <div className="grid grid-auto-fit gap-2">
-            <label htmlFor="Edate">End Date</label>
-            <input type="date" name="Edate" id="Edate" />
+          <div className="flex">
+            <div className="grid grid-auto-fit gap-2">
+              <label htmlFor="Sdate">Start Date</label>
+              <input className="w-1/2" type="date" name="Sdate" id="Sdate" />
+            </div>
+            <div className="grid grid-auto-fit gap-2">
+              <label htmlFor="Edate">End Date</label>
+              <input className="w-1/2" type="date" name="Edate" id="Edate" />
+            </div>
           </div>
 
-          <div className="grid grid-auto-fit gap-2">
+          <div className="flex flex-col gap-2">
             <label htmlFor="nTraveller">Travellers</label>
-            <input
-              className="border-b-[1px] border-b-[#000] outline-none h-[30px] px-[5px]"
-              type="number"
-              name="nTraveller"
-              id="nTraveller"
-              placeholder="Number of Travellers"
-            />
+            <div>
+              <div className="flex justify-evenly">
+                <div className="form-check">
+                  <input
+                    onClick={SoloSelect}
+                    defaultChecked={true}
+                    className={
+                      " form-check-input appearance-none rounded-full h-4 w-4 border-2 border-gray-300 bg-white checked:bg-[#824026] checked:border-gray-300 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer " +
+                      getActiveRadio("solo")
+                    }
+                    type="radio"
+                    name="flexRadioDefault"
+                    id="SoloRadio"
+                  />
+                  <label
+                    className="form-check-label inline-block text-gray-800"
+                    htmlFor="SoloRadio"
+                  >
+                    Solo
+                  </label>
+                </div>
+                <div className="form-check">
+                  <input
+                    onClick={CoupleSelect}
+                    className={
+                      "form-check-input appearance-none rounded-full h-4 w-4 border-2 border-gray-300 bg-white checked:bg-[#824026] checked:border-gray-300 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer " +
+                      getActiveRadio("couple")
+                    }
+                    type="radio"
+                    name="flexRadioDefault"
+                    id="CoupleRadio"
+                    defaultChecked
+                  />
+                  <label
+                    className="form-check-label inline-block text-gray-800"
+                    htmlFor="CoupleRadio"
+                  >
+                    Couple
+                  </label>
+                </div>
+                <div className={"form-check "}>
+                  <input
+                    // onChange={IncreaseNumber}
+                    onClick={GroupSelect}
+                    className={
+                      "form-check-input appearance-none rounded-full h-4 w-4 border-2 border-gray-300 bg-white checked:bg-[#824026] checked:border-gray-300 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer " +
+                      getActiveRadio("GroupSelection")
+                    }
+                    type="radio"
+                    name="flexRadioDefault"
+                    id="GroupRadio"
+                    defaultChecked
+                  />
+                  <label
+                    className="form-check-label inline-block text-gray-800"
+                    htmlFor="GroupRadio"
+                  >
+                    Group
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div
+              className={
+                "grid grid-auto-fit gap-2 " + getRadioSelect("GroupSelection")
+              }
+            >
+              <label htmlFor="individuals">Number of Travellers</label>
+              <input
+                type="number"
+                onChange={getNumberOfTravellers}
+                className="border-b-[1px] border-b-[#000] outline-none h-[30px] px-[5px]"
+                name="individuals"
+                id="individuals"
+                value={individuals}
+                placeholder="Number of Travellers"
+              />
+              <p className="error text-[#f00] text-[12px]">{error && error}</p>
+            </div>
           </div>
           <div className="grid grid-auto-fit gap-2">
             <label htmlFor="country">Country</label>
@@ -121,8 +282,8 @@ const Booking = () => {
             rows="4"
           />
         </div>
-        <button className="w-full my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center">
-          Submit Booking
+        <button className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center">
+          {`Submit Booking $${defaultPrice}`}
         </button>
       </form>
     </div>
