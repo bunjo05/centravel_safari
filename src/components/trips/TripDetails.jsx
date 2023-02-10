@@ -56,7 +56,7 @@ const TripDetails = () => {
       </div>
       {/* Icons Section Ends */}
       <div
-        className="md:flex flex-col gap-5 sm:mx-[30px] md:mx-[50px] pb-[30px]"
+        className="grid grid-auto-fit gap-5 sm:mx-[30px] md:mx-[50px] pb-[30px]"
         key={trip.id}
       >
         <div>

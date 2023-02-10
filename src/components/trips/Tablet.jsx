@@ -95,7 +95,9 @@ const Tablet = () => {
           {trip.TripItinerary.map((values) => {
             return (
               <ul className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3">
-                <FaArrowAltCircleRight className="" />
+                <li className="text-[20px]">
+                  <FaArrowAltCircleRight />
+                </li>
                 <li>{values}</li>
               </ul>
             );
@@ -105,7 +107,9 @@ const Tablet = () => {
           {trip.Tripincludes.map((values) => {
             return (
               <ul className="flex items-center gap-3">
-                <FaArrowAltCircleRight />
+                <li className="text-[20px]">
+                  <FaArrowAltCircleRight />
+                </li>
                 <li>{values}</li>
               </ul>
             );
@@ -115,7 +119,9 @@ const Tablet = () => {
           {trip.Tripexcludes.map((values) => {
             return (
               <ul className="flex items-center gap-3">
-                <FaArrowAltCircleRight />
+                <li className="text-[20px]">
+                  <FaArrowAltCircleRight />
+                </li>
                 <li>{values}</li>
               </ul>
             );
@@ -124,8 +130,10 @@ const Tablet = () => {
         <div className={"px-[7px] py-[15px] " + getActiveSelect("advise")}>
           {trip.TripAdvise.map((values) => {
             return (
-              <ul className="flex items-center gap-3 text-[15px] border-b-[1px] border-b-slate-600 py-[10px]">
-                <FaArrowAltCircleRight />
+              <ul className="flex items-center gap-10 text-[15px] border-b-[1px] border-b-slate-600 py-[10px]">
+                <li className="text-[20px]">
+                  <FaArrowAltCircleRight />
+                </li>
                 <li>{values}</li>
               </ul>
             );

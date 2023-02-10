@@ -7,6 +7,11 @@ const Booking = () => {
   const routeParams = useParams();
   const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
+  const handleSubmission = (event) => {
+    event.preventDefault();
+    console.log(defaultPrice);
+  };
+
   const [defaultPrice, setDefaultPrice] = useState(trip.Solo);
 
   let [individuals, setIndividuals] = useState("");
@@ -16,34 +21,59 @@ const Booking = () => {
     if (individuals >= 1) {
       setDefaultPrice(parseInt(trip.Solo) * parseInt(++individuals));
     } else {
-      setError("Number should be more than 6");
+      setDefaultPrice(trip.Solo);
     }
-    // const value = event.target.value;
+
     setIndividuals(event.target.value);
     if (individuals <= 1) {
-      setError("Number should be more than 1");
+      setError("Number should be more than 2");
     } else {
       setError("");
     }
   };
 
-  // const groupPrice = () => {
-  //   parseInt(trip.Solo) * parseInt(individuals)
-  // }
+  const [ActiveDaysRadio, setActiveDaysRadio] = useState("DaysSelect");
 
-  // const IncreaseNumber = () => {
-  //   setDefaultPrice(parseInt(trip.Solo) * parseInt(individuals));
-  //   // setDefaultPrice(console.log(parseInt(trip.Solo) * parseInt(individuals)));
-  //   // setActiveRadio("GroupSelection");
-  //   // setActiveRadioId("GroupSelection");
-  // };
-
-  const GroupSelect = () => {
-    // setDefaultPrice(parseInt(trip.Solo) * parseInt(individuals));
-    // setDefaultPrice(console.log(parseInt(trip.Solo) * parseInt(individuals)));
-    setActiveRadio("GroupSelection");
-    setActiveRadioId("GroupSelection");
+  const getActiveDaysRadioSelect = (id) => {
+    if (id === ActiveDaysRadio) {
+      return "grid grid-auto-fit gap-2";
+    } else {
+      return "hidden";
+    }
   };
+
+  const [ActiveDaysRadioId, setActiveDaysRadioId] = useState();
+  const getActiveDaysRadio = (id) => {
+    if (id === ActiveDaysRadioId) {
+      return "Active";
+    } else {
+      return;
+    }
+  };
+
+  const DaysSelect = () => {
+    setActiveDaysRadio("defaultDays");
+    setActiveDaysRadioId("defaultDays");
+  };
+
+  const MoreDaysSelect = () => {
+    setActiveDaysRadio("moreDays");
+    setActiveDaysRadioId("moreDays");
+  };
+
+  let [days, setDays] = useState("");
+
+  const getNumberOfDays = (event) => {
+    setDays(event.target.value);
+
+    if (days >= 3) {
+      console.log(`You have selected ${days}`);
+    } else {
+    }
+  };
+
+  // console.log(days);
+
   const SoloSelect = () => {
     setDefaultPrice(trip.Solo);
     setActiveRadio("solo");
@@ -55,7 +85,12 @@ const Booking = () => {
     setActiveRadioId("couple");
   };
 
-  const [ActiveRadio, setActiveRadio] = useState("GroupSelect");
+  const GroupSelect = () => {
+    setActiveRadio("GroupSelection");
+    setActiveRadioId("GroupSelection");
+  };
+
+  const [ActiveRadio, setActiveRadio] = useState("SoloSelect");
   const getRadioSelect = (id) => {
     if (id === ActiveRadio) {
       return "grid grid-auto-fit gap-2";
@@ -65,7 +100,6 @@ const Booking = () => {
   };
 
   const [ActiveRadioId, setActiveRadioId] = useState();
-
   const getActiveRadio = (id) => {
     if (id === ActiveRadioId) {
       return "Active";
@@ -121,7 +155,10 @@ const Booking = () => {
           </div>
         </div>
       </div>
-      <form className="px-[30px] w-full md:w-1/2 py-[20px] pt-[30px] mb-[10px] mt-[20px] bg-[#fff] shadow-[#c3c3c3] shadow-md rounded-lg ">
+      <form
+        onSubmit={handleSubmission}
+        className="px-[30px] w-full md:w-1/2 py-[20px] pt-[30px] mb-[10px] mt-[20px] bg-[#fff] shadow-[#c3c3c3] shadow-md rounded-lg "
+      >
         <h2 className="text-[25px] text-center font-bold border-b-[2px] border-b-[#824026] mb-[30px]">
           Booking Form
         </h2>
@@ -167,15 +204,46 @@ const Booking = () => {
               placeholder="Phone Number with country code"
             />
           </div>
-          <div className="flex">
+          <div className="flex items-center">
             <div className="grid grid-auto-fit gap-2">
-              <label htmlFor="Sdate">Start Date</label>
+              <label htmlFor="Sdate">Travel Date</label>
               <input className="w-1/2" type="date" name="Sdate" id="Sdate" />
             </div>
-            <div className="grid grid-auto-fit gap-2">
-              <label htmlFor="Edate">End Date</label>
-              <input className="w-1/2" type="date" name="Edate" id="Edate" />
+            <div className="form-check">
+              <div className="flex gap-3">
+                <input
+                  defaultChecked={true}
+                  type="radio"
+                  name="DayDefaultRadio"
+                  id="defaultDaysRadio"
+                  onClick={DaysSelect}
+                  className={"font-bold " + getActiveDaysRadio("defaultDays")}
+                />
+                <label htmlFor="defaultDaysRadio">3 Days Safari</label>
+              </div>
+              <div className="flex gap-3">
+                <input
+                  type="radio"
+                  name="DayDefaultRadio"
+                  id="moreDaysRadio"
+                  onClick={MoreDaysSelect}
+                />
+                <label htmlFor="moreDaysRadio">Custom Days</label>
+              </div>
             </div>
+          </div>
+          <div className={" " + getActiveDaysRadioSelect("moreDays")}>
+            <label htmlFor="days">Number of Days</label>
+
+            <input
+              type="number"
+              className="border-b-[1px] border-b-[#000] outline-none h-[30px] px-[5px] "
+              onChange={getNumberOfDays}
+              name="days"
+              id="days"
+              value={days}
+              placeholder="Number of Days"
+            />
           </div>
 
           <div className="flex flex-col gap-2">
@@ -211,7 +279,6 @@ const Booking = () => {
                     type="radio"
                     name="flexRadioDefault"
                     id="CoupleRadio"
-                    defaultChecked
                   />
                   <label
                     className="form-check-label inline-block text-gray-800"
@@ -222,7 +289,6 @@ const Booking = () => {
                 </div>
                 <div className={"form-check "}>
                   <input
-                    // onChange={IncreaseNumber}
                     onClick={GroupSelect}
                     className={
                       "form-check-input appearance-none rounded-full h-4 w-4 border-2 border-gray-300 bg-white checked:bg-[#824026] checked:border-gray-300 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer " +
@@ -231,7 +297,6 @@ const Booking = () => {
                     type="radio"
                     name="flexRadioDefault"
                     id="GroupRadio"
-                    defaultChecked
                   />
                   <label
                     className="form-check-label inline-block text-gray-800"
@@ -282,7 +347,10 @@ const Booking = () => {
             rows="4"
           />
         </div>
-        <button className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center">
+        <button
+          type="submit"
+          className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center"
+        >
           {`Submit Booking $${defaultPrice}`}
         </button>
       </form>
