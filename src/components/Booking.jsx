@@ -14,23 +14,48 @@ const Booking = () => {
 
   const [defaultPrice, setDefaultPrice] = useState(trip.Solo);
 
-  let [individuals, setIndividuals] = useState("");
-  const [error, setError] = useState("");
+  // let [individuals, setIndividuals] = useState("");
+  // const [error, setError] = useState("");
 
-  const getNumberOfTravellers = (event) => {
-    if (individuals >= 1) {
-      setDefaultPrice(parseInt(trip.Solo) * parseInt(++individuals));
-    } else {
-      setDefaultPrice(trip.Solo);
-    }
+  // const getNumberOfTravellers = (event) => {
+  //   if (individuals >= 1) {
+  //     setDefaultPrice(parseInt(defaultPrice) * parseInt(++individuals));
+  //   } else {
+  //     setDefaultPrice(trip.Solo);
+  //   }
 
-    setIndividuals(event.target.value);
-    if (individuals <= 1) {
-      setError("Number should be more than 2");
-    } else {
-      setError("");
-    }
+  //   setIndividuals(event.target.value);
+  //   if (individuals <= 1) {
+  //     setError("Number should be more than 2");
+  //   } else {
+  //     setError("");
+  //   }
+  // };
+
+  const [counter, setCounter] = useState(2);
+
+  let incrementCounter = () => {
+    setCounter(counter + 1);
   };
+  if (counter >= 2) {
+    incrementCounter = () =>
+      setDefaultPrice(parseInt(defaultPrice) * parseInt(counter));
+  } else {
+  }
+
+  let decrementCounter = () => {
+    setCounter(counter - 1);
+  };
+  if (counter <= 2) {
+    decrementCounter = () => {
+      setDefaultPrice(parseInt(defaultPrice) / parseInt(counter));
+    };
+  } else {
+    setDefaultPrice(parseInt(trip.Solo));
+  }
+  if (counter <= 1) {
+    decrementCounter = () => setCounter(2);
+  }
 
   const [ActiveDaysRadio, setActiveDaysRadio] = useState("DaysSelect");
 
@@ -63,16 +88,17 @@ const Booking = () => {
 
   let [days, setDays] = useState("");
 
+  // let [amount, setAmount] = useState("");
+
   const getNumberOfDays = (event) => {
     setDays(event.target.value);
 
     if (days >= 3) {
-      console.log(`You have selected ${days}`);
+      setDays(parseInt(++days) * 100);
     } else {
     }
   };
-
-  // console.log(days);
+  console.log(days);
 
   const SoloSelect = () => {
     setDefaultPrice(trip.Solo);
@@ -209,7 +235,7 @@ const Booking = () => {
               <label htmlFor="Sdate">Travel Date</label>
               <input className="w-1/2" type="date" name="Sdate" id="Sdate" />
             </div>
-            <div className="form-check">
+            {/* <div className="form-check">
               <div className="flex gap-3">
                 <input
                   defaultChecked={true}
@@ -230,9 +256,9 @@ const Booking = () => {
                 />
                 <label htmlFor="moreDaysRadio">Custom Days</label>
               </div>
-            </div>
+            </div> */}
           </div>
-          <div className={" " + getActiveDaysRadioSelect("moreDays")}>
+          {/* <div className={" " + getActiveDaysRadioSelect("moreDays")}>
             <label htmlFor="days">Number of Days</label>
 
             <input
@@ -244,7 +270,7 @@ const Booking = () => {
               value={days}
               placeholder="Number of Days"
             />
-          </div>
+          </div> */}
 
           <div className="flex flex-col gap-2">
             <label htmlFor="nTraveller">Travellers</label>
@@ -307,7 +333,14 @@ const Booking = () => {
                 </div>
               </div>
             </div>
-            <div
+
+            <div className={"flex gap-2 " + getRadioSelect("GroupSelection")}>
+              <button onClick={incrementCounter}> + </button>
+              <p className="text-center font-bold">{counter}</p>
+              <button onClick={decrementCounter}> - </button>
+            </div>
+
+            {/* <div
               className={
                 "grid grid-auto-fit gap-2 " + getRadioSelect("GroupSelection")
               }
@@ -323,7 +356,7 @@ const Booking = () => {
                 placeholder="Number of Travellers"
               />
               <p className="error text-[#f00] text-[12px]">{error && error}</p>
-            </div>
+            </div> */}
           </div>
           <div className="grid grid-auto-fit gap-2">
             <label htmlFor="country">Country</label>
@@ -347,11 +380,12 @@ const Booking = () => {
             rows="4"
           />
         </div>
+
         <button
           type="submit"
           className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center"
         >
-          {`Submit Booking $${defaultPrice}`}
+          {`Submit Booking $ ${defaultPrice}`}
         </button>
       </form>
     </div>

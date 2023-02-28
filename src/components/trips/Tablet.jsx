@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Species from "../Species";
-import { BiRightArrowAlt } from "react-icons/bi";
 import { FaArrowAltCircleRight } from "react-icons/fa";
 import TripsData from "../TripsData";
 
@@ -9,7 +7,7 @@ const Tablet = () => {
   const routeParams = useParams();
   const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
-  const [ActiveSelect, setActiveSelect] = useState("itinerarySelect");
+  const [ActiveSelect, setActiveSelect] = useState("itinerary");
   const getActiveSelect = (id) => {
     if (id === ActiveSelect) {
       return "bg-[#fff] shadow-md rounded-md py-[50px]";
@@ -18,7 +16,7 @@ const Tablet = () => {
     }
   };
 
-  const [ActiveButtonId, setActiveButtonId] = useState();
+  const [ActiveButtonId, setActiveButtonId] = useState("itinerary");
 
   const getActiveButton = (id) => {
     if (id === ActiveButtonId) {
@@ -90,7 +88,7 @@ const Tablet = () => {
         </div>
       </div>
 
-      <div className="">
+      <div>
         <div className={"px-[10px] py-[15px] " + getActiveSelect("itinerary")}>
           {trip.TripItinerary.map((values) => {
             return (

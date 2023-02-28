@@ -2,6 +2,7 @@ import React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import TripsData from "../TripsData";
+
 import TrendingData from "./TrendingData";
 import DividerImage from "../../assets/divider.png";
 
@@ -9,7 +10,7 @@ const Trending = () => {
   const [data] = useState(TrendingData);
 
   return (
-    <div className="bg-[#fff] py-[130px] pb-[40px]">
+    <div className="bg-[#fff] py-[40px]">
       <div className="gap-2 mx-[20px] grid justify-center  text-center">
         <h2 className="text-[30px] font-bold ml-[50px]">Our Trips</h2>
         <img

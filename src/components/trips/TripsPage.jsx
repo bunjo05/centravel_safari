@@ -1,16 +1,8 @@
 import React, { useState } from "react";
 import TripsData from "../TripsData";
-import Pagination from "./Pagination";
 
 const TripsPage = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [postPerPage, setPostsPerPage] = useState(8);
-
-  const lastPostIndex = currentPage * postPerPage;
-  const firstPostIndex = lastPostIndex - postPerPage;
-  const currentPosts = TripsData.slice(firstPostIndex, lastPostIndex);
-
-  const [data, setData] = useState(currentPosts);
+  const [data, setData] = useState(TripsData);
 
   const filterResult = (locationItem) => {
     let result = TripsData;
@@ -112,8 +104,8 @@ const TripsPage = () => {
         </select>
       </div>
       <div>
-        <div className=" items-center grid grid-auto-fit gap-10 mx-[20px] my-[20px] px-[10px] py-[20px]">
-          {currentPosts.map((values) => {
+        <div className=" items-center grid grid-auto-fit gap-6 mx-[20px] my-[20px] px-[10px] py-[20px]">
+          {data.map((values) => {
             const {
               id,
               image,
@@ -131,7 +123,7 @@ const TripsPage = () => {
             } = values;
             return (
               <div className=" md:w-[300px]">
-                <div className="">
+                <div>
                   <div
                     className=" hover:shadow-md hover:shadow-[#F3A800] font-sans rounded"
                     key={id}
@@ -144,7 +136,7 @@ const TripsPage = () => {
                       />
 
                       <div className="flex justify-between pl-[10px] pr-[10px]">
-                        <p className="text-[14px] mt-[2px] bg-[#F3A800] rounded-full px-[5px] hover:text-[#FFF] cursor-pointer">
+                        <p className="text-[14px] mt-[2px] border-b-[3px] border-b-[#F3A800] border-t-[1px] border-t-[#F3A800] rounded-md font-bold px-[5px] cursor-pointer">
                           {location}
                         </p>
                         <div className="flex">
@@ -175,7 +167,7 @@ const TripsPage = () => {
                           {minPrice} - {maxPrice}
                         </p>
                       </div>
-                      <div className=" px-[5px] flex justify-between mx-[5px] mb-[10px]">
+                      <div className=" px-[5px] pb-[10px] flex justify-between mx-[5px] mb-[10px]">
                         <button className="hover:text-[#F3A800]">
                           {MoreDetailsButton}
                         </button>
@@ -190,11 +182,6 @@ const TripsPage = () => {
             );
           })}
         </div>
-        <Pagination
-          totalPosts={TripsData.length}
-          postsPerPage={postPerPage}
-          setCurrentPage={setCurrentPage}
-        />
       </div>
     </div>
   );

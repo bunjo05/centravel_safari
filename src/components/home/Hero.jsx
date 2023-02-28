@@ -5,8 +5,15 @@ import videoBg from "../../assets/running zebras.mp4";
 const Hero = () => {
   return (
     <div className="text-white main flex justify-center items-center pt-[120px]">
-      <video src={videoBg} autoPlay loop muted playsInline />
-      <div className="content max-w-[800px] mx-auto flex justify-center z-5 text-center">
+      <video
+        className="h-screen"
+        src={videoBg}
+        autoPlay
+        loop
+        muted
+        playsInline
+      />
+      <div className="content max-w-[800px] items-center mt-[100px] mx-auto flex justify-center z-5 text-center">
         <h1 className="text-[40px] font-bold md:py-6">
           Your Choice for all Safaris
         </h1>

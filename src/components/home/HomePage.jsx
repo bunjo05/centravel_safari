@@ -8,9 +8,9 @@ const HomePage = () => {
   return (
     <div>
       <Hero />
-      <Trending />
-      <WhyChooseUs />
       <MostPopular />
+      <WhyChooseUs />
+      <Trending />
     </div>
   );
 };

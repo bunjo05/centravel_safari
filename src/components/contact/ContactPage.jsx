@@ -3,27 +3,6 @@ import React from "react";
 const ContactPage = () => {
   return (
     <div className="pt-[150px] md:gap-10 grid grid-auto-fit">
-      <div className="px-[50px]">
-        <div className="flex justify-center">
-          <h2 className="text-[40px] flex justify-center font-bold">
-            Our Location
-          </h2>
-        </div>
-
-        <div className="flex gap-2 text-[18px]">
-          <p>Tel:</p>
-          <a className="font-bold" href="tel:+256755634165">
-            +256755634165
-          </a>
-        </div>
-        <div className="flex gap-2 text-[18px]">
-          <p>Email:</p>
-          <a className="font-bold" href="mailto:centravelsafaris@gmail.com">
-            centravelsafaris@gmail.com
-          </a>
-        </div>
-      </div>
-
       <div className="md:mx-[20px] w-full">
         <form
           action=""
@@ -32,7 +11,7 @@ const ContactPage = () => {
           <h2 className="text-[40px] items-center flex justify-center font-bold">
             Contact Us
           </h2>
-          {/* <div className="gap-20"> */}
+
           <div className="flex gap-[100px]">
             <label className="font-bold" htmlFor="names">
               Full Names:
