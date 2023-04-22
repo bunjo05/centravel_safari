@@ -1,11 +1,20 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import TripsData from "../TripsData";
 import Tablet from "./Tablet";
+import axios from "axios";
 
 const TripDetails = () => {
-  const routeParams = useParams();
-  const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
+  const [trip, setTrip] = useState([]);
+  // const routeParams = useParams();
+  useEffect(() => {
+    getTrip();
+  }, []);
+  const getTrip = async () => {
+    const response = await axios.get("http://localhost:5000/trips/:id");
+    setTrip(response.data);
+  };
+  // const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
   return (
     <div className=" pt-[100px]">
