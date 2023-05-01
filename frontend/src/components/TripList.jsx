@@ -32,7 +32,7 @@ const TripList = () => {
             <th>No</th>
             <th>Trip Name</th>
             <th>Price</th>
-            <th>Created By</th>
+            <th>Created on</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -42,8 +42,9 @@ const TripList = () => {
               <td>{index + 1}</td>
               <td>{trip.TripName}</td>
               <td>{trip.MinPrice}</td>
+              <td>{trip.ShortDescription}</td>
               {/* <td>{trip.user.name}</td> */}
-              <td>
+              <td className="flex gap-2">
                 <Link
                   to={`/trips/edit/${trip.uuid}`}
                   className="button is-small is-info"

@@ -8,13 +8,14 @@ import UserRoute from "./routes/UserRoute.js";
 import ProductRoute from "./routes/ProductRoute.js";
 import TripRoute from "./routes/TripRoute.js";
 import AuthRoute from "./routes/AuthRoute.js";
+
 dotenv.config();
 
 const app = express();
 
 app.use(express.json());
 
-// app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 
 const sessionStore = SequelizeStore(session.Store);
 
