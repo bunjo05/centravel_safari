@@ -6,7 +6,7 @@ import { useNavigate, useParams } from "react-router-dom";
 const FormEditTrip = () => {
   const [msg, setMsg] = useState("");
   const navigate = useNavigate();
-  const [TripImage, setTripImage] = useState("");
+  const [image, setTripImage] = useState("");
   const [TripName, setTripName] = useState("");
   const [Location, setLocation] = useState("");
   const [Site, setSite] = useState("");
@@ -31,7 +31,7 @@ const FormEditTrip = () => {
     const getTripById = async () => {
       try {
         const response = await axios.get(`http://localhost:5000/trips/${id}`);
-        setTripImage(response.data.TripName);
+        setTripImage(response.data.image);
         setTripName(response.data.TripName);
         setLocation(response.data.Location);
         setSite(response.data.Site);
@@ -46,7 +46,9 @@ const FormEditTrip = () => {
         setDescription(response.data.Description);
         setTripOverview(response.data.TripOverview);
         setMinAge(response.data.MinAge);
+        setMinPrice(response.data.MinPrice);
         setSoloPrice(response.data.SoloPrice);
+        setCouplePrice(response.data.CouplePrice);
         setShortDescription(response.data.ShortDescription);
       } catch (error) {
         if (error.response) {
@@ -62,7 +64,7 @@ const FormEditTrip = () => {
 
     try {
       await axios.patch(`http://localhost:5000/trips/${id}`, {
-        TripImage: TripImage,
+        image: image,
         TripName: TripName,
         Location: Location,
         Site: Site,
@@ -99,7 +101,7 @@ const FormEditTrip = () => {
       >
         <div className="mb-6">
           <div className="md:w-full gap-5 flex flex-col">
-            <input type="file" name="TripName" id="TripName" />
+            <input type="file" name="image" id="image" />
             <div class="relative">
               <input
                 className="appearance-none bg-transparent  border-b border-teal-500 py-2 w-full text-gray-700 mr-3 py-1 px-2 leading-tight focus:outline-none"
@@ -118,7 +120,6 @@ const FormEditTrip = () => {
             </div>
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Location"
               onChange={(e) => setLocation(e.target.value)}
               value={Location}
               type="text"
@@ -126,7 +127,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Days"
               onChange={(e) => setDays(e.target.value)}
               value={Days}
               type="number"
@@ -134,7 +134,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Suitable"
               onChange={(e) => setSuitable(e.target.value)}
               value={Suitable}
               type="text"
@@ -142,7 +141,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Site"
               onChange={(e) => setSite(e.target.value)}
               value={Site}
               type="text"
@@ -150,15 +148,13 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Rating"
               onChange={(e) => setRating(e.target.value)}
-              name={Rating}
+              value={Rating}
               type="number"
               placeholder="Please enter Trip Rating"
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="Species"
               onChange={(e) => setSpecies(e.target.value)}
               value={Species}
               type="text"
@@ -166,7 +162,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="TripAdvise"
               onChange={(e) => setTripAdvise(e.target.value)}
               value={TripAdvise}
               type="text"
@@ -174,7 +169,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="TripIncludes"
               onChange={(e) => setTripIncludes(e.target.value)}
               value={TripIncludes}
               type="text"
@@ -182,7 +176,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="TripExcludes"
               onChange={(e) => setTripExcludes(e.target.value)}
               value={TripExcludes}
               type="text"
@@ -192,7 +185,6 @@ const FormEditTrip = () => {
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
               value={TripItinerary}
               onChange={(e) => setTripItinerary(e.target.value)}
-              id="TripItinerary"
               type="text"
               placeholder="Please enter Trip Itinerary"
             />
@@ -200,7 +192,6 @@ const FormEditTrip = () => {
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
               value={Description}
               onChange={(e) => setDescription(e.target.value)}
-              id="Description"
               type="text"
               placeholder="Please enter Trip Description"
             />
@@ -208,7 +199,6 @@ const FormEditTrip = () => {
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
               value={TripOverview}
               onChange={(e) => setTripOverview(e.target.value)}
-              id="TripOverview"
               type="text"
               placeholder="Please enter Trip Overview"
             />
@@ -216,13 +206,11 @@ const FormEditTrip = () => {
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
               value={MinAge}
               onChange={(e) => setMinAge(e.target.value)}
-              id="MinAge"
               type="number"
               placeholder="Please enter minimum Age"
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="MinPrice"
               onChange={(e) => setMinPrice(e.target.value)}
               value={MinPrice}
               type="number"
@@ -230,7 +218,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="SoloPrice"
               onChange={(e) => setSoloPrice(e.target.value)}
               type="number"
               value={SoloPrice}
@@ -238,7 +225,6 @@ const FormEditTrip = () => {
             />
             <input
               className="bg-gray-200 appearance-none border-2 border-gray-200 rounded w-full py-2 px-4 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-              id="CouplePrice"
               onChange={(e) => setCouplePrice(e.target.value)}
               value={CouplePrice}
               type="number"

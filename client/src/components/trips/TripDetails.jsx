@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import TripsData from "../TripsData";
+// import TripsData from "../TripsData";
 import Tablet from "./Tablet";
 import axios from "axios";
 
 const TripDetails = () => {
+  const { id } = useParams();
   const [trip, setTrip] = useState([]);
-  // const routeParams = useParams();
+
   useEffect(() => {
-    getTrip();
-  }, []);
-  const getTrip = async () => {
-    const response = await axios.get("http://localhost:5000/trips/:id");
-    setTrip(response.data);
+    getTripsById();
+  }, [id]);
+
+  const getTripsById = async () => {
+    const trip = await axios.get(`http://localhost:5000/trips/${id}`);
+    setTrip(trip.data);
   };
   // const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
@@ -80,9 +82,7 @@ const TripDetails = () => {
           </div>
         </div>
       </div>
-      <div className="md:px-[70px] px-[20px] pb-[40px]">
-        <Tablet />
-      </div>
+      <div className="md:px-[70px] px-[20px] pb-[40px]">{/* <Tablet /> */}</div>
     </div>
   );
 };

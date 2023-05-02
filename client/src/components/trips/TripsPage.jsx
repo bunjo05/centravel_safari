@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import { AiFillStar } from "react-icons/ai";
 import { BsFillCalendarEventFill } from "react-icons/bs";
 
@@ -55,6 +56,7 @@ const TripsPage = () => {
               </p>
             </div>
             <div className=" px-[5px] pb-[10px] flex justify-between mx-[5px] mb-[10px]">
+              <Link to={`/details/${trip.uuid}`}>Details</Link>
               {/* <button className="hover:text-[#F3A800]">
               {MoreDetailsButton}
             </button> */}
