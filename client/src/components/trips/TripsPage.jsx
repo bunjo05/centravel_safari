@@ -38,9 +38,11 @@ const TripsPage = () => {
                 </i>
               </div>
             </div>
-            <h1 className="my-[5px] cursor-pointer font-bold text-[18px] hover:text-[#F3A800] mx-[10px]">
-              {trip.TripName}
-            </h1>
+            <Link to={`/details/${trip.uuid}`}>
+              <h1 className="my-[5px] cursor-pointer font-bold text-[18px] hover:text-[#F3A800] mx-[10px]">
+                {trip.TripName}
+              </h1>
+            </Link>
             <p className="border-b-[2px] border-[#F3A800] my-[5px] mx-[10px]">
               {trip.Description}
             </p>
@@ -49,7 +51,7 @@ const TripsPage = () => {
                 <i className="mt-[5px] mr-[5px] text-[#F3A800] cursor-pointer">
                   <BsFillCalendarEventFill />
                 </i>
-                <p className="hover:text-[#F3A800] cursor-pointer">{`From ${trip.Days} days`}</p>
+                <p>{`From ${trip.Days} days`}</p>
               </div>
               <p className="font-bold hover:text-[#F3A800] cursor-pointer ">
                 {`$ ${trip.MinPrice}`}
@@ -57,6 +59,7 @@ const TripsPage = () => {
             </div>
             <div className=" px-[5px] pb-[10px] flex justify-between mx-[5px] mb-[10px]">
               <Link to={`/details/${trip.uuid}`}>Details</Link>
+              <Link to={`/book/${trip.uuid}`}>Book Now</Link>
               {/* <button className="hover:text-[#F3A800]">
               {MoreDetailsButton}
             </button> */}

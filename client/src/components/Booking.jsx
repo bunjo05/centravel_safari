@@ -1,11 +1,24 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TripsData from "./TripsData";
 import { useParams } from "react-router-dom";
 import { FaArrowAltCircleRight } from "react-icons/fa";
+import axios from "axios";
 
 const Booking = () => {
-  const routeParams = useParams();
-  const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
+  const { id } = useParams();
+  const [trip, setTrip] = useState([]);
+
+  useEffect(() => {
+    getTripsById();
+  }, [id]);
+
+  const getTripsById = async () => {
+    const trip = await axios.get(`http://localhost:5000/trips/${id}`);
+    setTrip(trip.data);
+  };
+
+  // const routeParams = useParams();
+  // const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
   const handleSubmission = (event) => {
     event.preventDefault();
@@ -150,12 +163,12 @@ const Booking = () => {
             <p>{trip.Description}</p>
             <div className="flex items-center gap-2 text-[#824026]">
               <p>Starting from </p>
-              <p className="font-bold underline text-[20px]">{trip.minPrice}</p>
+              <p className="font-bold underline text-[20px]">{trip.MinPrice}</p>
             </div>
           </div>
         </div>
 
-        <div className="md:flex justify-evenly py-[20px] gap-20">
+        {/* <div className="md:flex justify-evenly py-[20px] gap-20">
           <div className="flex md:pb-0 pb-10 flex-col gap-2">
             <p className="font-bold">BOOKING FEE INCLUDES</p>
             {trip.Tripincludes.map((values) => {
@@ -179,7 +192,7 @@ const Booking = () => {
               );
             })}
           </div>
-        </div>
+        </div>*/}
       </div>
       <form
         onSubmit={handleSubmission}
