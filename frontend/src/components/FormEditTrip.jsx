@@ -99,6 +99,7 @@ const FormEditTrip = () => {
         // encType="multipart/form-data"
         className=" max-w-sm"
       >
+        <p className="has-text-centered">{msg}</p>
         <div className="mb-6">
           <div className="md:w-full gap-5 flex flex-col">
             <input type="file" name="image" id="image" />

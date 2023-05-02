@@ -73,6 +73,9 @@ export const getTripsById = async (req, res) => {
         "CouplePrice",
         "ShortDescription",
       ],
+      where: {
+        id: trip.id,
+      },
     });
 
     res.status(200).json(response);
