@@ -21,6 +21,10 @@ const Booking = () => {
         country: country,
         message: message,
         TripName: trip.TripName,
+        TripIncludes: trip.TripIncludes,
+        TripExcludes: trip.TripExcludes,
+        TripItinerary: trip.TripItinerary,
+        TripImage: trip.url,
       });
       navigate("/");
     } catch (error) {
@@ -32,7 +36,6 @@ const Booking = () => {
 
   const { id } = useParams();
   const [trip, setTrip] = useState([]);
-
   const [fName, setfName] = useState("");
   const [lName, setlName] = useState("");
   const [email, setEmail] = useState("");
@@ -40,14 +43,13 @@ const Booking = () => {
   const [sdate, setsdate] = useState("");
   const [country, setCountry] = useState("");
   const [message, setMessage] = useState("");
-  const [TripName, setTripName] = useState(trip.TripName);
   const [msg, setMsg] = useState("");
   const navigate = useNavigate;
-
-  // const [TouristAttraction, setTouristAttraction] = useState("");
+  const [SoloPrice] = useState(trip.SoloPrice);
 
   const [defaultPrice, setDefaultPrice] = useState(trip.SoloPrice);
-  // let defaultPrice = useState(trip.Days);
+
+  console.log(defaultPrice);
 
   useEffect(() => {
     getTripsById();
@@ -75,8 +77,6 @@ const Booking = () => {
   //     setError("");
   //   }
   // };
-
-  // console.log(TouristAttraction);
 
   const [counter, setCounter] = useState(2);
 
@@ -180,6 +180,7 @@ const Booking = () => {
 
   return (
     <div className="md:flex justify-evenly pt-[100px]" key={trip.uuid}>
+      {/* <p>{msg}</p> */}
       <div className="my-[10px]  px-[10px] mx-[10px] shadow-lg flex flex-col items-center py-[10px] rounded-lg">
         <div className="flex my-[20px] m-2 p-2 gap-5 items-center  rounded-lg shadow-md">
           <img
@@ -195,7 +196,7 @@ const Booking = () => {
             <div className="flex items-center gap-2 text-[#824026]">
               <p>Starting from </p>
               <p className="font-bold underline text-[20px]">
-                {trip.SoloPrice}
+                ${trip.SoloPrice}
               </p>
             </div>
           </div>
@@ -217,7 +218,7 @@ const Booking = () => {
         onSubmit={saveBooking}
         className="px-[30px] w-full md:w-1/2 py-[20px] pt-[30px] mb-[10px] mt-[20px] bg-[#fff] shadow-[#c3c3c3] shadow-md rounded-lg "
       >
-        <p>{msg}</p>
+        {/* <p>{msg}</p> */}
         <h2 className="text-[25px] text-center font-bold border-b-[2px] border-b-[#824026] mb-[30px]">
           Booking Form
         </h2>
@@ -432,9 +433,9 @@ const Booking = () => {
           type="submit"
           className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center"
         >
-          Book Now
+          {/* Book Now */}
           {/* {trip.SoloPrice * 2} */}
-          {/* {`Submit Booking $ ${defaultPrice}`} */}
+          {`Submit Booking $${defaultPrice}`}
         </button>
       </form>
     </div>

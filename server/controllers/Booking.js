@@ -25,8 +25,20 @@ export const getBookingById = async (req, res) => {
 };
 
 export const saveBooking = async (req, res) => {
-  const { fName, lName, email, pNumber, sdate, country, message, TripName } =
-    req.body;
+  const {
+    fName,
+    lName,
+    email,
+    pNumber,
+    sdate,
+    country,
+    message,
+    TripName,
+    TripIncludes,
+    TripExcludes,
+    TripItinerary,
+    TripImage,
+  } = req.body;
   try {
     await Booking.create({
       fName: fName,
@@ -37,6 +49,10 @@ export const saveBooking = async (req, res) => {
       country: country,
       message: message,
       TripName: TripName,
+      TripIncludes: TripIncludes,
+      TripExcludes: TripExcludes,
+      TripItinerary: TripItinerary,
+      TripImage: TripImage,
     });
     res.status(201).json({ msg: "Booking created Successfully" });
   } catch (error) {
@@ -52,10 +68,11 @@ export const updateBooking = async (req, res) => {
       },
     });
     if (!booking) return res.status(404).json({ msg: "Booking not found" });
-    const { fName, lName, email, pNumber, sdate, country, message } = req.body;
+    const { fName, lName, email, pNumber, sdate, country, message, TripName } =
+      req.body;
     if ((req, role === "admin")) {
       await Booking.update(
-        { fName, lName, email, pNumber, sdate, country, message },
+        { fName, lName, email, pNumber, sdate, country, message, TripName },
         {
           where: {
             id: booking.id,
@@ -66,7 +83,7 @@ export const updateBooking = async (req, res) => {
       if (req.userId !== booking.userId)
         return res.status(403).json({ msg: "Forbidden access" });
       await Booking.update(
-        { fName, lName, email, pNumber, sdate, country, message },
+        { fName, lName, email, pNumber, sdate, country, message, TripName },
         {
           where: {
             [Op.and]: [{ id: booking.id }, { userId: req.userId }],
@@ -84,11 +101,12 @@ export const deleteBooking = async (req, res) => {
   try {
     const booking = await Booking.findOne({
       where: {
-        uuid: req.params.id,
+        id: req.params.id,
       },
     });
     if (!booking) return res.status(404).json({ msg: "Booking not found" });
-    const { fName, lName, email, pNumber, sdate, country, message } = req.body;
+    const { fName, lName, email, pNumber, sdate, country, message, TripName } =
+      req.body;
     if (req.role === "admin") {
       await Booking.destroy({
         where: {

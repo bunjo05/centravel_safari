@@ -6,15 +6,26 @@ import { useSelector } from "react-redux";
 
 const Welcome = () => {
   const [trips, setTrips] = useState([]);
+  const [bookings, setBookings] = useState([]);
 
   useEffect(() => {
     getTrips();
+  }, []);
+
+  useEffect(() => {
+    getBookings();
   }, []);
 
   const getTrips = async () => {
     const response = await axios.get("http://localhost:5000/trips");
     setTrips(response.data);
   };
+
+  const getBookings = async () => {
+    const response = await axios.get("http://localhost:5000/bookings");
+    setBookings(response.data);
+  };
+
   const { user } = useSelector((state) => state.auth);
   return (
     <div className="bg-[#fff9] px-[20px] py-[20px] rounded-md my-[10px] h-screen mx-[5px]">
@@ -28,8 +39,8 @@ const Welcome = () => {
           <p>{trips.filter((trip) => trip).length}</p>
         </div>
         <div className="bg-[#3495] rounded-md px-[5px] py-[10px]">
-          <p>Confirmed Bookings</p>
-          <p>{trips.filter((trip) => trip).length}</p>
+          <p>Bookings</p>
+          <p>{bookings.filter((booking) => booking).length}</p>
         </div>
         <div className="bg-[#3495] rounded-md px-[5px] py-[10px]">
           <p>Pending Bookings</p>

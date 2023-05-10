@@ -46,11 +46,11 @@ const Sidebar = () => {
             <p className="menu-label">Bookings</p>
             <ul className="menu-list border-b-[#000] border-b-[1px]">
               <li>
-                <NavLink to={"/bookings"}>Confirmed Bookings</NavLink>
+                <NavLink to={"/bookings"}>Bookings</NavLink>
               </li>
-              <li>
+              {/* <li>
                 <NavLink to={"/users"}>Pending Bookings</NavLink>
-              </li>
+              </li> */}
             </ul>
           </div>
         )}

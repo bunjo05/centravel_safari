@@ -49,7 +49,7 @@ const BookingList = () => {
         </thead>
         <tbody>
           {bookings.map((booking, index) => (
-            <tr key={bookings.id}>
+            <tr key={booking.id}>
               <td>{index + 1}</td>
               <td>{booking.TripName}</td>
               <td>{`${booking.fName} ${booking.lName}`}</td>
@@ -60,7 +60,7 @@ const BookingList = () => {
               </td>
               <td className="flex gap-2">
                 <Link
-                  to={`/trips/edit/${booking.id}`}
+                  to={`/bookings/view/${booking.id}`}
                   className="button is-small is-info"
                 >
                   View

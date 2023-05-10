@@ -12,9 +12,8 @@ const router = express.Router();
 
 router.get("/bookings", verifyUser, getBookings);
 router.get("/bookings/:id", verifyUser, getBookingById);
-
 router.post("/bookings", saveBooking);
-router.patch("/bookings.:id", verifyUser, updateBooking);
+router.patch("/bookings/:id", verifyUser, updateBooking);
 router.delete("/bookings/:id", verifyUser, deleteBooking);
 
 export default router;
