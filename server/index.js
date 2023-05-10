@@ -1,24 +1,21 @@
 import express from "express";
-import cors from "cors";
 import session from "express-session";
-import dotenv from "dotenv";
-import db from "./config/Database.js";
+import FileUpload from "express-fileupload";
+import cors from "cors";
+import ProductRoute from "./routes/ProductRoute.js";
 import SequelizeStore from "connect-session-sequelize";
 import UserRoute from "./routes/UserRoute.js";
-import ProductRoute from "./routes/ProductRoute.js";
-import TripRoute from "./routes/TripRoute.js";
 import AuthRoute from "./routes/AuthRoute.js";
+import TripRoute from "./routes/TripRoute.js";
+import BookingRoute from "./routes/BookingRoute.js";
+import db from "./config/Database.js";
+import dotenv from "dotenv";
 
 dotenv.config();
 
 const app = express();
 
-app.use(express.json());
-
-app.use(express.urlencoded({ extended: true }));
-
 const sessionStore = SequelizeStore(session.Store);
-
 const store = new sessionStore({
   db: db,
 });
@@ -46,12 +43,14 @@ app.use(
   })
 );
 
-// app.use("/uploads", express.static("./uploads"));
-
+// app.usez(cors());
 app.use(express.json());
-app.use(UserRoute);
+app.use(FileUpload());
+app.use(express.static("public"));
 app.use(ProductRoute);
+app.use(UserRoute);
 app.use(TripRoute);
+app.use(BookingRoute);
 app.use(AuthRoute);
 
 store.sync();

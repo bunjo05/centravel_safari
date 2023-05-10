@@ -1,10 +1,9 @@
 import { Sequelize } from "sequelize";
 import db from "../config/Database.js";
-import Users from "./UserModel.js";
 
 const { DataTypes } = Sequelize;
 
-const Trips = db.define(
+const Trip = db.define(
   "trip",
   {
     uuid: {
@@ -15,101 +14,34 @@ const Trips = db.define(
         notEmpty: true,
       },
     },
-    image: {
-      type: DataTypes.STRING,
-      // allowNull: false,
-      // validate: {
-      //   notEmpty: true,
-      //   len: [3, 100],
-      // },
-    },
-    TripName: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      validate: {
-        notEmpty: {
-          notEmpty: true,
-        },
-      },
-    },
-    Location: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      validate: {
-        notEmpty: true,
-      },
-    },
-    Site: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      validate: {
-        notEmpty: true,
-      },
-    },
-    Rating: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      validate: {
-        notEmpty: true,
-      },
-    },
-    Days: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      validate: {
-        notEmpty: true,
-      },
-    },
-    Suitable: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      validate: {
-        notEmpty: true,
-      },
-    },
-    Species: {
-      type: DataTypes.STRING,
-      // allowNull: false
-    },
-    TripAdvise: {
-      type: DataTypes.STRING,
-    },
-    TripIncludes: {
-      type: DataTypes.STRING,
-    },
-    TripExcludes: {
-      type: DataTypes.STRING,
-    },
-    TripItinerary: {
-      type: DataTypes.STRING,
-    },
-    Description: {
-      type: DataTypes.STRING,
-    },
-    TripOverview: {
-      type: DataTypes.STRING,
-    },
-    MinAge: {
-      type: DataTypes.INTEGER,
-    },
-    MinPrice: {
-      type: DataTypes.INTEGER,
-    },
-    SoloPrice: {
-      type: DataTypes.INTEGER,
-    },
-    CouplePrice: {
-      type: DataTypes.INTEGER,
-    },
-    ShortDescription: {
-      type: DataTypes.STRING,
-    },
+    image: DataTypes.STRING,
+    url: DataTypes.STRING,
+    TripName: DataTypes.STRING,
+    TripLocation: DataTypes.STRING,
+    Site: DataTypes.STRING,
+    Days: DataTypes.INTEGER,
+    Rating: DataTypes.INTEGER,
+    Suitable: DataTypes.STRING,
+    TripAdvise: DataTypes.STRING,
+    TripIncludes: DataTypes.STRING,
+    TripItinerary: DataTypes.STRING,
+    TripExcludes: DataTypes.STRING,
+    ShortDescription: DataTypes.STRING,
+    DetailedDescription: DataTypes.STRING,
+    TripOverview: DataTypes.STRING,
+    MinAge: DataTypes.INTEGER,
+    SoloPrice: DataTypes.INTEGER,
+    CouplePrice: DataTypes.INTEGER,
+    TrendingTrip: DataTypes.BOOLEAN,
+    Published: DataTypes.BOOLEAN,
   },
   {
     freezeTableName: true,
   }
 );
-Users.hasMany(Trips);
-Trips.belongsTo(Users, { foreignKey: "userId" });
 
-export default Trips;
+export default Trip;
+
+(async () => {
+  await db.sync();
+})();

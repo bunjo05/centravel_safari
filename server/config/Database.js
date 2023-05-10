@@ -1,9 +1,6 @@
 import { Sequelize } from "sequelize";
 
-const db = new Sequelize({
-  username: "root",
-  password: "",
-  database: "centravel_db_new",
+const db = new Sequelize("centraveldb", "root", "", {
   host: "localhost",
   dialect: "mysql",
 });
