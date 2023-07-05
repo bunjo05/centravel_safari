@@ -10,7 +10,7 @@ const Booking = db.define(
     lName: DataTypes.STRING,
     email: DataTypes.STRING,
     pNumber: DataTypes.STRING,
-    sdate: DataTypes.DATE,
+    sdate: DataTypes.STRING,
     country: DataTypes.STRING,
     message: DataTypes.STRING,
     TripName: DataTypes.STRING,

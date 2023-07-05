@@ -9,7 +9,6 @@ const FormEditTrip = () => {
   const [preview, setPreview] = useState("");
   const navigate = useNavigate();
 
-  //   const [TripImage, setTripImage] = useState("");
   const [TripName, setTripName] = useState("");
   const [TripLocation, setTripLocation] = useState("");
   const [Site, setSite] = useState("");

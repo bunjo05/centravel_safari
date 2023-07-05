@@ -1,27 +1,32 @@
 import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { LoginUser, reset } from "../features/authSlice";
+// import { useDispatch, useSelector } from "react-redux";
+// import { useNavigate } from "react-router-dom";
+// import { LoginUser, reset } from "../features/authSlice";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { user, isError, isSuccess, isLoading, message } = useSelector(
-    (state) => state.auth
-  );
 
-  useEffect(() => {
-    if (user || isSuccess) {
-      navigate("/dashboard");
-    }
-    dispatch(reset());
-  }, [user, isSuccess, dispatch, navigate]);
-
-  const Auth = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    dispatch(LoginUser({ email, password }));
+
+    try {
+      let res = await fetch("http://localhost:8001/api/login", {
+        method: "POST",
+        body: JSON.stringify({
+          email: email,
+          password: password,
+        }),
+      });
+      let resJson = await res.json();
+      if (res.status === 200) {
+        console.log("You have logged in Successfully");
+      } else {
+        console.log("You have used invalid details");
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -30,8 +35,7 @@ const Login = () => {
         <div className="container">
           <div className="columns is-centered">
             <div className="column is-4">
-              <form onSubmit={Auth} className="box">
-                {isError && <p className="has-text-centered">{message}</p>}
+              <form onSubmit={handleSubmit} className="box">
                 <h1 className="text-[40px] mb-[20px] font-bold text-center">
                   CENTRAVEL SAFARIS
                 </h1>
@@ -63,9 +67,7 @@ const Login = () => {
                   <button
                     type="submit"
                     className="button is-success is-fullwidth"
-                  >
-                    {isLoading ? "Loading..." : "Login"}
-                  </button>
+                  ></button>
                 </div>
               </form>
             </div>

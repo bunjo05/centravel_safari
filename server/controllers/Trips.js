@@ -178,23 +178,47 @@ export const updateTrip = async (req, res) => {
 };
 
 export const deleteTrip = async (req, res) => {
-  const trip = await Trip.findOne({
-    where: {
-      id: req.params.id,
-    },
-  });
-  if (!trip) return res.status(404).json({ msg: "No Data Found" });
-
   try {
-    const filepath = `./public/images/${trip.image}`;
-    fs.unlinkSync(filepath);
-    await Trip.destroy({
+    const trip = await Trip.findOne({
       where: {
-        id: req.params.id,
+        uuid: req.params.id,
       },
     });
-    res.status(200).json({ msg: "Trip Deleted Successfuly" });
+    if (!trip) return res.status(404).json({ msg: "Trip not found" });
+    const {
+      TripLocation,
+      Site,
+      Days,
+      Suitable,
+      TripAdvise,
+      TripIncludes,
+      TripExcludes,
+      ShortDescription,
+      DetailedDescription,
+      TripOverview,
+      MinAge,
+      SoloPrice,
+      CouplePrice,
+      file,
+      url,
+    } = req.body;
+    if (req.role === "admin") {
+      await Trip.destroy({
+        where: {
+          id: trip.uuid,
+        },
+      });
+    } else {
+      if (req.userId !== trip.userId)
+        return res.status(403).json({ msg: "Forbidden Access" });
+      await Trip.destroy({
+        where: {
+          [Op.and]: [{ id: trip.uuid }, { userId: req.userId }],
+        },
+      });
+    }
+    res.status(200).json({ msg: "Trip deleted successfully" });
   } catch (error) {
-    console.log(error.message);
+    res.status(500).json({ msg: error.message });
   }
 };

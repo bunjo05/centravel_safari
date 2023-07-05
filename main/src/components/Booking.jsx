@@ -26,7 +26,7 @@ const Booking = () => {
         TripItinerary: trip.TripItinerary,
         TripImage: trip.url,
       });
-      navigate("/");
+      navigate("/trips");
     } catch (error) {
       if (error.response) {
         setMsg(error.response.data.msg);
@@ -36,6 +36,7 @@ const Booking = () => {
 
   const { id } = useParams();
   const [trip, setTrip] = useState([]);
+  const [trips, setTrips] = useState([]);
   const [fName, setfName] = useState("");
   const [lName, setlName] = useState("");
   const [email, setEmail] = useState("");
@@ -44,12 +45,12 @@ const Booking = () => {
   const [country, setCountry] = useState("");
   const [message, setMessage] = useState("");
   const [msg, setMsg] = useState("");
-  const navigate = useNavigate;
+  const navigate = useNavigate();
   const [SoloPrice] = useState(trip.SoloPrice);
 
-  const [defaultPrice, setDefaultPrice] = useState(trip.SoloPrice);
+  const [defaultPrice, setDefaultPrice] = useState("");
 
-  console.log(defaultPrice);
+  // console.log(defaultPrice);
 
   useEffect(() => {
     getTripsById();
@@ -383,24 +384,6 @@ const Booking = () => {
               <p className="text-center font-bold">{counter}</p>
               <button onClick={decrementCounter}> - </button>
             </div>
-
-            {/* <div
-              className={
-                "grid grid-auto-fit gap-2 " + getRadioSelect("GroupSelection")
-              }
-            >
-              <label htmlFor="individuals">Number of Travellers</label>
-              <input
-                type="number"
-                onChange={getNumberOfTravellers}
-                className="border-b-[1px] border-b-[#000] outline-none h-[30px] px-[5px]"
-                name="individuals"
-                id="individuals"
-                value={individuals}
-                placeholder="Number of Travellers"
-              />
-              <p className="error text-[#f00] text-[12px]">{error && error}</p>
-            </div> */}
           </div>
           <div className="grid grid-auto-fit gap-2">
             <label htmlFor="country">Country</label>
@@ -409,7 +392,6 @@ const Booking = () => {
               type="text"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              // id="country"
               placeholder="Enter your country"
             />
           </div>
@@ -420,21 +402,17 @@ const Booking = () => {
             className="border-b-[1px] border-b-[#000] outline-none px-[5px]"
             placeholder="Please enter any additional information about your trip."
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            // id="message"
             cols="30"
             rows="4"
           />
         </div>
-        {/* Booking for */}
 
-        {/* <p>{trip.uuid}</p> */}
+        {defaultPrice === trip.SoloPrice}
+
         <button
           type="submit"
           className="w-full font-bold hover:text-[#fff] my-[30px] py-[10px] bg-[#F3A800] hover:bg-[#c88e12] rounded-lg flex items-center justify-center"
         >
-          {/* Book Now */}
-          {/* {trip.SoloPrice * 2} */}
           {`Submit Booking $${defaultPrice}`}
         </button>
       </form>

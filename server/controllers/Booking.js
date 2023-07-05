@@ -64,26 +64,24 @@ export const updateBooking = async (req, res) => {
   try {
     const booking = await Booking.findOne({
       where: {
-        uuid: req.params.id,
+        id: req.params.id,
       },
     });
     if (!booking) return res.status(404).json({ msg: "Booking not found" });
     const { fName, lName, email, pNumber, sdate, country, message, TripName } =
       req.body;
-    if ((req, role === "admin")) {
+    if (req.role === "admin") {
       await Booking.update(
-        { fName, lName, email, pNumber, sdate, country, message, TripName },
         {
-          where: {
-            id: booking.id,
-          },
-        }
-      );
-    } else {
-      if (req.userId !== booking.userId)
-        return res.status(403).json({ msg: "Forbidden access" });
-      await Booking.update(
-        { fName, lName, email, pNumber, sdate, country, message, TripName },
+          fName,
+          lName,
+          email,
+          pNumber,
+          sdate,
+          country,
+          message,
+          TripName,
+        },
         {
           where: {
             [Op.and]: [{ id: booking.id }, { userId: req.userId }],
@@ -91,7 +89,7 @@ export const updateBooking = async (req, res) => {
         }
       );
     }
-    res.status(200).json({ msg: "Booking updates successfully" });
+    res.status(200).json({ msg: "Booking updated successfully" });
   } catch (error) {
     res.status(500).json({ msg: error.message });
   }

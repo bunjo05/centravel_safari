@@ -10,6 +10,7 @@ import "./index.css";
 import EditTrip from "./pages/EditTrip";
 import Bookings from "./pages/Bookings";
 import SingleBooking from "./pages/SingleBooking";
+import EditBooking from "./pages/EditBooking";
 // import BookingList from "./components/BookingList";
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
         <Route path="/trips/edit/:id" element={<EditTrip />} />
         <Route path="/bookings" element={<Bookings />} />
         <Route path="/bookings/view/:id" element={<SingleBooking />} />
+        <Route path="/bookings/edit/:id" element={<EditBooking />} />
       </Routes>
     </BrowserRouter>
   );

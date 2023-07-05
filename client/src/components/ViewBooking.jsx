@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const ViewBooking = () => {
   const { id } = useParams();
@@ -30,7 +31,7 @@ const ViewBooking = () => {
               <td className="font-bold">{booking.TripName}</td>
             </tr>
             <tr>
-              <td>Tourist Image</td>
+              <td>Trip Image</td>
               <td>
                 <img
                   className="w-[150px] rounded-md"
@@ -71,6 +72,12 @@ const ViewBooking = () => {
           </tbody>
         </table>
       </div>
+      <Link
+        to={`/bookings/edit/${booking.id}`}
+        className="button is-small is-info"
+      >
+        Edit
+      </Link>
     </div>
   );
 };

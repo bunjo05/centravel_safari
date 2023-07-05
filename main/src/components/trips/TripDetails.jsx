@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 // import TripsData from "../TripsData";
-import Tablet from "./Tablet";
+// import Tablet from "./Tablet";
 import axios from "axios";
 
 const TripDetails = () => {
