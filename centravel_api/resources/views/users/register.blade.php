@@ -1,0 +1,74 @@
+<x-layout>
+
+<div class="flex justify-between items-center">
+  <div>
+  <a href="/users">
+  <div class="flex gap-2 items-center text-[20px]">
+    <i class="fa-solid fa-arrow-left fa-shake"></i>
+    <p>Back</p>
+    </div>
+  </a>
+</div>
+
+  </div>
+
+
+  <div class="p-10 max-w-lg mx-auto">
+   
+    <form method="POST" class="w-full" action="/users">
+      @csrf
+      
+      <div class="md:flex gap-5">
+      <div class="mb-6">
+        <label for="name" class="inline-block text-lg mb-2"> Name </label>
+        <input type="text" class="border border-gray-200 rounded p-2 w-full" name="name" value="{{old('name')}}" />
+
+        @error('name')
+        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+        @enderror
+      </div>
+
+      <div class="mb-6">
+        <label for="email" class="inline-block text-lg mb-2">Email</label>
+        <input type="email" class="border border-gray-200 rounded p-2 w-full" name="email" value="{{old('email')}}" />
+
+        @error('email')
+        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+        @enderror
+      </div>
+    </div>
+
+    <div class="md:flex  gap-5">
+      <div class="mb-6">
+        <label for="password" class="inline-block text-lg mb-2">
+          Password
+        </label>
+        <input type="password" class="border border-gray-200 rounded p-2 w-full" name="password"
+          value="{{old('password')}}" />
+
+        @error('password')
+        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+        @enderror
+      </div>
+
+      <div class="mb-6">
+        <label for="password2" class="inline-block text-lg mb-2">
+          Confirm Password
+        </label>
+        <input type="password" class="border border-gray-200 rounded p-2 w-full" name="password_confirmation"
+          value="{{old('password_confirmation')}}" />
+
+        @error('password_confirmation')
+        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+        @enderror
+      </div>
+    </div>
+
+      <div class="mb-6">
+        <button type="submit" class="bg-laravel text-white rounded py-2 px-4 hover:bg-black">
+          Sign Up
+        </button>
+      </div>
+    </form>
+  </div>
+</x-layout>

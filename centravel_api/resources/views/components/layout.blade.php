@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              laravel: '#1C2434',
+            },
+          },
+        },
+      }
+  </script>
+  <title>Admin Dashboard || Centravel Safari</title>
+</head>
+
+<body>
+  <div class="flex fixed top-0 w-full justify-between px-[30px] py-[15px] bg-[#1C2434] text-[#fff]">
+    <div>
+      <h2>Admin Dashboard</h2>
+    </div>
+    <div>
+      @auth
+      Welcome back <span class="font-bold">{{auth()->user()->name}}</span>!
+      @endauth
+    </div>
+  </div>
+  <div class="mt-[60px] ml-[10px]">
+  <div class="h-screen fixed w-[200px] text-[#fff] bg-laravel rounded-md px-[20px]">
+    <ul class="flex flex-col gap-[10px] py-[20px]">
+      <a href="/">
+      <li>Dashboard</li>
+      </a>
+      <a href="/trips">
+      <li>Trips</li>
+      </a> 
+
+      <a href="/bookings">
+      <li>Bookings</li>
+      </a>
+
+      <a href="/users">
+      <li>Users</li>
+      </a>
+
+     
+      <li>
+        <form class="inline" method="POST" action="/logout">
+          @csrf
+        <button type="submit">
+        Logout
+      </button>
+    </form></li>
+     
+    </ul>
+  </div>
+  <div class="ml-[210px]">
+    {{$slot}}
+  </div>
+</div>
+  <x-flash-message />
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<?php
+
+use App\Http\Controllers\BookingController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TripController;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| is assigned the "api" middleware group. Enjoy building your API!
+|
+*/
+
+// All Trips
+Route::get('/trips', [TripController::class, 'TripShow']);
+
+// Single Trip
+Route::get('/trips/{trip}', [TripController::class, 'apiShowTrip']);
+
+// Booking Route
+Route::post('/bookings',[BookingController::class, 'store']);
+
+Route::get('/trending', [TripController::class, 'TripTrending']);
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+
+    return $request->user();
+});

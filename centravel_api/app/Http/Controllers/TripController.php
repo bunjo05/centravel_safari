@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Trip;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
+
+class TripController extends Controller
+{
+      // Show all listings
+      public function index() {        
+        return view('trips.index', [
+             'trips' => Trip::paginate(6)
+         ]);
+     }
+
+    //  Show trending trips to api
+    //  public function trending() {
+    //     return 
+    //  }
+
+    //  Show All trip in API
+     public function TripShow() {
+            return Trip::all();     
+     }
+
+     public function TripTrending (string $trending) {
+        return Trip::find($trending);
+     }
+     
+ 
+     //Show single listing
+     public function show(Trip $trip) {
+         return view('trips.show', [
+             'trip' => $trip
+         ]);
+     }
+
+    //  View Single Items in API
+    public function apiShowTrip(string $id) {
+        return Trip::find($id);
+    }
+
+ 
+     // Show Create Form
+     public function create() {
+         return view('trips.create');
+     }
+ 
+     // Store Listing Data
+     public function store(Request $request) {
+         $formFields = $request->validate([
+            'tripName' => ['required', Rule::unique('trips', 'tripName')],
+            'location' => 'required', 
+            'rating'  => 'required', 
+            'site' => 'required', 
+            'minAge' => 'required', 
+            'maxAge' => 'required', 
+            'minPrice' => 'required',
+            'couplePrice' => 'required',
+            'soloPrice' => 'required', 
+            'species' => 'required', 
+            'tripAdvise' => 'required', 
+            'tripIncludes' => 'required', 
+            'tripExcludes' => 'required', 
+            'minDays' => 'required',
+            'itinerary' => 'required', 
+            'tripOverview' => 'required', 
+            'description' => 'required',
+            'tripImage' => 'required', 
+            'shortDescription' => 'required',
+            'trending' => 'required',
+         ]);
+ 
+         if($request->hasFile('tripImage')) {
+            $formFields['tripImage'] = $request->file('tripImage')->store('tripImages','public');
+          }
+ 
+         $formFields['user_id'] = auth()->id();
+ 
+         Trip::create($formFields);
+ 
+         return redirect('/trips')->with('message', 'Trip created successfully!');
+     }
+ 
+     // Show Edit Form
+     public function edit(Trip $trip) {
+         return view('trips.edit', ['trip' => $trip]);
+     }
+ 
+     // Update Listing Data
+     public function update(Request $request, Trip $trip) {
+                  
+         $formFields = $request->validate([
+            'tripName' => ['required'],
+            'location' => 'required', 
+            'rating'  => 'required', 
+            'site' => 'required', 
+            'minAge' => 'required', 
+            'maxAge' => 'required', 
+            'minPrice' => 'required',
+            'couplePrice' => 'required',
+            'soloPrice' => 'required', 
+            'species' => 'required', 
+            'tripAdvise' => 'required', 
+            'tripIncludes' => 'required', 
+            'tripExcludes' => 'required', 
+            'itinerary' => 'required', 
+            'tripOverview' => 'required', 
+            'description' => 'required',
+            'tripImage' => 'required', 
+            'shortDescription' => 'required',
+            'trending' => 'required',
+         ]);
+ 
+         if($request->hasFile('tripImage')){
+            $formFields['tripImage'] = $request->file('tripImage')->store('tripImages','public');
+          }
+ 
+         $trip->update($formFields);
+ 
+         return back()->with('message', 'Trip updated successfully!');
+     }
+ 
+     // Delete Listing
+     public function destroy(Trip $trip) {
+                 
+         if($trip->tripImage && Storage::disk('public')->exists($trip->tripImage)) {
+             Storage::disk('public')->delete($trip->tripImage);
+         }
+         $trip->delete();
+         return redirect('/trips')->with('message', 'Trip deleted successfully');
+     } 
+ }
+ 
