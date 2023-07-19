@@ -38,22 +38,57 @@
               <td class="text-left py-3 px-4">{{$booking->tripName}}</td>
               <td class="text-left py-3 px-4">
                 <ul>
-                    <li>Adults: {{$booking->travellerNumber}}</li>
-                    <li>Children: {{$booking->children}}</li>
+                    <li>Adults: ({{$booking->travellerNumber}} * ${{$booking->soloPrice}})</li>
+                    <li>Children: ({{$booking->children}} * ${{$booking->minPrice}})</li>
                 </ul>
             </td>
             <td class="text-left py-3 px-4">{{$booking->minDays}}</td>
             <td class="text-left py-3 px-4">${{$booking->soloPrice}}</td>
-            <td class="text-left py-3 px-4">{{$booking->soloPrice}}*{{$booking->minDays}}</td>
-            </tr>
+
+            @if ($booking->children <= 0)
+            <td class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber}}</td>
+            @else
+            <td class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</td>
+            @endunless
+          </tr>
           </tbody>       
+          </table>
+
+          <table class="min-w-full bg-white">
+            <thead class="bg-gray-800 text-white">
+              <tr>
+              <th>
+                Includes
+              </th>
+              <td>Excludes</td>
+              </tr>
+            </thead>
+
+            <tbody class="text-gray-700">
+              <tr>
+                <td>{{$booking->tripIncludes}}</td>
+                <td>{{$booking->tripExcludes}}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table>
+
           </table>
 
         <div class="flex justify-end gap-1 items-center">
           <p class="pt-[4px] font-bold">*****</p>
+          @if($booking->date <= now()->toDateTimeString())
+          <p class="uppercase font-bold">{{$booking->bookingStatus = "Completed"}}</p>
+          @else
           <p class="uppercase font-bold">{{$booking->bookingStatus}}</p>
+          @endunless
           <p class="pt-[4px] font-bold">*****</p>
         </div>
+
+        {{-- <div>
+          <h2>Dear {{$booking->name}} you are expected to pay ${{$booking->totalAmount + $booking->totalChildrenPrice}} for your trip.</h2>
+        </div> --}}
         </div>
 
 </x-layout>

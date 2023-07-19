@@ -17,7 +17,11 @@ class BookingController extends Controller
             'travellerNumber' => 'required',
             'children' => 'required',
             'country' =>'required',
-            'bookingStatus' => 'required|in:Pending,Confirmed,Completed'
+            'bookingStatus' => 'required|in:Pending,Confirmed,Completed',
+            'minPrice' => 'required'
+            // 'totalChildrenPrice'=>'required',
+            // 'totalAmount' => 'required',
+            // 'grandTotalAmount'=>'required'
         ]);
         return Booking::create($request->all());
     }

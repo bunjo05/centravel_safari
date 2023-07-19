@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { redirect, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+import { redirect } from "react-router-dom";
 import { TiTick } from "react-icons/ti";
 import { MdCancel } from "react-icons/md";
 import { BsFillArrowRightCircleFill } from "react-icons/bs";
@@ -13,12 +14,14 @@ const TripDetails = () => {
   const serverURL = "http://localhost:8001";
 
   const [serverTripName, setserverTripName] = useState("");
+  const [serverMinPrice, setServerMinPrice] = useState("");
   const [serverSoloPrice, setserverSoloPrice] = useState("");
   const [serverIncludes, setserverIncludes] = useState("");
   const [serverExcludes, setserverExcludes] = useState("");
   const [serverDays, setserverDays] = useState("");
-
-  const [setTrips] = useState([]);
+  // const [totalChildrenPrice, setTotalChildrenPrice] = useState("");
+  // const [grandTotalAmount, setGrandTotal] = useState("");
+  // const [totalAmount, setTotalAmount] = useState("");
 
   useEffect(() => {
     getTrips();
@@ -43,12 +46,10 @@ const TripDetails = () => {
         tripExcludes: serverExcludes,
         soloPrice: serverSoloPrice,
         bookingStatus: "Pending",
-        totalPrice: serverSoloPrice * 2,
+        minPrice: serverMinPrice,
       })
       .then(redirect("/trips"));
   }
-
-  console.log(trip.triptotalPrice);
 
   useEffect(() => {
     getTripsById();
@@ -62,11 +63,12 @@ const TripDetails = () => {
     setserverExcludes(trip.data.tripExcludes);
     setserverSoloPrice(trip.data.soloPrice);
     setserverDays(trip.data.minDays);
+    setServerMinPrice(trip.data.minPrice);
   };
 
   const getTrips = async () => {
     const response = await axios.get(`${serverURL}/api/trips`);
-    setTrips(response.data);
+    setTrip(response.data);
   };
 
   const [data, setData] = useState({
@@ -128,11 +130,11 @@ const TripDetails = () => {
           <p>{trip.description}</p>
         </div>
 
-        <div className="md:px-[70px] px-[20px] pb-[40px]">
+        <div className=" w-full px-[20px] pb-[40px]">
           <Tablet />
         </div>
 
-        <div className=" flex flex-col gap-2">
+        {/* <div className=" flex flex-col gap-2">
           <h2 className="font-bold text-[20px]">Trip Itinerary</h2>
           <div className="flex items-center gap-5">
             <i className="text-[20px]">
@@ -143,17 +145,17 @@ const TripDetails = () => {
         </div>
 
         <div className="flex justify-around">
-          <div className="flex items-center gap-2">
-            {/* <div> */}
-            {/* {List.map((Includes, index) => {
+          <div className="flex items-center gap-2"> */}
+        {/* <div> */}
+        {/* {List.map((Includes, index) => {
               <ul key={index}>
                 <li>{Includes}</li>
               </ul>;
             })} */}
-            {/* <p>{List}</p> */}
-            {/* </div> */}
+        {/* <p>{List}</p> */}
+        {/* </div> */}
 
-            {/* <div>
+        {/* <div>
               {trip.tripIncludes.map((tripData, index) => {
                 return (
                   <ul className="flex items-center" key={index}>
@@ -165,7 +167,7 @@ const TripDetails = () => {
                 );
               })}
             </div> */}
-          </div>
+        {/* </div>
           <div className="flex items-center gap-2">
             <i className="text-[30px] text-[#FF0000]">
               <MdCancel />
@@ -191,7 +193,7 @@ const TripDetails = () => {
             </i>
             <p>{trip.tripAdvise}</p>
           </div>
-        </div>
+        </div> */}
 
         {/* <div>
           <div>
@@ -209,7 +211,7 @@ const TripDetails = () => {
         <form className="w-full" onSubmit={(e) => submit(e)}>
           <div className="mb-5">
             <label
-              for="name"
+              htmlFor="name"
               className="mb-3 block text-base font-medium text-[#07074D]"
             >
               Full Name
@@ -226,7 +228,7 @@ const TripDetails = () => {
           </div>
           <div className="mb-5">
             <label
-              for="country"
+              htmlFor="country"
               className="mb-3 block text-base font-medium text-[#07074D]"
             >
               Country
@@ -243,7 +245,7 @@ const TripDetails = () => {
           </div>
           <div className="mb-5">
             <label
-              for="phone"
+              htmlFor="phone"
               className="mb-3 block text-base font-medium text-[#07074D]"
             >
               Phone Number
@@ -260,7 +262,7 @@ const TripDetails = () => {
           </div>
           <div className="mb-5">
             <label
-              for="email"
+              htmlFor="email"
               className="mb-3 block text-base font-medium text-[#07074D]"
             >
               Email Address
@@ -279,11 +281,12 @@ const TripDetails = () => {
             <div className="w-full px-3 sm:w-1/2">
               <div className="mb-5">
                 <label
-                  for="date"
+                  // htmlFor="date"
                   className="mb-3 block text-base font-medium text-[#07074D]"
                 >
                   Expected Travel Date
                 </label>
+
                 <input
                   type="date"
                   name="date"
@@ -297,7 +300,7 @@ const TripDetails = () => {
             <div className="w-full px-3 sm:w-1/2">
               <div className="mb-5">
                 <label
-                  for="time"
+                  htmlFor="time"
                   className="mb-3 block text-base font-medium text-[#07074D]"
                 >
                   Arrival Time
@@ -314,7 +317,10 @@ const TripDetails = () => {
             </div>
           </div>
           <div className="mb-5 pt-3">
-            <label className="mb-5 block text-base font-semibold text-[#07074D] sm:text-xl">
+            <label
+              htmlFor="travellerNumber"
+              className="mb-5 block text-base font-semibold text-[#07074D] sm:text-xl"
+            >
               Number of Travellers
             </label>
             <div className="-mx-3 flex flex-wrap">

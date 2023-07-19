@@ -28,6 +28,10 @@ return new class extends Migration
             $table->string('time');
             $table->integer('travellerNumber');
             $table->integer('children');
+            $table->integer('minPrice');
+            // $table->integer('totalChildrenPrice');
+            // $table->integer('totalAmount');
+            // $table->integer('grandTotalAmount');
             $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed']) -> default('Pending');
             $table->timestamps();
         });
