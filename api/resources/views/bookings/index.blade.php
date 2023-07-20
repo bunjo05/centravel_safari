@@ -33,13 +33,15 @@
         
           <td class="text-left py-3 px-4"> 
           @if($booking->date <= now()->toDateTimeString())  
-            <span class=" bg-[#008000] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus = "Completed"}}</span></li>  
+            <span class=" bg-[#FF0000] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus == "Canceled"}}</span></li>  
           @elseif ($booking->bookingStatus == "Pending")          
-           <span class=" bg-[#FF0000] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus}}</span></li>
+           <span class=" bg-[#F8D636] text-[#000] px-[10px] italic rounded-full py-[2px]">{{$booking->bookingStatus}}</span></li>
           @elseif ($booking->bookingStatus == "Completed")
           <span class=" bg-[#008000] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus}}</span></li>  
+          @elseif ($booking->bookingStatus == "Canceled")
+          <span class=" bg-[#FF0000] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus}}</span></li>  
           @else
-         <span class=" bg-[#F3A801] px-[10px] italic rounded-full text-white py-[2px]">{{$booking->bookingStatus}}</span></td>
+         <span class=" bg-[#A4DD73] px-[10px] italic rounded-full  text-[#000] py-[2px]">{{$booking->bookingStatus}}</span></td>
          @endunless
 
           <td class="text-left py-3 px-4">

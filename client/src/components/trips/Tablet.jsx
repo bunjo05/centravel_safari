@@ -9,6 +9,8 @@ const Tablet = () => {
   const [trip, setTrip] = useState([]);
   const serverURL = "http://localhost:8001";
 
+  const [serverIncludes, setServerIncludes] = useState([]);
+
   useEffect(() => {
     getTripsById();
   }, [id]);
@@ -16,7 +18,11 @@ const Tablet = () => {
   const getTripsById = async () => {
     const trip = await axios.get(`${serverURL}/api/trips/${id}`);
     setTrip(trip.data);
+    setServerIncludes(trip.data.tripIncludes);
+    // setServerIncludes(trip.tripIncludes);
   };
+
+  // console.log(serverIncludes);
 
   // const routeParams = useParams();
   // const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
@@ -63,6 +69,15 @@ const Tablet = () => {
     setActiveSelect("species");
     setActiveButtonId("species");
   };
+
+  // {
+  //   setServerIncludes &&
+  //     setServerIncludes.map((value) => (
+  //       <ul>
+  //         <li>{value}</li>
+  //       </ul>
+  //     ));
+  // }
 
   return (
     <div className="flex gap-5">
@@ -115,17 +130,19 @@ const Tablet = () => {
           {/* })} */}
         </div>
         <div className={"px-[7px] py-[15px] " + getActiveSelect("includes")}>
-          {/* {trip.tripIncludes.map((values) => {
-            return ( */}
-          <ul className="flex items-center gap-3">
-            <li className="text-[20px]">
-              <FaArrowAltCircleRight />
-            </li>
-            <li>{trip.tripIncludes}</li>
-          </ul>
-          {/* );
-          })} */}
+          {/* <p>
+            {serverIncludes.map((values) => {
+              return (
+                <ul>
+                  <li>{values}</li>
+                </ul>
+              );
+            })}
+          </p> */}
         </div>
+
+        {/* <p>{setServerIncludes}</p> */}
+
         <div className={"px-[7px] py-[15px] " + getActiveSelect("excludes")}>
           {/* {trip.tripExcludes.map((values) => {
             return ( */}
@@ -133,7 +150,7 @@ const Tablet = () => {
             <li className="text-[20px]">
               <FaArrowAltCircleRight />
             </li>
-            <li>{trip.tripExcludes}</li>
+            <ul>{trip.tripExcludes}</ul>
           </ul>
           {/* );
           })} */}

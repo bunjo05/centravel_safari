@@ -46,6 +46,7 @@ const TripDetails = () => {
         tripExcludes: serverExcludes,
         soloPrice: serverSoloPrice,
         bookingStatus: "Pending",
+        paymentMode: "Cash on Arrival",
         minPrice: serverMinPrice,
       })
       .then(redirect("/trips"));
@@ -54,6 +55,8 @@ const TripDetails = () => {
   useEffect(() => {
     getTripsById();
   }, [id]);
+
+  // console.log(serverIncludes);
 
   const getTripsById = async () => {
     const trip = await axios.get(`${serverURL}/api/trips/${id}`);
@@ -147,11 +150,11 @@ const TripDetails = () => {
         <div className="flex justify-around">
           <div className="flex items-center gap-2"> */}
         {/* <div> */}
-        {/* {List.map((Includes, index) => {
-              <ul key={index}>
-                <li>{Includes}</li>
-              </ul>;
-            })} */}
+        {/* {serverIncludes.map((Includes, index) => {
+          <ul key={index}>
+            <li>{Includes}</li>
+          </ul>;
+        })} */}
         {/* <p>{List}</p> */}
         {/* </div> */}
 

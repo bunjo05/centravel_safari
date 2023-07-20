@@ -18,10 +18,8 @@ class Booking extends Model
         'travellerNumber',
         'children',
         'bookingStatus',
-        'minPrice'
-        // 'totalChildrenPrice',
-        // 'totalAmount',
-        // 'grandTotalAmount'
+        'minPrice',
+        'paymentMode'        
     ];
 
     public function trip() {

@@ -29,10 +29,8 @@ return new class extends Migration
             $table->integer('travellerNumber');
             $table->integer('children');
             $table->integer('minPrice');
-            // $table->integer('totalChildrenPrice');
-            // $table->integer('totalAmount');
-            // $table->integer('grandTotalAmount');
-            $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed']) -> default('Pending');
+            $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled']) -> default('Pending');
+            $table->enum('paymentMode', ['Cash on Arrival', 'Card Payment']);
             $table->timestamps();
         });
     }

@@ -21,8 +21,8 @@
     <p>{{$booking->phone}}</p>
     </div>
 
-    <table class="min-w-full bg-white">
-        <thead class="bg-gray-800 text-white">
+    <table class="min-w-full bg-white  border-b-2 border-b-[#000] mb-[10px]">
+        <thead class="bg-gray-800 text-white rounded-lg">
           <tr>
             <th class="text-left py-3 px-4 uppercase font-semibold text-sm">ID</th>
             <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Trip Name</th>
@@ -53,6 +53,49 @@
           </tr>
           </tbody>       
           </table>
+
+          <div class="flex items-center justify-between mb-[10px]">
+            <div>
+              <h2>Mode of Payment</h2>
+              <div class="flex items-center">
+              <p class="pt-[4px] font-bold">*****</p>
+              <p class="font-bold uppercase text-gray-800 ">{{$booking->paymentMode}}</p>
+              <p class="pt-[4px] font-bold">*****</p>
+            </div>
+            </div>
+           
+          <div>
+              <div class="flex justify-between items-center">
+                <h2>Subtotal</h2>
+                @if ($booking->children <= 0)
+                <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber}}</p>
+                @else
+                <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+                @endunless              
+              </div>
+
+            <div class="flex justify-between items-center">
+                <h2>Tax (18%)</h2>
+                @if ($booking->children <= 0)
+              <p class="text-left py-3 px-4">${{$booking->soloPrice  * 0.05 * $booking->travellerNumber * 0.05}}</p>
+              @else
+              <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber * 0.05 + $booking->children * $booking->minPrice  * 0.05}}</p>
+              @endunless 
+            </div>
+
+            <div class="flex justify-between border-y-gray-800 border-y-2 items-center">
+              <h2>Grand Total</h2>         
+
+              <div class="font-bold">
+              @if ($booking->children <= 0)
+              <p class="text-left py-3 px-4">${{$booking->soloPrice  * 0.05 * $booking->travellerNumber * 0.05 + $booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+              @else
+              <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber * 0.05 + $booking->children * $booking->minPrice  * 0.05 + $booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+              @endunless 
+            </div>
+            </div>
+          </div>
+          </div>
 
           <table class="min-w-full bg-white">
             <thead class="bg-gray-800 text-white">

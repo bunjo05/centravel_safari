@@ -153,22 +153,56 @@
            Booking Status
             </label>
             <select class="border border-gray-200 rounded p-2 w-full" name="bookingStatus" value="{{$booking->bookingStatus}}">
+             
               @if ($booking->bookingStatus == "Pending")     
                 <option value="Pending">Pending</option>
                 <option value="Confirmed">Confirmed</option>
                 <option value="Completed">Completed</option>
+                <option value="Canceled">Canceled</option>
+                
               @elseif ($booking->bookingStatus == "Confirmed")
                 <option value="Confirmed">Confirmed</option>
                 <option value="Pending">Pending</option>              
+                <option value="Completed">Completed</option> 
+                <option value="Canceled">Canceled</option>
+
+              @elseif ($booking->bookingStatus == "Canceled")
+                <option value="Canceled">Canceled</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>              
                 <option value="Completed">Completed</option>
+             
               @else 
                 <option value="Completed">Completed</option>
                 <option value="Confirmed">Confirmed</option>
-                <option value="Pending">Pending</option>              
+                <option value="Pending">Pending</option> 
+                <option value="Canceled">Canceled</option>             
               @endunless
             </select>
           
             @error('bookingStatus')
+            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+            @enderror
+          </div>
+
+          {{-- Payment Options --}}
+          <div class="mb-6">
+            <label for="paymentMode" class="inline-block text-lg mb-2">
+           Payment Status
+            </label>
+            <select class="border border-gray-200 rounded p-2 w-full" name="paymentMode" value="{{$booking->paymentMode}}">
+             
+              @if ($booking->paymentMode == "Cash on Arrival")     
+                <option value="Cash on Arrival">Cash on Arrival</option>
+                <option value="Card Payment">Card Payment</option>
+                  
+               @else 
+               <option value="Card Payment">Card Payment</option>
+               <option value="Cash on Arrival">Cash on Arrival</option>
+              @endunless
+            </select>
+          
+            @error('paymentMode')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
           </div>
