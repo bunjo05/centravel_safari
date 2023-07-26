@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaArrowAltCircleRight } from "react-icons/fa";
-// import TripsData from "../TripsData";
+import { GiCancel } from "react-icons/gi";
+import { TiTick } from "react-icons/ti";
 import axios from "axios";
 
 const Tablet = () => {
@@ -9,7 +10,11 @@ const Tablet = () => {
   const [trip, setTrip] = useState([]);
   const serverURL = "http://localhost:8001";
 
-  const [serverIncludes, setServerIncludes] = useState([]);
+  const [serverIncludes, setServerIncludes] = useState("");
+  const [serverExcludes, setServerExcludes] = useState("");
+  const [serverSpecies, setServerSpecies] = useState("");
+  const [serverItinerary, setServerItinerary] = useState("");
+  const [serverTripAdvise, setServerTripAdvise] = useState("");
 
   useEffect(() => {
     getTripsById();
@@ -19,13 +24,11 @@ const Tablet = () => {
     const trip = await axios.get(`${serverURL}/api/trips/${id}`);
     setTrip(trip.data);
     setServerIncludes(trip.data.tripIncludes);
-    // setServerIncludes(trip.tripIncludes);
+    setServerExcludes(trip.data.tripExcludes);
+    setServerSpecies(trip.data.species);
+    setServerItinerary(trip.data.itinerary);
+    setServerTripAdvise(trip.data.tripAdvise);
   };
-
-  // console.log(serverIncludes);
-
-  // const routeParams = useParams();
-  // const trip = TripsData.filter((trip) => trip.id === +routeParams.id)[0];
 
   const [ActiveSelect, setActiveSelect] = useState("itinerary");
   const getActiveSelect = (id) => {
@@ -44,6 +47,12 @@ const Tablet = () => {
       return;
     }
   };
+
+  const IncludesArray = serverIncludes.split(",");
+  const ExcludesArray = serverExcludes.split(",");
+  const SpeciesArray = serverSpecies.split(",");
+  const ItineraryArray = serverItinerary.split(",");
+  const TripAdviseArray = serverTripAdvise.split(",");
 
   const ItinerarySelect = () => {
     setActiveSelect("itinerary");
@@ -70,19 +79,10 @@ const Tablet = () => {
     setActiveButtonId("species");
   };
 
-  // {
-  //   setServerIncludes &&
-  //     setServerIncludes.map((value) => (
-  //       <ul>
-  //         <li>{value}</li>
-  //       </ul>
-  //     ));
-  // }
-
   return (
-    <div className="flex gap-5">
+    <div className="flex gap-5 mt-[40px]">
       <div>
-        <div className="px-[20px] py-[15px] rounded-md flex flex-col justify-between bg-[#f3f3]">
+        <div className="px-[20px] py-[15px] rounded-md flex flex-col justify-between bg-[#F3A801]">
           <button
             onClick={ItinerarySelect}
             className={"px-[7px] py-[5px] " + getActiveButton("itinerary")}
@@ -116,66 +116,84 @@ const Tablet = () => {
         </div>
       </div>
 
-      <div>
+      <div className="w-full">
         <div className={"px-[10px] py-[15px] " + getActiveSelect("itinerary")}>
-          {/* {trip.tripItinerary.map((values) => { */}
-          {/* return ( */}
-          <ul className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3">
-            <li className="text-[20px]">
-              <FaArrowAltCircleRight />
-            </li>
-            <li>{trip.itinerary}</li>
-          </ul>
-          {/* ); */}
-          {/* })} */}
-        </div>
-        <div className={"px-[7px] py-[15px] " + getActiveSelect("includes")}>
-          {/* <p>
-            {serverIncludes.map((values) => {
-              return (
-                <ul>
-                  <li>{values}</li>
-                </ul>
-              );
-            })}
-          </p> */}
+          {ItineraryArray.map((values) => {
+            return (
+              <div
+                className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3"
+                key={id}
+              >
+                <p>
+                  <FaArrowAltCircleRight />
+                </p>
+                <p>{values}</p>
+              </div>
+            );
+          })}
         </div>
 
-        {/* <p>{setServerIncludes}</p> */}
+        {/* Includes mapping */}
+        <div className={"px-[7px] py-[15px] " + getActiveSelect("includes")}>
+          {IncludesArray.map((values) => {
+            return (
+              <div
+                className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3"
+                key={id}
+              >
+                <p className="text-[#F3A801] text-[20px]">
+                  <TiTick />
+                </p>
+                <p>{values}</p>
+              </div>
+            );
+          })}
+        </div>
 
         <div className={"px-[7px] py-[15px] " + getActiveSelect("excludes")}>
-          {/* {trip.tripExcludes.map((values) => {
-            return ( */}
-          <ul className="flex items-center gap-3">
-            <li className="text-[20px]">
-              <FaArrowAltCircleRight />
-            </li>
-            <ul>{trip.tripExcludes}</ul>
-          </ul>
-          {/* );
-          })} */}
+          {ExcludesArray.map((values) => {
+            return (
+              <div
+                className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3"
+                key={id}
+              >
+                <p className="text-[#FF0000] text-[20px]">
+                  <GiCancel />
+                </p>
+                <p>{values}</p>
+              </div>
+            );
+          })}
         </div>
         <div className={"px-[7px] py-[15px] " + getActiveSelect("advise")}>
-          {/* {trip.tripAdvise.map((values) => {
-            return ( */}
-          <ul className="flex items-center gap-10 text-[15px] border-b-[1px] border-b-slate-600 py-[10px]">
-            <li className="text-[20px]">
-              <FaArrowAltCircleRight />
-            </li>
-            <li>{trip.tripAdvise}</li>
-          </ul>
-          {/* );
-          })} */}
+          {TripAdviseArray.map((values) => {
+            return (
+              <div
+                className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3"
+                key={id}
+              >
+                <p>
+                  <FaArrowAltCircleRight />
+                </p>
+                <p>{values}</p>
+              </div>
+            );
+          })}
         </div>
         <div className={"px-[7px] py-[15px] " + getActiveSelect("species")}>
-          {/* {trip.species.map((values) => {
-            return ( */}
-          <div className="flex items-center gap-3">
-            <FaArrowAltCircleRight />
-            <p>{trip.species}</p>
-          </div>
-          {/* );
-          })} */}
+          {SpeciesArray.map((values) => {
+            return (
+              <div
+                className="text-[15px] flex border-b-[1px] border-b-slate-600 py-[10px]  items-center gap-3"
+                key={id}
+              >
+                <p>
+                  <FaArrowAltCircleRight />
+                </p>
+                <p>{values}</p>
+              </div>
+            );
+          })}
           <div className="flex items-center gap-1">
             {/* <BiRightArrowAlt className="text-[30px]" /> */}
             <p>View all species and details about them - </p>

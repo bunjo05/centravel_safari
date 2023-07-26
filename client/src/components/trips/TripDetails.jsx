@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { redirect } from "react-router-dom";
-import { TiTick } from "react-icons/ti";
-import { MdCancel } from "react-icons/md";
-import { BsFillArrowRightCircleFill } from "react-icons/bs";
-import { GiHummingbird } from "react-icons/gi";
 import axios from "axios";
 import Tablet from "./Tablet";
 
 const TripDetails = () => {
+  const [loading, setLoading] = useState(false);
   const { id } = useParams();
   const [trip, setTrip] = useState([]);
   const serverURL = "http://localhost:8001";
@@ -19,9 +16,7 @@ const TripDetails = () => {
   const [serverIncludes, setserverIncludes] = useState("");
   const [serverExcludes, setserverExcludes] = useState("");
   const [serverDays, setserverDays] = useState("");
-  // const [totalChildrenPrice, setTotalChildrenPrice] = useState("");
-  // const [grandTotalAmount, setGrandTotal] = useState("");
-  // const [totalAmount, setTotalAmount] = useState("");
+  const [serverTripDescription, setServerTripDescription] = useState("");
 
   useEffect(() => {
     getTrips();
@@ -39,7 +34,6 @@ const TripDetails = () => {
         time: data.time,
         travellerNumber: data.travellerNumber,
         children: data.children,
-        country: data.country,
         tripName: serverTripName,
         minDays: serverDays,
         tripIncludes: serverIncludes,
@@ -56,9 +50,8 @@ const TripDetails = () => {
     getTripsById();
   }, [id]);
 
-  // console.log(serverIncludes);
-
   const getTripsById = async () => {
+    setLoading(true);
     const trip = await axios.get(`${serverURL}/api/trips/${id}`);
     setTrip(trip.data);
     setserverTripName(trip.data.tripName);
@@ -67,6 +60,8 @@ const TripDetails = () => {
     setserverSoloPrice(trip.data.soloPrice);
     setserverDays(trip.data.minDays);
     setServerMinPrice(trip.data.minPrice);
+    setServerTripDescription(trip.data.description);
+    setLoading(false);
   };
 
   const getTrips = async () => {
@@ -90,6 +85,8 @@ const TripDetails = () => {
     soloPrice: "",
   });
 
+  const descriptionArray = serverTripDescription.split("..");
+
   function handle(e) {
     const newdata = { ...data };
     newdata[e.target.id] = e.target.value;
@@ -98,276 +95,218 @@ const TripDetails = () => {
 
   return (
     <div className="pb-[30px] pt-[130px] md:flex md:gap-10 gap-[20px] px-[30px]">
-      <div className="w-full flex flex-col gap-[40px] md:mb-0 mb-[50px]">
-        {/* <div className=" h-[200px] bg-gradient-to-r from-[#824026] to-[#F3A800]">
-        <h2 className="Text flex justify-center text-center font-sans text-[50px] text-[#fff] align-center font-bold sm:pt-[40px] md:pt-[50px]">
-          {trip.tripName}
-        </h2>
-      </div> */}
-        {/* <div className="flex gap-5"> */}
-        <div>
+      {loading ? (
+        <div className="bg-[#] w-full h-screen flex flex-col items-center justify-center">
+          <svg
+            aria-hidden="true"
+            class="inline w-[70px] h-[70px] mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
+            viewBox="0 0 100 101"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+              fill="currentColor"
+            />
+            <path
+              d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+              fill="currentFill"
+            />
+          </svg>
+          <span class="sr-only">Loading...</span>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-[40px] md:mb-0 mb-[50px]">
           <img
             className="w-full h-[280px] object-cover rounded-md"
             src={`${serverURL}/storage/${trip.tripImage}`}
             alt=""
           />
-        </div>
 
-        <div className="flex justify-between">
-          <div>
-            <h2 className="font-bold text-[30px]">{trip.tripName}</h2>
-            {/* <div className="flex gap-1 items-center">
-              <p>Suitable for </p>
-              <p className="text-[20px] font-bold">{trip.minAge} years</p>
-              <p>and above</p>
-            </div> */}
-          </div>
-          <div className="flex gap-2 items-center ">
-            {/* <p>From</p> */}
-            <p className="text-[30px] font-bold">{`$${trip.minPrice} `}</p>
-            <p>{` / ${trip.minDays} days`}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <h2 className="text-[25px] font-bold">Description</h2>
-          <p>{trip.description}</p>
-        </div>
-
-        <div className=" w-full px-[20px] pb-[40px]">
-          <Tablet />
-        </div>
-
-        {/* <div className=" flex flex-col gap-2">
-          <h2 className="font-bold text-[20px]">Trip Itinerary</h2>
-          <div className="flex items-center gap-5">
-            <i className="text-[20px]">
-              <BsFillArrowRightCircleFill />
-            </i>
-            <p>{trip.itinerary}</p>
-          </div>
-        </div>
-
-        <div className="flex justify-around">
-          <div className="flex items-center gap-2"> */}
-        {/* <div> */}
-        {/* {serverIncludes.map((Includes, index) => {
-          <ul key={index}>
-            <li>{Includes}</li>
-          </ul>;
-        })} */}
-        {/* <p>{List}</p> */}
-        {/* </div> */}
-
-        {/* <div>
-              {trip.tripIncludes.map((tripData, index) => {
-                return (
-                  <ul className="flex items-center" key={index}>
-                    <i className="text-[30px] text-[#008000]">
-                      <TiTick />
-                    </i>
-                    <li>{tripData}</li>
-                  </ul>
-                );
-              })}
-            </div> */}
-        {/* </div>
-          <div className="flex items-center gap-2">
-            <i className="text-[30px] text-[#FF0000]">
-              <MdCancel />
-            </i>
-            <p>{trip.tripExcludes}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <h2 className="font-bold text-[20px]">Species</h2>
-          <div className="flex gap-2 items-center">
-            <i className="text-[22px]">
-              <GiHummingbird />
-            </i>
-            <p>{trip.species}</p>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <h2 className="font-bold text-[20px]">Trip Advise</h2>
-          <div className="flex gap-2 items-center">
-            <i className="text-[22px]">
-              <BsFillArrowRightCircleFill />
-            </i>
-            <p>{trip.tripAdvise}</p>
-          </div>
-        </div> */}
-
-        {/* <div>
-          <div>
-            <ul>
-              <li>{trip.tripExcludes}</li>
-            </ul>
-          </div>
-        </div> */}
-      </div>
-      {/* Booking Section */}
-      <div className="mx-auto bg-[#fff] md:border-t-0 border-t-[5px] border-t-[#f8f] shadow-lg shadow-[#f9f] px-[20px] py-[15px] rounded-lg">
-        <h2 className="font-bold text-center text-[20px] pb-[15px]">
-          BOOK NOW
-        </h2>
-        <form className="w-full" onSubmit={(e) => submit(e)}>
-          <div className="mb-5">
-            <label
-              htmlFor="name"
-              className="mb-3 block text-base font-medium text-[#07074D]"
-            >
-              Full Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              id="name"
-              onChange={(e) => handle(e)}
-              value={data.name}
-              placeholder="Full Name"
-              className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-            />
-          </div>
-          <div className="mb-5">
-            <label
-              htmlFor="country"
-              className="mb-3 block text-base font-medium text-[#07074D]"
-            >
-              Country
-            </label>
-            <input
-              type="text"
-              name="country"
-              id="country"
-              onChange={(e) => handle(e)}
-              value={data.country}
-              placeholder="Country"
-              className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-            />
-          </div>
-          <div className="mb-5">
-            <label
-              htmlFor="phone"
-              className="mb-3 block text-base font-medium text-[#07074D]"
-            >
-              Phone Number
-            </label>
-            <input
-              type="text"
-              name="phone"
-              id="phone"
-              onChange={(e) => handle(e)}
-              value={data.phone}
-              placeholder="Enter your phone number"
-              className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-            />
-          </div>
-          <div className="mb-5">
-            <label
-              htmlFor="email"
-              className="mb-3 block text-base font-medium text-[#07074D]"
-            >
-              Email Address
-            </label>
-            <input
-              type="email"
-              name="email"
-              id="email"
-              onChange={(e) => handle(e)}
-              value={data.email}
-              placeholder="Enter your email"
-              className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-            />
-          </div>
-          <div className="-mx-3 flex flex-wrap">
-            <div className="w-full px-3 sm:w-1/2">
-              <div className="mb-5">
-                <label
-                  // htmlFor="date"
-                  className="mb-3 block text-base font-medium text-[#07074D]"
-                >
-                  Expected Travel Date
-                </label>
-
-                <input
-                  type="date"
-                  name="date"
-                  id="date"
-                  onChange={(e) => handle(e)}
-                  value={data.date}
-                  className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-                />
+          <div className="flex gap-[20px] w-full justify-between">
+            <div className="w-[700px]">
+              <div>
+                <h2 className="font-bold text-[30px]">{trip.tripName}</h2>
               </div>
-            </div>
-            <div className="w-full px-3 sm:w-1/2">
-              <div className="mb-5">
-                <label
-                  htmlFor="time"
-                  className="mb-3 block text-base font-medium text-[#07074D]"
-                >
-                  Arrival Time
-                </label>
-                <input
-                  type="time"
-                  name="time"
-                  id="time"
-                  onChange={(e) => handle(e)}
-                  value={data.time}
-                  className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-                />
+              <div className="flex gap-2 items-center ">
+                <p className="text-[30px] font-bold">{`$${trip.minPrice} `}</p>
+                <p>{` / ${trip.minDays} days`}</p>
               </div>
+
+              <div className="flex flex-col gap-2">
+                <h2 className="text-[25px] font-bold">Description</h2>
+
+                {descriptionArray.map((values) => {
+                  return (
+                    <div key={id} className="flex flex-col gap-5">
+                      <p>{values}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <Tablet />
             </div>
-          </div>
-          <div className="mb-5 pt-3">
-            <label
-              htmlFor="travellerNumber"
-              className="mb-5 block text-base font-semibold text-[#07074D] sm:text-xl"
-            >
-              Number of Travellers
-            </label>
-            <div className="-mx-3 flex flex-wrap">
-              <div className="w-full px-3 sm:w-1/2">
+
+            <div className="w-[500px] mx-auto bg-[#fff] md:border-t-0 border-t-[5px] border-t-[#f8f] shadow-lg shadow-[#f9f] px-[20px] py-[15px] rounded-lg">
+              <h2 className="font-bold text-center text-[20px] pb-[15px]">
+                BOOK NOW
+              </h2>
+              <form className="w-full" onSubmit={(e) => submit(e)}>
                 <div className="mb-5">
+                  <label
+                    htmlFor="name"
+                    className="mb-3 block text-base font-medium text-[#07074D]"
+                  >
+                    Full Name
+                  </label>
                   <input
-                    type="number"
-                    name="travellerNumber"
-                    id="travellerNumber"
+                    type="text"
+                    name="name"
+                    id="name"
                     onChange={(e) => handle(e)}
-                    value={data.travellerNumber}
-                    placeholder="Adults"
+                    value={data.name}
+                    placeholder="Full Name"
                     className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                   />
                 </div>
-              </div>
-              <div className="w-full px-3 sm:w-1/2">
                 <div className="mb-5">
+                  <label
+                    htmlFor="country"
+                    className="mb-3 block text-base font-medium text-[#07074D]"
+                  >
+                    Country
+                  </label>
                   <input
-                    type="number"
-                    name="children"
-                    id="children"
+                    type="text"
+                    name="country"
+                    id="country"
                     onChange={(e) => handle(e)}
-                    value={data.children}
-                    placeholder="Children"
+                    value={data.country}
+                    placeholder="Country"
                     className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                   />
                 </div>
-              </div>
+                <div className="mb-5">
+                  <label
+                    htmlFor="phone"
+                    className="mb-3 block text-base font-medium text-[#07074D]"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    name="phone"
+                    id="phone"
+                    onChange={(e) => handle(e)}
+                    value={data.phone}
+                    placeholder="Enter your phone number"
+                    className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                  />
+                </div>
+                <div className="mb-5">
+                  <label
+                    htmlFor="email"
+                    className="mb-3 block text-base font-medium text-[#07074D]"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    onChange={(e) => handle(e)}
+                    value={data.email}
+                    placeholder="Enter your email"
+                    className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                  />
+                </div>
+                <div className="-mx-3 flex flex-wrap">
+                  <div className="w-full px-3 sm:w-1/2">
+                    <div className="mb-5">
+                      <label
+                        // htmlFor="date"
+                        className="mb-3 block text-base font-medium text-[#07074D]"
+                      >
+                        Expected Travel Date
+                      </label>
+
+                      <input
+                        type="date"
+                        name="date"
+                        id="date"
+                        onChange={(e) => handle(e)}
+                        value={data.date}
+                        className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                      />
+                    </div>
+                  </div>
+                  <div className="w-full px-3 sm:w-1/2">
+                    <div className="mb-5">
+                      <label
+                        htmlFor="time"
+                        className="mb-3 block text-base font-medium text-[#07074D]"
+                      >
+                        Arrival Time
+                      </label>
+                      <input
+                        type="time"
+                        name="time"
+                        id="time"
+                        onChange={(e) => handle(e)}
+                        value={data.time}
+                        className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="mb-5 pt-3">
+                  <label
+                    htmlFor="travellerNumber"
+                    className="mb-5 block text-base font-semibold text-[#07074D] sm:text-xl"
+                  >
+                    Number of Travellers
+                  </label>
+                  <div className="-mx-3 flex flex-wrap">
+                    <div className="w-full px-3 sm:w-1/2">
+                      <div className="mb-5">
+                        <input
+                          type="number"
+                          name="travellerNumber"
+                          id="travellerNumber"
+                          onChange={(e) => handle(e)}
+                          value={data.travellerNumber}
+                          placeholder="Adults"
+                          className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                        />
+                      </div>
+                    </div>
+                    <div className="w-full px-3 sm:w-1/2">
+                      <div className="mb-5">
+                        <input
+                          type="number"
+                          name="children"
+                          id="children"
+                          onChange={(e) => handle(e)}
+                          value={data.children}
+                          placeholder="Children"
+                          className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <button className="hover:shadow-form w-full rounded-md bg-[#6A64F1] py-3 px-8 text-center text-base font-semibold text-white outline-none">
+                    Book Now
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
-
-          <div>
-            <button className="hover:shadow-form w-full rounded-md bg-[#6A64F1] py-3 px-8 text-center text-base font-semibold text-white outline-none">
-              Book Now
-            </button>
-          </div>
-        </form>
-      </div>
-      {/* </div> */}
-
-      {/* End of Booking Section */}
-      {/* </div> */}
-      {/* <div className="md:px-[70px] px-[20px] pb-[40px]"><Tablet /></div> */}
+        </div>
+      )}
     </div>
   );
 };
