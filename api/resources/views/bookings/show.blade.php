@@ -58,9 +58,9 @@
             <div>
               <h2>Mode of Payment</h2>
               <div class="flex items-center">
-              <p class="pt-[4px] font-bold">*****</p>
+              <p class="pt-[4px] font-bold">***</p>
               <p class="font-bold uppercase text-gray-800 ">{{$booking->paymentMode}}</p>
-              <p class="pt-[4px] font-bold">*****</p>
+              <p class="pt-[4px] font-bold">***</p>
             </div>
             </div>
            
@@ -97,27 +97,27 @@
           </div>
           </div>
 
-          <table class="min-w-full bg-white">
-            <thead class="bg-gray-800 text-white">
-              <tr>
-              <th>
-                Includes
-              </th>
-              <td>Excludes</td>
-              </tr>
-            </thead>
+          <table class="min-w-full bg-white  border-b-2 border-b-[#000] mb-[10px]">
+            <thead class="bg-gray-800 text-white rounded-lg">
+    <tr>
+    <th>Includes</th>
+    <th>Excludes</th>
+  </tr>
+  </thead>
+  <tbody class="text-gray-700">
+    <tr>      
+      <td>
+        <x-includesListing :tripIncludesCsv="$booking->tripIncludes"/>
+        </td>
+      <td> 
+        <x-excludesListing :tripExcludesCsv="$booking->tripExcludes"/>
+        </td>
+    </tr>
+  </tbody>
+ </table>
+          
 
-            <tbody class="text-gray-700">
-              <tr>
-                <td>{{$booking->tripIncludes}}</td>
-                <td>{{$booking->tripExcludes}}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table>
-
-          </table>
+            
 
         <div class="flex justify-end gap-1 items-center">
           <p class="pt-[4px] font-bold">*****</p>
@@ -129,9 +129,21 @@
           <p class="pt-[4px] font-bold">*****</p>
         </div>
 
-        {{-- <div>
-          <h2>Dear {{$booking->name}} you are expected to pay ${{$booking->totalAmount + $booking->totalChildrenPrice}} for your trip.</h2>
-        </div> --}}
+        <div class="italic">
+          <h2 class="font-bold italic">Terms & Conditions</h2>
+          <ul>
+            {{-- <li>Your contract in respect of your holiday is made with CENTRAVEL SAFARIS (‘the Company‘), registered in Uganda and all bookings are subject to these terms and conditions.</li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li> --}}
+          </ul>
+           </div>
         </div>
 
 </x-layout>

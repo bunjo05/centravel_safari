@@ -79,6 +79,7 @@ class TripController extends Controller
           }
  
          $formFields['user_id'] = auth()->id();
+       
  
          Trip::create($formFields);
  

@@ -20,5 +20,9 @@
         <h2>Booking Today</h2>
         <p>{{$todayBooking}}</p>
     </div>
+    {{-- <div>
+        <h2>Pending Trips</h2>
+        <p>{{$pendingTrips}}</p>
+    </div> --}}
 </div>
 </x-layout>

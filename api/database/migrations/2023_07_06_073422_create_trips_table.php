@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('tripExcludes');
             $table->string('itinerary');
             $table->string('tripOverview');
-            $table->longText('description');
+            $table->text('description');
             $table->string('shortDescription');
             $table->string('tripImage');
             $table->string('trending');

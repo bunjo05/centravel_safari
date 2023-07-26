@@ -26,6 +26,7 @@ class DashboardController extends Controller
     $todayBooking = Booking::whereDate('created_at', $todayDate)->count();
     $thisMonthBooking = Booking::whereMonth('created_at', $thisMonth)->count();
     $thisYearBooking = Booking::whereYear('created_at', $thisYear)->count();
+    // $pendingTrips = Booking::where('$booking->bookingStatus' == "Pending")->count();
   
     
 

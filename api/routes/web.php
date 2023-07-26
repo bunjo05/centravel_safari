@@ -4,6 +4,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ListingController;
+use App\Http\Controllers\SpeciesController;
+use App\Http\Controllers\TermsController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -80,3 +82,19 @@ Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->mid
 Route::get('/bookings/{booking}/edit', [BookingController::class, 'edit'])->middleware('auth');
 // Update Booking
 Route::put('/bookings/{booking}', [BookingController::class, 'update'])->middleware('auth');
+
+// Terms & Conditions
+Route::get('/terms', [TermsController::class, 'index'])->middleware('auth');
+
+Route::post('/terms/create', [TermsController::class, 'store'])->middleware('auth');
+
+
+
+// Species Section
+Route::get('/species', [SpeciesController::class, 'index'])->middleware('auth');
+
+// Post Specie
+Route::post('species', [SpeciesController::class, 'store'])->middleware('auth');
+
+// Show Create Trip Form
+Route::get('/species/create', [SpeciesController::class, 'create'])->middleware('auth');

@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Trip extends Model
 {
-    use HasFactory;
+    use HasFactory;   
+
     protected $fillable = [
     'tripName',
     'location', 
@@ -21,14 +22,20 @@ class Trip extends Model
     'soloPrice', 
     'species', 
     'tripAdvise', 
-    'tripIncludes' => 'array', 
-    'tripExcludes'=> 'array', 
+    'tripIncludes', 
+    'tripExcludes', 
     'itinerary', 
     'tripOverview', 
     'description' ,
     'tripImage', 
     'shortDescription',
     'trending'];
+
+    public function scopeFilter($query, array $fitlers) {
+        if($fitlers['includes'] ?? false) {
+            $query->where('tripIncludes', 'like', '%' . request('includes') . '%');
+        }
+    }
 
     // Relationship to User
     public function user() {

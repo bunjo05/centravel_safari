@@ -145,7 +145,7 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
-    {{-- </div> --}}
+   
     
         <div class="mb-6">
             <label
@@ -187,7 +187,7 @@
             <label
                 for="species"
                 class="inline-block text-lg mb-2"
-                >Species in this location</label
+                >Species in this location (Comma Separated)</label
             >
             <input
                 type="text"
@@ -205,9 +205,9 @@
             <label
                 for="tripAdvise"
                 class="inline-block text-lg mb-2"
-                >Trip Advise</label>
+                >Trip Advise (Comma Separated)</label>
 
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripAdvise" placeholder="Enter trip advise" value="{{old('tripAdvise')}}"></textarea>
+            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripAdvise" placeholder="Enter trip advise" value="{{old('tripAdvise')}}">{{old('tripAdvise')}}</textarea>
             @error('tripAdvise')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -217,12 +217,13 @@
             <label
                 for="tripIncludes"
                 class="inline-block text-lg mb-2"
-                >Trip Fee includes</label>           
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripIncludes" placeholder="Enter Trip Fee includes" value="{{old('tripIncludes')}}"></textarea>
+                >Trip Fee includes (Comma Separated)</label>           
+            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripIncludes" placeholder="Enter Trip Fee includes" value="{{old('tripIncludes')}}">{{old('tripIncludes')}}</textarea>
            @error('tripIncludes')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+      
       
     
         <div class="mb-6">
@@ -230,9 +231,9 @@
                 for="tripExcludes"
                 class="inline-block text-lg mb-2"
             >
-                Trip Excludes
+                Trip Excludes (Comma Separated)
             </label>
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripExcludes" placeholder="Enter Trip Fee excludes" value="{{old('tripExcludes')}}"></textarea>
+            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripExcludes" placeholder="Enter Trip Fee excludes" value="{{old('tripExcludes')}}">{{old('tripExcludes')}}</textarea>
       
             @error('tripExcludes')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -244,9 +245,9 @@
                 for="shortDescription"
                 class="inline-block text-lg mb-2"
             >
-                Trip Short Description
+                Trip Short Description (Double dot (..) Separated)
             </label>
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="shortDescription" placeholder="Enter Trip Short Description" value="{{old('shortDescription')}}"></textarea>
+            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="shortDescription" placeholder="Enter Trip Short Description" value="{{old('shortDescription')}}">{{old('shortDescription')}}</textarea>
            @error('shortDescription')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -257,9 +258,9 @@
                 for="tripOverview"
                 class="inline-block text-lg mb-2"
             >
-                Trip Overview
+                Trip Overview (Double dot (..) Separated)
             </label>
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripOverview" placeholder="Enter Trip overview" value="{{old('tripOverview')}}"></textarea>
+            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripOverview" placeholder="Enter Trip overview" value="{{old('tripOverview')}}">{{old('tripOverview')}}</textarea>
             @error('tripOverview')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -270,9 +271,9 @@
                 for="itinerary"
                 class="inline-block text-lg mb-2"
             >
-                Trip Itinerary
+                Trip Itinerary (Comma Separated)
             </label>
-            <textarea placeholder="Trip Itinerary" type="text" class="border border-gray-200 rounded p-2 w-full" name="itinerary" value="{{old('itinerary')}}"> </textarea>
+            <textarea placeholder="Trip Itinerary" type="text" class="border border-gray-200 rounded p-2 w-full" name="itinerary" value="{{old('itinerary')}}">{{old('itinerary')}}</textarea>
             @error('itinerary')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -284,14 +285,16 @@
                     for="description"
                     class="inline-block text-lg mb-2"
                 >
-                    Trip Description
+                    Trip Description  (Double dot (..) Separated)
                 </label>
             <textarea
                 class="border border-gray-200 rounded p-2 w-full"
                 name="description"
                 rows="10"
                 placeholder="Enter Trip Description" value="{{old('description')}}"
-            ></textarea>
+            >{{old('description')}}</textarea>
+          
+            
             @error('description')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -336,5 +339,5 @@
     </form>
 </div>
     {{-- </x-card> --}}
+
   </x-layout>
-  

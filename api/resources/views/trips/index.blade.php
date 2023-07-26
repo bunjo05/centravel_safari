@@ -32,6 +32,7 @@
           <p>{{$trip->shortDescription}}</p></td>
         <td class="text-left py-3 px-4">{{$trip->site}}</td>
         <td class="text-left py-3 px-4">{{$trip->location}}</td>
+        {{-- <td>{{$trip->user_id}}</td> --}}
         <td class="text-left py-3 px-4">
           <ul class="flex gap-5">
             <a href="/trips/{{$trip->id}}/edit">

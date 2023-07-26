@@ -1,10 +1,9 @@
 <?php
-
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\SpeciesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TripController;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -15,12 +14,13 @@ use App\Http\Controllers\TripController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
 // All Trips
 Route::get('/trips', [TripController::class, 'TripShow']);
 
 // Single Trip
 Route::get('/trips/{trip}', [TripController::class, 'apiShowTrip']);
+
+Route::get('/species', [SpeciesController::class, 'SpecieShow']);
 
 // Booking Route
 Route::post('/bookings',[BookingController::class, 'store']);
@@ -28,6 +28,5 @@ Route::post('/bookings',[BookingController::class, 'store']);
 Route::get('/trending', [TripController::class, 'TripTrending']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-
     return $request->user();
 });
