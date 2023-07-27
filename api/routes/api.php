@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SpeciesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,11 @@ Route::post('/bookings',[BookingController::class, 'store']);
 
 Route::get('/trending', [TripController::class, 'TripTrending']);
 
+// Contact Form Route
+Route::post('/contact', [ContactController::class, 'store']);
+
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+

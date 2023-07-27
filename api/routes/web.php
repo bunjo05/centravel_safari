@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\SpeciesController;
@@ -10,7 +11,7 @@ use App\Http\Controllers\TripController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Models\Listing;
+// use App\Models\Listing;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,13 +76,26 @@ Route::post('/users/authenticate', [UserController::class, 'authenticate']);
 // Bookings Sections
 Route::get('/bookings', [BookingController::class, 'index'])->middleware('auth');
 // Single Booking
-Route::get('/bookings/{booking}', [BookingController::class, 'show']);
+Route::get('/bookings/{booking}', [BookingController::class, 'show'])->middleware('auth');
 // Delete Booking
 Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->middleware('auth');
 // Show Edit Form
 Route::get('/bookings/{booking}/edit', [BookingController::class, 'edit'])->middleware('auth');
 // Update Booking
 Route::put('/bookings/{booking}', [BookingController::class, 'update'])->middleware('auth');
+
+
+// Messages Section
+Route::get('/contacts', [ContactController::class, 'index'])->middleware('auth');
+
+// Single Message
+Route::get('/contacts/{contact}', [ContactController::class, 'show'])->middleware('auth');
+
+// Delete Message
+Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->middleware('auth');
+
+// Update Status
+Route::put('/contacts/{contact}', [ContactController::class, 'update'])->middleware('auth');
 
 // Terms & Conditions
 Route::get('/terms', [TermsController::class, 'index'])->middleware('auth');
@@ -98,3 +112,5 @@ Route::post('species', [SpeciesController::class, 'store'])->middleware('auth');
 
 // Show Create Trip Form
 Route::get('/species/create', [SpeciesController::class, 'create'])->middleware('auth');
+
+// 

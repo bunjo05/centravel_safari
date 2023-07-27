@@ -46,9 +46,17 @@
       <li>Trips</li>
       </a> 
 
+      <a href="/species">
+        <li>Species</li>
+        </a>
+
       <a href="/bookings">
       <li>Bookings</li>
       </a>
+
+      <a href="/contacts">
+        <li>Messages</li>
+        </a>
 
       <a href="/users">
       <li>Users</li>

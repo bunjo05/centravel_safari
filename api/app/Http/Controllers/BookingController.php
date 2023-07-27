@@ -15,7 +15,7 @@ class BookingController extends Controller
             'date' => 'required',
             'time' => 'required',
             'travellerNumber' => 'required',
-            'children' => 'required',
+            'children' => '',
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
             'minPrice' => 'required',

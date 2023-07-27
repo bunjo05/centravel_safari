@@ -134,7 +134,7 @@ const TripDetails = () => {
               </div>
 
               <div className="flex flex-col gap-2">
-                <h2 className="text-[25px] font-bold">Description</h2>
+                {/* <h2 className="text-[25px] font-bold">Description</h2> */}
 
                 {descriptionArray.map((values) => {
                   return (
@@ -166,6 +166,7 @@ const TripDetails = () => {
                     id="name"
                     onChange={(e) => handle(e)}
                     value={data.name}
+                    required
                     placeholder="Full Name"
                     className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                   />
@@ -181,6 +182,7 @@ const TripDetails = () => {
                     type="text"
                     name="country"
                     id="country"
+                    required
                     onChange={(e) => handle(e)}
                     value={data.country}
                     placeholder="Country"
@@ -200,6 +202,7 @@ const TripDetails = () => {
                     id="phone"
                     onChange={(e) => handle(e)}
                     value={data.phone}
+                    required
                     placeholder="Enter your phone number"
                     className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                   />
@@ -215,6 +218,7 @@ const TripDetails = () => {
                     type="email"
                     name="email"
                     id="email"
+                    required
                     onChange={(e) => handle(e)}
                     value={data.email}
                     placeholder="Enter your email"
@@ -237,6 +241,7 @@ const TripDetails = () => {
                         id="date"
                         onChange={(e) => handle(e)}
                         value={data.date}
+                        required
                         className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                       />
                     </div>
@@ -253,6 +258,7 @@ const TripDetails = () => {
                         type="time"
                         name="time"
                         id="time"
+                        required
                         onChange={(e) => handle(e)}
                         value={data.time}
                         className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
@@ -276,6 +282,7 @@ const TripDetails = () => {
                           id="travellerNumber"
                           onChange={(e) => handle(e)}
                           value={data.travellerNumber}
+                          required
                           placeholder="Adults"
                           className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
                         />

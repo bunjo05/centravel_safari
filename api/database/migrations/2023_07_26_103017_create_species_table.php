@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('animalImage');
             $table->string('animalName');
             $table->string('animalCategory');
-            $table->string('animalSubCategory')->nullable();;
+            $table->string('animalSubCategory')->nullable();
             $table->text('description');
             $table->timestamps();
         });
