@@ -33,6 +33,8 @@ return new class extends Migration
             $table->text('description');
             $table->string('shortDescription');
             $table->string('tripImage');
+            $table->string('tripImage2');
+            $table->string('tripImage3');
             $table->string('trending');
             $table->timestamps();
         });

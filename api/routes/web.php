@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ListingController;
@@ -97,6 +98,20 @@ Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->mid
 // Update Status
 Route::put('/contacts/{contact}', [ContactController::class, 'update'])->middleware('auth');
 
+
+// Chat Section
+Route::get('/chats', [ChatController::class, 'index'])->middleware(('auth'));
+
+// Single Chat
+Route::get('/chats/{chat}', [ChatController::class, 'show'])->middleware('auth');
+
+// Delete Chat
+Route::delete('/chats/{chat}', [ChatController::class, 'destroy'])->middleware('auth');
+
+// Update Status
+Route::put('chats/{chat}', [ChatController::class, 'update'])->middleware('auth');
+
+
 // Terms & Conditions
 Route::get('/terms', [TermsController::class, 'index'])->middleware('auth');
 
@@ -113,4 +128,3 @@ Route::post('species', [SpeciesController::class, 'store'])->middleware('auth');
 // Show Create Trip Form
 Route::get('/species/create', [SpeciesController::class, 'create'])->middleware('auth');
 
-// 

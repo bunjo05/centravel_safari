@@ -18,6 +18,10 @@ const TripDetails = () => {
   const [serverDays, setserverDays] = useState("");
   const [serverTripDescription, setServerTripDescription] = useState("");
 
+  const [slideData, setSlideData] = useState("");
+
+  // const [serverSlideData, setServerSlideData] = useState("");
+
   useEffect(() => {
     getTrips();
   }, []);
@@ -61,6 +65,13 @@ const TripDetails = () => {
     setserverDays(trip.data.minDays);
     setServerMinPrice(trip.data.minPrice);
     setServerTripDescription(trip.data.description);
+
+    setSlideData([
+      trip.data.tripImage,
+      trip.data.tripImage2,
+      trip.data.tripImage3,
+    ]);
+
     setLoading(false);
   };
 
@@ -85,7 +96,11 @@ const TripDetails = () => {
     soloPrice: "",
   });
 
+  // console.log(slideData);
+
   const descriptionArray = serverTripDescription.split("..");
+
+  // const slideDataArray = slideData.split(",");
 
   function handle(e) {
     const newdata = { ...data };
@@ -94,9 +109,9 @@ const TripDetails = () => {
   }
 
   return (
-    <div className="pb-[30px] pt-[130px] md:flex md:gap-10 gap-[20px] px-[30px]">
+    <div className="pb-[30px] pt-[120px] md:flex md:gap-10 gap-[20px] px-[20px]">
       {loading ? (
-        <div className="bg-[#] w-full h-screen flex flex-col items-center justify-center">
+        <div className="w-full h-screen flex flex-col items-center justify-center">
           <svg
             aria-hidden="true"
             class="inline w-[70px] h-[70px] mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
@@ -123,8 +138,8 @@ const TripDetails = () => {
             alt=""
           />
 
-          <div className="flex gap-[20px] w-full justify-between">
-            <div className="w-[700px]">
+          <div className="md:flex gap-[20px] w-full justify-between">
+            <div className="md:w-[700px]">
               <div>
                 <h2 className="font-bold text-[30px]">{trip.tripName}</h2>
               </div>
@@ -134,8 +149,6 @@ const TripDetails = () => {
               </div>
 
               <div className="flex flex-col gap-2">
-                {/* <h2 className="text-[25px] font-bold">Description</h2> */}
-
                 {descriptionArray.map((values) => {
                   return (
                     <div key={id} className="flex flex-col gap-5">
@@ -148,7 +161,7 @@ const TripDetails = () => {
               <Tablet />
             </div>
 
-            <div className="w-[500px] mx-auto bg-[#fff] md:border-t-0 border-t-[5px] border-t-[#f8f] shadow-lg shadow-[#f9f] px-[20px] py-[15px] rounded-lg">
+            <div className="md:w-[500px] mt-[30px] md:mt-0 mx-auto bg-[#fff] md:border-t-0 border-t-[5px] border-t-[#f8f] shadow-lg shadow-[#f9f] px-[20px] py-[15px] rounded-lg">
               <h2 className="font-bold text-center text-[20px] pb-[15px]">
                 BOOK NOW
               </h2>

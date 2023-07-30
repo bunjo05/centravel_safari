@@ -11,6 +11,7 @@ import Species from "./components/Species";
 import TripDetails from "./components/trips/TripDetails";
 import TripsPage from "./components/trips/TripsPage";
 import ThanksPage from "./components/contact/ThanksPage";
+import Chat from "./components/Chat";
 
 const App = () => {
   return (
@@ -34,6 +35,7 @@ const App = () => {
         <Route path="/western-uganda" element={<WesternUganda />} />
         <Route path="/central-uganda" element={<CentralUganda />} /> */}
       </Routes>
+      <Chat />
       <Footer />
     </>
   );

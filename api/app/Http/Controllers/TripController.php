@@ -30,7 +30,6 @@ class TripController extends Controller
         return Trip::find($trending);
      }
      
- 
      //Show single listing
      public function show(Trip $trip) {
          return view('trips.show', [
@@ -70,12 +69,22 @@ class TripController extends Controller
             'tripOverview' => 'required', 
             'description' => 'required',
             'tripImage' => 'required', 
+            'tripImage2' => 'required', 
+            'tripImage3' => 'required', 
             'shortDescription' => 'required',
             'trending' => 'required',
          ]);
  
          if($request->hasFile('tripImage')) {
             $formFields['tripImage'] = $request->file('tripImage')->store('tripImages','public');
+          }
+
+          if($request->hasFile('tripImage2')) {
+            $formFields['tripImage2'] = $request->file('tripImage2')->store('tripImages','public');
+          }
+ 
+          if($request->hasFile('tripImage3')) {
+            $formFields['tripImage3'] = $request->file('tripImage3')->store('tripImages','public');
           }
  
          $formFields['user_id'] = auth()->id();

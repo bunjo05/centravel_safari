@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FaBars, FaTimes } from "react-icons/fa";
+import CentravelLogo from "../../assets/safari_max_uganda.svg";
 
 const Navbar = () => {
   const [nav, setNav] = useState(false);
@@ -36,7 +37,8 @@ const Navbar = () => {
     <div className="text-[20px] z-10 w-full h-[80px] flex  justify-between items-center px-[30px] bg-[#824026] text-gray-300 ">
       <div>
         <Link to="/">
-          <h1 className="pl-4 text-3xl font-bold text-[#FAF8F6]">CENTRAVEL</h1>
+          <img className="w-[80px]" src={CentravelLogo} alt="" />
+          {/* <h1 className="pl-4 text-3xl font-bold text-[#FAF8F6]">CENTRAVEL</h1> */}
         </Link>
       </div>
 

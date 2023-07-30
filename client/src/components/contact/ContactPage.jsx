@@ -18,7 +18,7 @@ const ContactPage = () => {
         subject: data.subject,
         status: "Unread",
       })
-      .then(navigate("/thank-you"));
+      .then(navigate("/"));
   }
 
   const [data, setData] = useState({

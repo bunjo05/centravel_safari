@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SpeciesController;
 use Illuminate\Http\Request;
@@ -30,6 +31,9 @@ Route::get('/trending', [TripController::class, 'TripTrending']);
 
 // Contact Form Route
 Route::post('/contact', [ContactController::class, 'store']);
+
+// Chat Form Route
+Route::post("/chat", [ChatController::class, 'store']);
 
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

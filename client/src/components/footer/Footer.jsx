@@ -34,7 +34,7 @@ const Footer = () => {
         </div>
 
         {/* Subscribe */}
-        <form className="flex flex-col justify-center items-center" action="">
+        {/* <form className="flex flex-col justify-center items-center" action="">
           <div className="flex gap-3">
             <input
               className="w-[270px] py-[10px] px-[5px] border-b-[1px] border-b-[#000] outline-none text-[#000] rounded-md"
@@ -50,7 +50,7 @@ const Footer = () => {
               Subscribe
             </button>
           </div>
-        </form>
+        </form> */}
       </div>
       <div className="flex justify-center p-[20px] border-t-[10px] border-[#F3A800] border-w-[10px] font-bold">
         <div className="mt-[3px] mr-[5px] ">

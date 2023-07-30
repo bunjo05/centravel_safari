@@ -28,6 +28,8 @@ class Trip extends Model
     'tripOverview', 
     'description' ,
     'tripImage', 
+    'tripImage2',
+    'tripImage3',
     'shortDescription',
     'trending'];
 
@@ -40,5 +42,9 @@ class Trip extends Model
     // Relationship to User
     public function user() {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function images() {
+        return $this->hasMany(Image::class);
     }
 }

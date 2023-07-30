@@ -80,9 +80,9 @@ const Tablet = () => {
   };
 
   return (
-    <div className="flex gap-5 mt-[40px]">
-      <div>
-        <div className="px-[20px] py-[15px] rounded-md flex flex-col justify-between bg-[#F3A801]">
+    <div className="md:flex gap-5 mt-[40px]">
+      <div className="">
+        <div className="px-[20px] py-[15px] rounded-md flex md:flex-col justify-between bg-[#F3A801]">
           <button
             onClick={ItinerarySelect}
             className={"px-[7px] py-[5px] " + getActiveButton("itinerary")}

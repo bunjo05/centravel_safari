@@ -56,7 +56,11 @@
 
       <a href="/contacts">
         <li>Messages</li>
-        </a>
+      </a>
+
+      <a href="/chats">
+        <li>Chat</li>
+      </a>
 
       <a href="/users">
       <li>Users</li>
