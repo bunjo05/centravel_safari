@@ -16,10 +16,7 @@ class TripController extends Controller
          ]);
      }
 
-    //  Show trending trips to api
-    //  public function trending() {
-    //     return 
-    //  }
+
 
     //  Show All trip in API
      public function TripShow() {

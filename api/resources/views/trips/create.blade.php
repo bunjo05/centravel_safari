@@ -360,7 +360,7 @@
     
         <div class="mb-6">
             <button
-                class="bg-laravel text-white rounded py-2 px-4 hover:bg-black"
+                class="bg-[#1C2434] text-white rounded py-2 px-4 hover:bg-black"
             >Add Trip</button>   
             <a href="/" class="text-black ml-4"> Back </a>
         </div>

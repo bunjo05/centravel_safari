@@ -10,18 +10,11 @@
     integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="//unpkg.com/alpinejs" defer></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              laravel: '#1C2434',
-            },
-          },
-        },
-      }
-  </script>
+  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+</head>
+
+  {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
+
   <title>Admin Dashboard || Centravel Safari</title>
 </head>
 
@@ -37,32 +30,32 @@
     </div>
   </div>
   <div class="mt-[60px] ml-[10px]">
-  <div class="h-screen fixed w-[200px] text-[#fff] bg-laravel rounded-md px-[20px]">
+  <div class="h-screen fixed w-[200px] text-[#fff] bg-[#1C2434] rounded-md px-[20px]">
     <ul class="flex flex-col gap-[10px] py-[20px]">
-      <a href="/">
+      <a href="/admin/dashboard">
       <li>Dashboard</li>
       </a>
-      <a href="/trips">
+      <a href="/admin/trips">
       <li>Trips</li>
       </a> 
 
-      <a href="/species">
+      <a href="/admin/species">
         <li>Species</li>
         </a>
 
-      <a href="/bookings">
+      <a href="/admin/bookings">
       <li>Bookings</li>
       </a>
 
-      <a href="/contacts">
-        <li>Messages</li>
+      <a href="/admin/contacts">
+        <li>Contact</li>
       </a>
 
-      <a href="/chats">
+      <a href="/admin/chats">
         <li>Chat</li>
       </a>
 
-      <a href="/users">
+      <a href="/admin/users">
       <li>Users</li>
       </a>
 

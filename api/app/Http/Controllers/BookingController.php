@@ -15,11 +15,11 @@ class BookingController extends Controller
             'date' => 'required',
             'time' => 'required',
             'travellerNumber' => 'required',
-            'children' => '',
+            'children' => 'required',
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-            'minPrice' => 'required',
-            'paymentMode' => 'required'
+            // 'minPrice' => '',
+            'paymentMode' => ''
         ]);
         return Booking::create($request->all());
     }

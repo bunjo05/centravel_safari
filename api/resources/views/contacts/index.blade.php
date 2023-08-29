@@ -1,5 +1,8 @@
 <x-layout>
-    <h2>Contact Forms</h2>
+  <div>
+    <div class="flex justify-between mr-[100px]">
+      <h2 class="text-[30px] font-bold mb-[15px]">Contacts</h2>
+</div>
     <div>
         @unless(count($contacts) == 0)
 

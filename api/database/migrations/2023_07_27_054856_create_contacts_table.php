@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
             $table->string('names');
             $table->string('email');
-            $table->string('phone');
+            $table->string('country');
             $table->text('message');
             $table->string('subject');
-            $table->enum('status', ['Read', 'Unread'])->default('Unread');
+            // $table->enum('status', ['Read', 'Unread'])->default('Unread');
             $table->timestamps();
 
         });

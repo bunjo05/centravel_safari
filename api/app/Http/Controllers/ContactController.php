@@ -7,7 +7,12 @@ use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    public function store(Request $request) {
+
+    public function show() {
+        return view('frontend.contact');
+    }
+
+        public function store(Request $request) {
         $request->validate([
             'names' => 'required',
             'email' => 'required',
@@ -35,11 +40,11 @@ class ContactController extends Controller
     }
 
     // Show Single Contact
-    public function show(Contact $contact) {
-        return view('contacts.show', [
-            'contact' => $contact
-        ]);
-    }
+    // public function show(Contact $contact) {
+    //     return view('contacts.show', [
+    //         'contact' => $contact
+    //     ]);
+    // }
 
     // Delete Contact
     public function destroy(Contact $contact) {

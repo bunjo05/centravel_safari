@@ -14,6 +14,6 @@ class Contact extends Model
         'phone',
         'message',
         'subject',
-        'status'
+        // 'status'
     ];
 }

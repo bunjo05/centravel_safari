@@ -1,15 +1,12 @@
 <x-layout>
+  <div>
+    <div class="flex justify-between mr-[100px]">
+      <h2 class="text-[30px] font-bold mb-[15px]">Bookings </h2>
 
-    <div>
-  
-      @unless(count($bookings) == 0)
       
-      <div class="flex align-end bg-laravel w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
-        <a href="/add-admin">
-        <button>Add New Booking</button>
-        </a>
-      </div>
-     
+</div>
+      
+        @unless(count($bookings) == 0)
   <div class="px-[10px] py-8 w-full">
     <div class="shadow overflow-hidden rounded border-b border-gray-200">
       <table class="min-w-full bg-white">

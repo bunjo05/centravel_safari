@@ -5,7 +5,7 @@
       <h2 class="text-2xl font-bold uppercase mb-1">Admin Login</h2>
        </header>
 
-    <form method="POST" action="/users/authenticate">
+    <form method="POST" action="/admin/users/authenticate">
       @csrf
 
       <div class="mb-6">
@@ -30,7 +30,7 @@
       </div>
 
       <div class="mb-6">
-        <button type="submit" class="bg-laravel text-white rounded py-2 px-4 hover:bg-black">
+        <button type="submit" class="bg-laravel text-white rounded py-2 px-4 hover:bg-black w-full">
           Sign In
         </button>
       </div>

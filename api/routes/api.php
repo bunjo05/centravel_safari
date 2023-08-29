@@ -2,6 +2,7 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SpeciesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,7 @@ Route::get('/trips/{trip}', [TripController::class, 'apiShowTrip']);
 Route::get('/species', [SpeciesController::class, 'SpecieShow']);
 
 // Booking Route
-Route::post('/bookings',[BookingController::class, 'store']);
+Route::post('/bookings', [HomeController::class, 'store']);
 
 Route::get('/trending', [TripController::class, 'TripTrending']);
 

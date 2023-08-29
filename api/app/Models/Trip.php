@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 class Trip extends Model
 {
     use HasFactory;   
+    use Sluggable;
 
     protected $fillable = [
     'tripName',
@@ -37,6 +39,15 @@ class Trip extends Model
         if($fitlers['includes'] ?? false) {
             $query->where('tripIncludes', 'like', '%' . request('includes') . '%');
         }
+    }
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'tripName'
+            ]
+        ];
     }
 
     // Relationship to User

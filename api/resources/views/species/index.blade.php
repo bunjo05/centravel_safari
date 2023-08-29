@@ -1,13 +1,18 @@
 <x-layout>
-<div>
-    @unless(count($species) == 0)
-    <div class="flex align-end bg-laravel w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
-        <a href="/species/create">
-        <button>Add New Species</button>
-        </a>
-      </div>
+  <div>
+    <div class="flex justify-between mr-[100px]">
+      <h2 class="text-[30px] font-bold mb-[15px]">Species </h2>
 
-      
+      <div>
+      <a href="/species/create">
+      <div class="flex align-end bg-laravel w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
+        <button>Add Specie</button>
+      </div>
+    </a>
+  </div>
+</div>
+
+      @unless(count($species) == 0)
       <div class="px-[10px] py-8 w-full">
         <div class="shadow overflow-hidden rounded border-b border-gray-200">
           <table class="min-w-full bg-white">

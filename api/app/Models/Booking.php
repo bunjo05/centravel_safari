@@ -9,6 +9,7 @@ class Booking extends Model
 {
     use HasFactory;
     protected $fillable = [
+        // 'tripName',
         'name',
         'country',
         'phone',
@@ -18,7 +19,7 @@ class Booking extends Model
         'travellerNumber',
         'children',
         'bookingStatus',
-        'minPrice',
+        // 'minPrice',
         'paymentMode'        
     ];
 

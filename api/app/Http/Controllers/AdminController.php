@@ -73,7 +73,7 @@ class AdminController extends Controller
  
          Trip::create($formFields);
  
-         return redirect('/')->with('message', 'Trip created successfully!');
+         return redirect('/admin/trips')->with('message', 'Trip created successfully!');
      }
  
      // Show Edit Form
@@ -122,7 +122,7 @@ class AdminController extends Controller
              Storage::disk('public')->delete($trip->tripImage);
          }
          $trip->delete();
-         return redirect('/')->with('message', 'Trip deleted successfully');
+         return redirect('/admin/trips')->with('message', 'Trip deleted successfully');
      }
 
      

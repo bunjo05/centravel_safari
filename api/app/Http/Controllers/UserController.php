@@ -37,7 +37,7 @@ class UserController extends Controller
         $formFields['password'] = bcrypt($formFields['password']);
         
         $user->update($formFields);
-        return redirect('/users')->with('message', 'User updated successfully');
+        return redirect('/admin/users')->with('message', 'User updated successfully');
     }
 
     // Create New User
@@ -57,7 +57,7 @@ class UserController extends Controller
         // // Login
         // auth()->login($user);
 
-        return redirect('/users')->with('message', 'User created and logged in');
+        return redirect('/admin/users')->with('message', 'User created and logged in');
     }
 
     // Logout User
@@ -67,7 +67,7 @@ class UserController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('message', 'You have been logged out!');
+        return redirect('/login')->with('message', 'You have been logged out!');
     }
 
     // Show Login Form
@@ -85,7 +85,7 @@ class UserController extends Controller
         if(auth()->attempt($formFields)) {
             $request->session()->regenerate();
 
-            return redirect('/')->with('message', 'You are now logged in!');
+            return redirect('/admin/dashboard')->with('message', 'You are now logged in!');
         }
 
         return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
@@ -93,7 +93,7 @@ class UserController extends Controller
 
     public function destroy(User $user){
         $user->delete();
-        return redirect('/users')->with('message', 'User deleted successfully');
+        return redirect('/admin/users')->with('message', 'User deleted successfully');
     }
 
 }

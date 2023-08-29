@@ -1,12 +1,16 @@
 <x-layout>
   <div>
-    <div class="flex justify-end mr-[100px]">
+    <div class="flex justify-between mr-[100px]">
+      <h2 class="text-[30px] font-bold mb-[15px]">Trips</h2>
+
+      <div>
       <a href="/trips/create">
-      <div class="flex align-end bg-laravel w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
+      <div class="flex align-end bg-[#1C2434] w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
         <button>Add New Trip</button>
       </div>
     </a>
   </div>
+</div>
     @unless(count($trips) == 0)
  
    <!-- component -->
@@ -32,7 +36,6 @@
           <p>{{$trip->shortDescription}}</p></td>
         <td class="text-left py-3 px-4">{{$trip->site}}</td>
         <td class="text-left py-3 px-4">{{$trip->location}}</td>
-        {{-- <td>{{$trip->user_id}}</td> --}}
         <td class="text-left py-3 px-4">
           <ul class="flex gap-5">
             <a href="/trips/{{$trip->id}}/edit">

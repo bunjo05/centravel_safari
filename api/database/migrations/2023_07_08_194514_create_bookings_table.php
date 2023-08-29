@@ -15,11 +15,13 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->string('tripName');
-            $table->integer('minDays');
-            $table->string('tripIncludes');
-            $table->string('tripExcludes');
-            $table->string('soloPrice');
+            // $table->string('tripName');
+
+            // $table->foreignId('id')->nullable();
+            // $table->foreignId('minDays')->constrained();
+            // $table->foreignId('tripIncludes')->constrained()->onDelete('cascade');
+            // $table->foreignId('tripExcludes')->constrained()->onDelete('cascade');
+            // $table->foreignId('soloPrice')->constrained()->onDelete('cascade');
             $table->string('country');
             $table->string('name');
             $table->string('phone');
@@ -27,10 +29,10 @@ return new class extends Migration
             $table->string('date');
             $table->string('time');
             $table->integer('travellerNumber');
-            $table->integer('children')->nullable();
-            $table->integer('minPrice');
+            $table->integer('children');
+            // $table->foreignId('minPrice')->constrained()->onDelete('cascade');
             $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled']) -> default('Pending');
-            $table->enum('paymentMode', ['Cash on Arrival', 'Card Payment']);
+            $table->enum('paymentMode', ['Cash on Arrival', 'Card Payment'])->nullable();
             $table->timestamps();
         });
     }

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('tripName');
+            $table->string('slug')->unique();
             $table->string('location');
             $table->string('rating', 5, 2);
             $table->string('site');
