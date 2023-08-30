@@ -18,6 +18,8 @@ class TripController extends Controller
 
 
 
+
+
     //  Show All trip in API
      public function TripShow() {
             return Trip::all();     

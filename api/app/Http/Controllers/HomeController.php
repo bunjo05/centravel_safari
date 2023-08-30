@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Trip;
+use App\Models\User;
 use App\Models\Booking;
 use App\Models\Contact;
 use Illuminate\Http\Request;
@@ -14,6 +15,25 @@ class HomeController extends Controller
             'trips' => Trip::paginate(8)
         ]);        
     }
+
+    public function homePage() {
+        $westernTrip = Trip::where('location', '=', 'Western Uganda')->count();
+        $easternTrip = Trip::where('location', '=', 'Eastern Uganda')->count();
+        $northernTrip = Trip::where('location', '=', 'Northern Uganda')->count();
+        $centralTrip = Trip::where('location', '=', 'Central Uganda')->count();
+
+
+        return view('frontend.index', compact('westernTrip', 'easternTrip', 'northernTrip', 'centralTrip'));
+    }
+
+    public function TripCount() {
+       
+        $totalTrips = Trip::count();    
+        $totalUsers = User::count();
+        $westernTrip = Trip::where('location', '=', 'Western Uganda')->count();
+
+        return view('frontend.index', compact('westernTrip'));
+     }
 
     // Show Single Trip
     public function show(Trip $trip) {

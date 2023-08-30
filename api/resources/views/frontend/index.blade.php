@@ -99,15 +99,12 @@
 </div> --}}
 
 
-<div class="px-[40px] flex flex-col gap-5 bg-[#F8F9FA] py-[40px] my-[20px]">
-    <h2 class="text-[30px] font-bold">Top Destinations</h2>
-
-
-    
+{{-- <div class="px-[40px] flex flex-col gap-5 bg-[#F8F9FA] py-[40px] my-[20px]">
+    <h2 class="text-[30px] font-bold">Top Destinations</h2>    
 
 <div class="flex justify-evenly gap-5">
 
-    <div class="w-[300px] bg-[#fff] border-[1px] hover:shadow-[#000] hover:shadow-md border-laravel pb-[10px] rounded-b-md">
+    <div class="w-[300px] bg-[#fff] border-[1px] hover:shadow-[#000] hover:shadow-md border-[#1C776F] pb-[10px] rounded-b-md">
     <img class="h-[150px] w-full object-cover" src="/images/screen.png" alt="">
 <div class="flex flex-col gap-[5px] px-[10px]">
     <h2 class="text-[20px] text-[#1C776F] hover:font-bold">
@@ -130,7 +127,7 @@
            
     </div>
     </div>
-</div>
+</div> --}}
 
 <div class="px-[40px] bg-[#FFF7ED] py-[60px] -mt-[20px] text-[50px] flex gap-5 text-center justify-between">
     <div class="flex flex-col gap-2">
@@ -155,33 +152,33 @@
     <div class="flex gap-5 justify-evenly text-[#fff]">
         <div class="">
             <img class="h-[200px] w-[350px] object-cover" src="/images/screen.png" alt="">
-            <div class="bg-laravel py-[5px] px-[10px] flex justify-between rounded-b-lg">         
+            <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Eastern Uganda</h2>
-            <p>(5) sites</p>
+            <p>({{$easternTrip}})</p>
             </div>
         </div>
 
         <div>
             <img class="h-[200px] w-[350px] object-cover" src="/images/screen.png" alt="">
-            <div class="bg-laravel py-[5px] px-[10px] flex justify-between rounded-b-lg">         
+            <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Western Uganda</h2>
-            <p>(5) sites</p>
+            <p>({{$westernTrip}})</p>
             </div>
         </div>
 
         <div>
             <img class="h-[200px] w-[350px] object-cover" src="/images/screen.png" alt="">
-            <div class="bg-laravel py-[5px] px-[10px] flex justify-between rounded-b-lg">         
+            <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Northern Uganda</h2>
-            <p>(5) sites</p>
+            <p>({{$northernTrip}})</p>
             </div>
         </div>
 
         <div>
             <img class="h-[200px] w-[350px] object-cover" src="/images/screen.png" alt="">
-            <div class="bg-laravel py-[5px] px-[10px] flex justify-between rounded-b-lg">         
+            <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Central Uganda</h2>
-            <p>(5) sites</p>
+            <p>({{$centralTrip}})</p>
             </div>
         </div>
 
@@ -193,10 +190,14 @@
         <h2 class="text-[25px] font-bold text-[#1A2B48]">Get Updates & More</h2>
         <p class="text-[#5E6D77]">Thoughtful thoughts to your inbox</p>
     </div>
+
+    <form action="/subscribe" method="POST" enctype="multipart/form-data">
+        @csrf
     <div class="flex gap-[2px]">
-        <input class="shadow appearance-none border rounded w-[400px] py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="email" type="email" placeholder="Enter Your Email Address">
+        <input class="shadow appearance-none border rounded w-[400px] py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="email" value="{{old('email')}}" type="email" placeholder="Enter Your Email Address"/>
         <button class="bg-[#1C776F] hover:bg-[#36BCA1] text-[#fff]  px-[10px] rounded-md">Subscribe</button>
     </div>
+    </form>
 </div>
 
 </x-frontLayout>

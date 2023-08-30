@@ -47,11 +47,11 @@
                 <li>Edit</li>
               </a>
 
-              <a href="/bookings/{{$booking->id}}">
+              <a href="/admin/bookings/{{$booking->id}}">
               <li>View</li>
               </a>
 
-              <form method="POST" action="/bookings/{{$booking->id}}">
+              <form method="POST" action="/admin/bookings/{{$booking->id}}">
                 @csrf
                 @method('DELETE')
                 <button class="text-red-500">Delete</button>

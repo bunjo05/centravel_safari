@@ -40,6 +40,9 @@
     {{$slot}}
   </div>
 </div>
+
+<x-flash-message />
+
   <x-flash-message />
   <footer class="mt-[20px] rounded-t-[20px] mx-[5px] shadow-[60px_0_35px_15px_rgba(0,0,0,0.3)]">
     <div class="flex justify-between px-[40px] py-[50px]">
@@ -91,6 +94,7 @@
        <p class="text-[18px] font-bold">Copyright &copy {{ date('Y') }} by Centravel Safari Limited</p>
     </div>
   </footer>
+  
 </body>
 
 </html>

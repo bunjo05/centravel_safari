@@ -1,7 +1,7 @@
 <x-frontLayout>
     <div class="mt-[100px]">
         
-        <div class="sampleBackground justify-center items-center flex text-[#fff] text-[50px]">
+        <div class=" justify-center items-center flex text-[50px]">
           About Us
         </div>
         <div class="text-[25px] py-[45px] bg-[#fdf5e8] text-center justify-center items-center flex">
@@ -31,7 +31,7 @@
           </p>
         </div>
   
-        <div class="sampleBackground justify-center items-center flex text-[#fff] text-[50px]">
+        <div class="sampleBackground justify-center items-center flex text-[50px]">
           What we offer
         </div>
         <div class="px-[30px] text-[17px] py-[70px] justify-center flex flex-col gap-10 items-center">
@@ -52,20 +52,20 @@
             recommend to our customers.
           </p>
         </div>
-        <div class="VolunteerBackground justify-center items-center flex text-[#fff] text-[50px]">
+        <div class="VolunteerBackground justify-center items-center flex text-[50px]">
           Volunteering Experience
         </div>
         <div class="px-[30px] text-[17px] py-[70px] justify-center flex flex-col gap-5">
           <p>
-            As a way of giving back to the community,{" "}
+            As a way of giving back to the community,
             <span class="font-bold">Centravel Safaris</span> found it
-            inevitable to work with a charity Organization{" "}
+            inevitable to work with a charity Organization
             <span class="font-bold">
-              {" "}
+            
               <a href="https://hopechildrenfoundations.org">
                 Hope Children's Foundation
               </a>
-            </span>{" "}
+            </span>
             that is based and operating in Uganda providing basic needs of life to
             the vulnerable and orphaned children by providing them with basic
             needs of life to them such as; Food, shelter, education, medication,
@@ -78,7 +78,7 @@
             change.
           </p>
         </div>
-        <div class="font-bold text-[25px] text-center pb-[20px]">
+        {{-- <div class="font-bold text-[25px] text-center pb-[20px]">
           <h2>Volunteers in different activities</h2>
         </div>
         <div class="grid grid-auto-fit gap-5 pb-[30px] px-[15px]">
@@ -94,7 +94,7 @@
               </div>
             );
           })}
-        </div>
+        </div> --}}
       </div>
   
 </x-frontLayout>

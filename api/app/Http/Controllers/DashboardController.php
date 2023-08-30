@@ -17,19 +17,18 @@ class DashboardController extends Controller
     $totalTrips = Trip::count();    
     $totalUsers = User::count();
 
-    $todayDate = Carbon::now()->format('d-m-Y');
+    $todayDate = Carbon::now()->format('y-m-d');
     $thisMonth = Carbon::now()->format('m');
-    $thisYear = Carbon::now()->format('Y');
+    $thisYear = Carbon::now()->format('y');
     
 
     $totalBookings = Booking::count();
-    $todayBooking = Booking::whereDate('created_at', $todayDate)->count();
-    $thisMonthBooking = Booking::whereMonth('created_at', $thisMonth)->count();
-    $thisYearBooking = Booking::whereYear('created_at', $thisYear)->count();
-    // $pendingTrips = Booking::where('$booking->bookingStatus' == "Pending")->count();
-  
-    
+    $todayBooking = Booking::whereDate('date', '=', $todayDate)->count();
+    $pendingBooking = Booking::where('bookingStatus', '=', 'Pending')->count();
+    $thisMonthBooking = Booking::whereMonth('date', '=' ,$thisMonth)->count();
+    $completeBooking = Booking::where('bookingStatus', '=' , 'Completed')->count();
+    $confirmedBooking = Booking::where('bookingStatus', '=', 'Confirmed')->count();    
 
-    return view('users.dashboard', compact('totalTrips', 'totalUsers', 'totalBookings', 'todayBooking', 'thisMonthBooking', 'thisYearBooking'));
+    return view('users.dashboard', compact('totalTrips', 'totalUsers', 'totalBookings', 'todayBooking', 'thisMonthBooking', 'pendingBooking', 'completeBooking', 'confirmedBooking'));
     }
 }

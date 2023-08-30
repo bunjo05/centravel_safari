@@ -7,6 +7,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SpeciesController;
+use App\Http\Controllers\SubscribeController;
 use App\Http\Controllers\TermsController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\UserController;
@@ -35,9 +36,7 @@ use Illuminate\Support\Facades\Route;
 
 
 // Frontend Section
-Route::get('/', function () {
-    return view('frontend.index');
-});
+Route::get('/', [HomeController::class, 'homePage']);
 
 Route::get('/about-us', function () {
     return view('frontend.about');
@@ -56,6 +55,10 @@ Route::get('/contact', [HomeController::class, 'contactPage']);
 
 // Store contact form Data
 Route::post('/contact', [HomeController::class, 'storeContact']);
+
+
+// Subscribe
+Route::post('/subscribe', [SubscribeController::class, 'store']);
 
 
 // All Listings
