@@ -60,9 +60,7 @@
             <h2 class="text-[20px] font-bold">Excludes</h2> 
             <x-excludesListing :tripExcludesCsv="$trip->tripExcludes"/>
         </div>
-    </div>
-
-   
+    </div>  
 
         <div>
             <h2 class="text-[20px] font-bold">Itinerary</h2>
@@ -73,18 +71,15 @@
             <h2 class="text-[20px] font-bold">Trip Advise</h2>
             <x-tripAdviseListing :tripAdviseCsv="$trip->tripAdvise"/>
         </div>
-
 </div>
-
 
     <div class="bg-[#fff] w-full py-[20px] px-[20px] rounded-lg shadow-lg shadow-[#1c776f]  border-l-[2px] border-l-[#1C776F]">
        <div class="flex justify-center gap-2 text-[#1C776F] w-full px-[20px] py-[5px] rounded-lg">
         <h2 class="text-[20px] font-bold text-center uppercase">Booking Now</h2>
        </div>
        <hr/>
-
     
-    <form method="POST" action="/booking" enctype="multipart/form-data">
+    <form method="POST" action="{{url('booking')}}" enctype="multipart/form-data">
         @csrf
     <div class="flex flex-col gap-5 mt-[20px]">   
     

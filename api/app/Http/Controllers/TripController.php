@@ -54,6 +54,8 @@ class TripController extends Controller
             'location' => 'required', 
             'rating'  => 'required', 
             'site' => 'required', 
+            'suitable' => 'required',
+            'type' => 'required',
             'minAge' => 'required', 
             'maxAge' => 'required', 
             'minPrice' => 'required',
@@ -91,7 +93,7 @@ class TripController extends Controller
  
          Trip::create($formFields);
  
-         return redirect('/trips')->with('message', 'Trip created successfully!');
+         return redirect('/admin/trips')->with('message', 'Trip created successfully!');
      }
  
      // Show Edit Form
@@ -107,6 +109,8 @@ class TripController extends Controller
             'location' => 'required', 
             'rating'  => 'required', 
             'site' => 'required', 
+            'suitable' => 'required',
+            'type' => 'required',
             'minAge' => 'required', 
             'maxAge' => 'required', 
             'minPrice' => 'required',

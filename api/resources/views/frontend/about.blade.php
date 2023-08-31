@@ -1,7 +1,7 @@
 <x-frontLayout>
     <div class="mt-[100px]">
         
-        <div class=" justify-center items-center flex text-[50px]">
+        <div class="sampleBackground justify-center items-center flex text-[50px]">
           About Us
         </div>
         <div class="text-[25px] py-[45px] bg-[#fdf5e8] text-center justify-center items-center flex">

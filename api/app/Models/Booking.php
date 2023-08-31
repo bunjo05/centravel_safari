@@ -26,5 +26,4 @@ class Booking extends Model
     public function trip() {
         return $this->belongsTo(Trip::class, 'trip_id');
     }
-
 }

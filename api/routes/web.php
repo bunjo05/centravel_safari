@@ -46,7 +46,7 @@ Route::get('/trips', [HomeController::class, 'index']);
 // Single Trip
 Route::get('/trips/{trip:slug}', [HomeController::class, 'show']);
 
-Route::post('/booking', [HomeController::class, 'store']);
+Route::post('/booking', [HomeController::class, 'store'])->name('booking');
 
 Route::get('/booking', [HomeController::class, 'show']);
 
@@ -54,11 +54,11 @@ Route::get('/booking', [HomeController::class, 'show']);
 Route::get('/contact', [HomeController::class, 'contactPage']);
 
 // Store contact form Data
-Route::post('/contact', [HomeController::class, 'storeContact']);
+Route::post('/contact', [HomeController::class, 'storeContact'])->name('contact');
 
 
 // Subscribe
-Route::post('/subscribe', [SubscribeController::class, 'store']);
+Route::post('/subscribe', [SubscribeController::class, 'store'])->name('subscribe');
 
 
 // All Listings
@@ -67,7 +67,7 @@ Route::get('/admin/trips', [TripController::class, 'index'])->middleware('auth')
 // Show Create Trip Form
 Route::get('/admin/trips/create', [TripController::class, 'create'])->middleware('auth');
 // Store Trip Data
-Route::post('/admin/trips', [TripController::class, 'store'])->middleware('auth');
+Route::post('/admin/trips', [TripController::class, 'store'])->middleware('auth')->name('addTrip');
 // Show Edit Form
 Route::get('/admin/trips/{trip}/edit', [TripController::class, 'edit'])->middleware('auth');
 // Update Trip

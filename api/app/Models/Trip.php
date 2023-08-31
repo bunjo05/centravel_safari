@@ -16,6 +16,8 @@ class Trip extends Model
     'location', 
     'rating',
     'site', 
+    'suitable',
+    'type',
     'minAge',
     'minDays',
     'maxAge', 
@@ -57,5 +59,9 @@ class Trip extends Model
 
     public function images() {
         return $this->hasMany(Image::class);
+    }
+
+    public function booking() {
+        return $this->hasMany(Booking::class);
     }
 }

@@ -10,9 +10,14 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index() {
+    public function index(Request $request) {
+
+        $trip = Trip::when($request->suitable != null, function ($q) use ($request){
+            return $q->where('status_message', $request->suitable);
+        });
+
         return view('frontend.tours', [
-            'trips' => Trip::paginate(8)
+            'trips' => Trip::paginate(8), compact('trip')
         ]);        
     }
 
@@ -58,6 +63,8 @@ class HomeController extends Controller
             // 'minPrice' => '',
             'paymentMode' => ''
         ]);
+
+        $formFields['trip_id']->id();
 
         Booking::create($formFields);
         

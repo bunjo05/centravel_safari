@@ -1,26 +1,32 @@
 <x-frontLayout>
 <div class="mt-[100px] px-[40px]">
-    <div class="flex gap-5 items-center justify-between py-[30px] bg-[#1C776F] mb-[15px] rounded-lg px-[10px]">
-        <h2 class="font-bold text-[20px] text-[#fff]">Filters:</h2>
-        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="" id="">
-            <option value="">Family</option>
-            <option value="">Groups</option>
-            <option value="">Couple</option>
-            <option value="">Solo</option>
+   
+        <form action="" method="GET">
+            <div class="flex gap-5 items-center justify-between py-[20px] mb-[15px] rounded-lg px-[10px] border-b-2 ">
+        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="suitable" id="suitable">
+            <option value="Family">Family</option>
+            <option value="Group">Group</option>
+            <option value="Couple">Couple</option>
+            <option value="Solo">Solo</option>
         </select>
-        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="" id="">
-            <option value="">Western Uganda</option>
-            <option value="">Eastern Uganda</option>
-            <option value="">Northern Uganda</option>
-            <option value="">Central Uganda</option>
+        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="location" id="location">
+            <option value="Western Uganda">Western Uganda</option>
+            <option value="Eastern Uganda">Eastern Uganda</option>
+            <option value="Northern Uganda">Northern Uganda</option>
+            <option value="Central Uganda">Central Uganda</option>
         </select>
-        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="" id="">
-            <option value="">Safari</option>
-            <option value="">Water Sports</option>
-            <option value="">Hiking</option>
-            <option value="">Cultural</option>
+        <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="type" id="type">
+            <option value="Safari">Safari</option>
+            <option value="Water Sports">Water Sports</option>
+            <option value="Hiking">Hiking</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Religious Site">Religious Site</option>
         </select>
+         
+        <button class="bg-[#1C776F] hover:bg-[#36BCA1] text-[#fff] py-[10px] px-[10px] rounded-md px-[40px]">Filter</button>
     </div>
+    </form>
+
 
         @unless(count($trips) == 0)     
        

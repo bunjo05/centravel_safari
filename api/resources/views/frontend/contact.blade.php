@@ -5,7 +5,7 @@
         <h1 class="text-[40px] font-bold">Let's Talk</h1>
         <p>To request a qoute or wish to have further details about our service, contact us directly or fill out the form and we will get back to you promptly.</p>
 
-        <form method="POST" action="/contact" enctype="multipart/form-data">
+        <form method="POST" action="{{url('contact')}}" enctype="multipart/form-data">
             @csrf
 
             <div class="flex flex-col gap-5 mt-[20px]">

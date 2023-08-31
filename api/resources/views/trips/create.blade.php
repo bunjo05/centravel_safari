@@ -4,11 +4,11 @@
         <h2 class="text-2xl font-bold uppercase mb-1">ADD NEW TRIP</h2>
       </header>
   
-      <form method="POST" action="/trips" enctype="multipart/form-data">
+      <form class="mr-[100px]" method="POST" action="/admin/trips" enctype="multipart/form-data">
         @csrf
 
-        <div class="flex gap-5">
-        <div class="mb-6">
+        <div class="flex gap-5 ">
+        <div class="mb-6 w-full">
             <label
                 for="tripName"
                 class="inline-block text-lg mb-2"
@@ -25,7 +25,7 @@
             @enderror
         </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label for="location" class="inline-block text-lg mb-2"
                 >Location</label
             >
@@ -42,7 +42,7 @@
     </div>
     
     <div class="flex gap-5">
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="rating"
                 class="inline-block text-lg mb-2"
@@ -58,8 +58,44 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+        
+            <div class="mb-6 w-full">
+                <label
+                    for="suitable"
+                    class="inline-block text-lg mb-2"
+                    >Suitable:</label
+                >
+                <input
+                    type="text"
+                    class="border border-gray-200 rounded p-2 w-full"
+                    name="suitable"
+                    placeholder="Family, Solo, Group, Couple" value="{{old('suitable')}}"
+                />
+                @error('suitable')
+                <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                @enderror
+            </div>
+        </div>
+
+            <div class="flex gap-5">
+                <div class="mb-6 w-full">
+                    <label
+                        for="type"
+                        class="inline-block text-lg mb-2"
+                        >Trip Type:</label
+                    >
+                    <input
+                        type="text"
+                        class="border border-gray-200 rounded p-2 w-full"
+                        name="type"
+                        placeholder="Safari, Waterfall, Hiking, Cultural, Religious Site" value="{{old('type')}}"
+                    />
+                    @error('type')
+                    <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                    @enderror
+                </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label for="site" class="inline-block text-lg mb-2"
                 >Site</label
             >
@@ -74,7 +110,9 @@
             @enderror
         </div>
     </div>
-    <div class="mb-6">
+
+    <div class="flex gap-5">
+    <div class="mb-6 w-full">
         <label for="minDays" class="inline-block text-lg mb-2"
             >Minimum Days</label
         >
@@ -88,10 +126,9 @@
         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
         @enderror
     </div>
-</div>
     
-    <div class="flex gap-5">
-        <div class="mb-6">
+    {{-- <div class="flex gap-5"> --}}
+        <div class="mb-6 w-full">
             <label
                 for="minAge"
                 class="inline-block text-lg mb-2"
@@ -107,10 +144,11 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+    </div>
     
     
-    
-        <div class="mb-6">
+    <div class="flex gap-5">
+        <div class="mb-6 w-full">
             <label
                 for="maxAge"
                 class="inline-block text-lg mb-2"
@@ -126,10 +164,8 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
-    </div>
         
-        <div class="flex gap-5">
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="minPrice"
                 class="inline-block text-lg mb-2"
@@ -145,9 +181,11 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+    </div>
    
     
-        <div class="mb-6">
+    <div class="flex gap-5">
+        <div class="mb-6 w-full">
             <label
                 for="couplePrice"
                 class="inline-block text-lg mb-2"
@@ -163,10 +201,8 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
-    </div>
 
-    <div class="flex gap-5">
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="soloPrice"
                 class="inline-block text-lg mb-2"
@@ -182,8 +218,10 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+    </div>
     
-        <div class="mb-6">
+    <div class="flex gap-5">
+        <div class="mb-6 w-full">
             <label
                 for="species"
                 class="inline-block text-lg mb-2"
@@ -199,9 +237,8 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
-    </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="tripAdvise"
                 class="inline-block text-lg mb-2"
@@ -212,8 +249,9 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+    </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="tripIncludes"
                 class="inline-block text-lg mb-2"
@@ -226,7 +264,7 @@
       
       
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="tripExcludes"
                 class="inline-block text-lg mb-2"
@@ -240,7 +278,7 @@
             @enderror
         </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="shortDescription"
                 class="inline-block text-lg mb-2"
@@ -253,7 +291,7 @@
             @enderror
         </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="tripOverview"
                 class="inline-block text-lg mb-2"
@@ -266,7 +304,7 @@
             @enderror
         </div>
     
-        <div class="mb-6">
+        <div class="mb-6 w-full">
             <label
                 for="itinerary"
                 class="inline-block text-lg mb-2"
@@ -280,7 +318,7 @@
         </div>
             
     
-            <div class="mb-6">
+            <div class="mb-6 w-full">
                 <label
                     for="description"
                     class="inline-block text-lg mb-2"
@@ -301,7 +339,7 @@
            
         </div>
     
-    
+        <div class="flex gap-5">
     
         <div class="mb-6">
             <label for="tripImage" class="inline-block text-lg mb-2">
@@ -343,6 +381,7 @@
             @error('tripImage3')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
+        </div>
         </div>
     
         <div class="mb-6">

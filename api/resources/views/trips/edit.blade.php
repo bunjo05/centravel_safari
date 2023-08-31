@@ -75,6 +75,36 @@
 </div>
 
 <div class="flex gap-5">
+<div class="mb-6">
+    <label for="suitable" class="inline-block text-lg mb-2"
+        >Suitable</label
+    >
+    <input
+        type="text"
+        class="border border-gray-200 rounded p-2 w-full"
+        name="suitable" value="{{$trip->suitable}}"
+    />
+    @error('suitable')
+    <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+    @enderror
+</div>
+
+<div class="mb-6">
+    <label for="type" class="inline-block text-lg mb-2"
+        >Trip Type:</label
+    >
+    <input
+        type="text"
+        class="border border-gray-200 rounded p-2 w-full"
+        name="type" value="{{$trip->type}}"
+    />
+    @error('type')
+    <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+    @enderror
+</div>
+</div>
+
+<div class="flex gap-5">
   <div class="mb-6">
       <label
           for="minAge"

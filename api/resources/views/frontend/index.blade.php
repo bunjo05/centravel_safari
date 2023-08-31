@@ -191,7 +191,7 @@
         <p class="text-[#5E6D77]">Thoughtful thoughts to your inbox</p>
     </div>
 
-    <form action="/subscribe" method="POST" enctype="multipart/form-data">
+    <form action="{{url('subscribe')}}" method="POST" enctype="multipart/form-data">
         @csrf
     <div class="flex gap-[2px]">
         <input class="shadow appearance-none border rounded w-[400px] py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="email" value="{{old('email')}}" type="email" placeholder="Enter Your Email Address"/>

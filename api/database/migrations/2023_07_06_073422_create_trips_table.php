@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('location');
             $table->string('rating', 5, 2);
             $table->string('site');
+            $table->string('suitable');
+            $table->string('type');
             $table->integer('minDays');
             $table->string('minAge');
             $table->string('maxAge');

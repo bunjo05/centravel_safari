@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class BookingController extends Controller
 {
     public function store(Request $request){
-        $request->validate([
+       $formFields = $request->validate([
             'name' => 'required',
             'phone' => 'required',
             'email' => 'required',
@@ -21,7 +21,12 @@ class BookingController extends Controller
             // 'minPrice' => '',
             'paymentMode' => ''
         ]);
-        return Booking::create($request->all());
+
+        $formFields['user_id'] = auth()->id();
+
+        Booking::create($formFields);
+
+        return redirect('/')->with('message', 'Booking placed successfully.');
     }
 
     // Show Booking Page
