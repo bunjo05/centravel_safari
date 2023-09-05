@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Trip;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Booking extends Model
 {
     use HasFactory;
     protected $fillable = [
-        // 'tripName',
+        'trip_id',
         'name',
         'country',
         'phone',
@@ -19,11 +20,9 @@ class Booking extends Model
         'travellerNumber',
         'children',
         'bookingStatus',
-        // 'minPrice',
         'paymentMode'        
     ];
-
     public function trip() {
-        return $this->belongsTo(Trip::class, 'trip_id');
+        return $this->belongsTo(Trip::class, 'trips_id');
     }
 }

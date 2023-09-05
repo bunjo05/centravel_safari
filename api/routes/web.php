@@ -5,11 +5,15 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExcludesController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IncludesController;
 use App\Http\Controllers\SpeciesController;
 use App\Http\Controllers\SubscribeController;
+use App\Http\Controllers\SuitableController;
 use App\Http\Controllers\TermsController;
 use App\Http\Controllers\TripController;
+use App\Http\Controllers\TripTypeController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 // use App\Models\Listing;
@@ -55,6 +59,34 @@ Route::get('/contact', [HomeController::class, 'contactPage']);
 
 // Store contact form Data
 Route::post('/contact', [HomeController::class, 'storeContact'])->name('contact');
+
+
+
+// Show Create Trip Type Form
+Route::get('/admin/trip-type/create', [TripTypeController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/trip-type', [TripTypeController::class, 'store'])->middleware('auth');
+
+// Show Create Trip Type Form
+Route::get('/admin/suitable/create', [SuitableController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/suitable', [SuitableController::class, 'store'])->middleware('auth');
+
+
+// Show Create Trip Type Form
+Route::get('/admin/include/create', [IncludesController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/include', [IncludesController::class, 'store'])->middleware('auth');
+
+
+// Show Create Trip Type Form
+Route::get('/admin/exclude/create', [ExcludesController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/exclude', [ExcludesController::class, 'store'])->middleware('auth');
+// All Excludes
+Route::get('/admin/exclude', [ExcludesController::class, 'index'])->middleware('auth');
+
+
 
 
 // Subscribe

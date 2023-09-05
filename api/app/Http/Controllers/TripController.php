@@ -2,10 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Excludes;
+use App\Models\Includes;
+use App\Models\Suitable;
 use App\Models\Trip;
+use App\Models\TripType;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use PhpParser\Node\Expr\Include_;
 
 class TripController extends Controller
 {
@@ -15,10 +20,6 @@ class TripController extends Controller
              'trips' => Trip::paginate(6)
          ]);
      }
-
-
-
-
 
     //  Show All trip in API
      public function TripShow() {
@@ -44,17 +45,26 @@ class TripController extends Controller
  
      // Show Create Form
      public function create() {
-         return view('trips.create');
+        $suitables = Suitable::all();
+        $tripTypes = TripType::all();
+        $includes = Includes::all();
+        $excludes = Excludes::all();
+         return view('trips.create', compact('suitables', 'tripTypes', 'includes', 'excludes'));
      }
  
      // Store Listing Data
      public function store(Request $request) {
+
+        // $suitable = 
+        
+        // $formFields ['suitable'] = Suitable::all();
+
          $formFields = $request->validate([
             'tripName' => ['required', Rule::unique('trips', 'tripName')],
             'location' => 'required', 
             'rating'  => 'required', 
             'site' => 'required', 
-            'suitable' => 'required',
+            // 'suitable' => 'required',
             'type' => 'required',
             'minAge' => 'required', 
             'maxAge' => 'required', 

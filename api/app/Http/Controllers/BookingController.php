@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Trip;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -18,11 +19,10 @@ class BookingController extends Controller
             'children' => 'required',
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-            // 'minPrice' => '',
             'paymentMode' => ''
         ]);
 
-        $formFields['user_id'] = auth()->id();
+        // $formFields('trip_id');
 
         Booking::create($formFields);
 

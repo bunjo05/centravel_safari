@@ -39,6 +39,10 @@
       <li>Trips</li>
       </a> 
 
+      <a href="/admin/trip-type/create">
+        <li>Trip Type</li>
+        </a>
+
       <a href="/admin/species">
         <li>Species</li>
         </a>
@@ -46,6 +50,18 @@
       <a href="/admin/bookings">
       <li>Bookings</li>
       </a>
+
+      <a href="/admin/include/create">
+        <li>Includes</li>
+        </a>
+
+        <a href="/admin/exclude/create">
+          <li>Excludes</li>
+          </a>
+
+          <a href="/admin/suitable/create">
+            <li>Suitable</li>
+            </a>
 
       <a href="/admin/contacts">
         <li>Contact</li>

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Includes;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class IncludesController extends Controller
+{
+    public function create() {
+        return view('include.create');
+    }
+
+    public function store(Request $request) {
+        $formFields = $request->validate([
+            'includesName' => ['required', Rule::unique('includes', 'includesName')]
+        ]);
+   
+        $formFields['user_id'] = auth()->id();
+
+        Includes::create($formFields);
+
+        return redirect('/admin/dashboard')->with('message', 'Include Item created Successfully');
+    }
+}

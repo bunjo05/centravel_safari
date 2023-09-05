@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Excludes;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class ExcludesController extends Controller
+{
+    public function index() {
+        return view('exclude.index', [
+            'excludes' => Excludes::paginate(6)
+        ]);
+    }
+
+    public function create() {
+        return view('exclude.create');
+    }
+
+    public function store(Request $request) {
+        $formFields = $request->validate([
+            'excludesName' => ['required', Rule::unique('excludes', 'excludesName')]
+        ]);
+
+        $formFields['user_id'] = auth()->id();
+
+        Excludes::create($formFields);
+
+        return redirect('/admin/dashboard')->with('message', 'Exclude Item created Successfully');
+    }
+}

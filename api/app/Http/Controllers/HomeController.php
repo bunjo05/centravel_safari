@@ -61,11 +61,12 @@ class HomeController extends Controller
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
             // 'minPrice' => '',
-            'paymentMode' => ''
+            'paymentMode' => '',
+            'trips_id' => Booking::class, 'trip_id', 'id'
         ]);
 
-        $formFields['trip_id']->id();
-
+        // $formFields('trip_id') -> foreign('trip_id');
+      
         Booking::create($formFields);
         
         return redirect('/')->with('message', 'Booking create successfully');

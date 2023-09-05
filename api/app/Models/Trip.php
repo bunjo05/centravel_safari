@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Booking;
 use Illuminate\Database\Eloquent\Model;
 use Cviebrock\EloquentSluggable\Sluggable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Trip extends Model
 {
@@ -61,7 +62,7 @@ class Trip extends Model
         return $this->hasMany(Image::class);
     }
 
-    public function booking() {
-        return $this->hasMany(Booking::class);
+    public function bookings() {
+        return $this->hasMany(Booking::class, 'trip_id', 'id');
     }
 }

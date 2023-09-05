@@ -58,8 +58,16 @@
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
-        
-            <div class="mb-6 w-full">
+
+        <div>
+            <select name="suitable" id="suitable">
+                @foreach($suitables as $suitable)
+                <option value="">{{$suitable->suitableName}}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+            {{-- <div class="mb-6 w-full">
                 <label
                     for="suitable"
                     class="inline-block text-lg mb-2"
@@ -75,7 +83,7 @@
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                 @enderror
             </div>
-        </div>
+        </div> --}}
 
             <div class="flex gap-5">
                 <div class="mb-6 w-full">
