@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('trip_id');
-            $table->foreign('trip_id')->references('id')->on('trips')->onDelete('cascade');
+            // $table->unsignedBigInteger('trip_id');
+            $table->string('trip_id');
             // $table->string('tripName');
 
             // $table->foreignId('id')->nullable();

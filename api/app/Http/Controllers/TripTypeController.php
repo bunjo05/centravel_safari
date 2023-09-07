@@ -8,6 +8,13 @@ use Illuminate\Validation\Rule;
 
 class TripTypeController extends Controller
 {
+
+    public function index() {
+        return view('tripType.index', [
+            'triptypes' => TripType::paginate(10)
+        ]);
+    }
+
     // Show Create Form
     public function create() {
       return view('tripType.create');  

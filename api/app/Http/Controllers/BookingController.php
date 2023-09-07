@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    public function store(Request $request){
+    public function store(Request $request, Trip $trip){
        $formFields = $request->validate([
             'name' => 'required',
             'phone' => 'required',
@@ -19,7 +19,8 @@ class BookingController extends Controller
             'children' => 'required',
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-            'paymentMode' => ''
+            'paymentMode' => '',
+            'trip_id' => request($trip->tripName)
         ]);
 
         // $formFields('trip_id');

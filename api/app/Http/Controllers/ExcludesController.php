@@ -10,7 +10,7 @@ class ExcludesController extends Controller
 {
     public function index() {
         return view('exclude.index', [
-            'excludes' => Excludes::paginate(6)
+            'excludes' => Excludes::paginate(10)
         ]);
     }
 

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Booking;
 use App\Models\Contact;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -48,9 +49,9 @@ class HomeController extends Controller
     }
 
     // Store Booking
-    public function store(Request $request) {
+    public function store(Request $request, Trip $trip) {
         $formFields = $request->validate([
-            // 'tripName' => 'required',
+            // 'tripName' => 'required',            
             'name' => 'required',
             'phone' => 'required',
             'email' => 'required',
@@ -62,8 +63,16 @@ class HomeController extends Controller
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
             // 'minPrice' => '',
             'paymentMode' => '',
-            'trips_id' => Booking::class, 'trip_id', 'id'
+            // 'trip_id' => 'Hello World'
+            // 'trip_id' => Trip::class, 'trip_id', 'id'
+            // 'trips_id' => Booking::class, 'trip_id', 'id'
+            
         ]);
+
+        // $formFields('trip_id') -> {'Hello World'};
+
+        dd($formFields);
+        // $formFields
 
         // $formFields('trip_id') -> foreign('trip_id');
       

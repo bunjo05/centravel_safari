@@ -20,7 +20,7 @@
           <thead class="bg-gray-800 text-white">
             <tr>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">ID</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">exclude Image</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Excludes</th>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Action</th>
                </tr>
           </thead>

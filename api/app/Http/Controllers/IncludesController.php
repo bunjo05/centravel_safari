@@ -8,6 +8,13 @@ use Illuminate\Validation\Rule;
 
 class IncludesController extends Controller
 {
+
+    public function index() {
+        return view('include.index', [
+            'includes' => Includes::paginate(10)
+        ]);
+    }
+
     public function create() {
         return view('include.create');
     }

@@ -10,7 +10,7 @@ class Booking extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'trip_id',
+        // 'trip_id',
         'name',
         'country',
         'phone',

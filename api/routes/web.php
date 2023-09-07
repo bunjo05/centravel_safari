@@ -66,6 +66,8 @@ Route::post('/contact', [HomeController::class, 'storeContact'])->name('contact'
 Route::get('/admin/trip-type/create', [TripTypeController::class, 'create'])->middleware('auth');
 // Store Trip Data
 Route::post('/admin/trip-type', [TripTypeController::class, 'store'])->middleware('auth');
+// Show All Trip Types Data
+Route::get('/admin/trip-type', [TripTypeController::class, 'index'])->middleware('auth');
 
 // Show Create Trip Type Form
 Route::get('/admin/suitable/create', [SuitableController::class, 'create'])->middleware('auth');
@@ -76,15 +78,17 @@ Route::post('/admin/suitable', [SuitableController::class, 'store'])->middleware
 // Show Create Trip Type Form
 Route::get('/admin/include/create', [IncludesController::class, 'create'])->middleware('auth');
 // Store Trip Data
-Route::post('/admin/include', [IncludesController::class, 'store'])->middleware('auth');
+Route::post('/admin/includes', [IncludesController::class, 'store'])->middleware('auth');
+// Show All Includes
+Route::get('/admin/includes', [IncludesController::class, 'index'])->middleware('auth');
 
 
 // Show Create Trip Type Form
-Route::get('/admin/exclude/create', [ExcludesController::class, 'create'])->middleware('auth');
+Route::get('/admin/excludes/create', [ExcludesController::class, 'create'])->middleware('auth');
 // Store Trip Data
 Route::post('/admin/exclude', [ExcludesController::class, 'store'])->middleware('auth');
 // All Excludes
-Route::get('/admin/exclude', [ExcludesController::class, 'index'])->middleware('auth');
+Route::get('/admin/excludes', [ExcludesController::class, 'index'])->middleware('auth');
 
 
 

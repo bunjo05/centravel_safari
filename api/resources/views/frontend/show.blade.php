@@ -80,7 +80,9 @@
        <hr/>
     
     <form method="POST" action="{{url('booking')}}" enctype="multipart/form-data">
+        
         @csrf
+
     <div class="flex flex-col gap-5 mt-[20px]">   
     
         <div class="w-full">
