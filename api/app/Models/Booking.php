@@ -10,7 +10,6 @@ class Booking extends Model
 {
     use HasFactory;
     protected $fillable = [
-        // 'trip_id',
         'name',
         'country',
         'phone',
@@ -23,6 +22,6 @@ class Booking extends Model
         'paymentMode'        
     ];
     public function trip() {
-        return $this->belongsTo(Trip::class, 'trips_id');
+        return $this->belongsTo(Trip::class, 'trip_id');
     }
 }

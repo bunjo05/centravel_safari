@@ -22,11 +22,11 @@
             <h1 class="text-[20px] uppercase w-[100px] font-bold">Centravel Safaris</h1>
         </div>
         <ul class="flex gap-[30px] items-center">
-            <li><a href="/">Home</a></li>            
-            <li>About Uganda</li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us">About Us</a></li>
             <li><a href="/trips">Destinations</a></li>
             <li>Travel FAQs</li>
-            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/about-uganda">About Uganda</a></li>
             {{-- <li>Hotel</li>
             <li>Volunteer</li>
             <li>Blog</li> --}}

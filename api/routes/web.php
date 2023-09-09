@@ -50,15 +50,19 @@ Route::get('/trips', [HomeController::class, 'index']);
 // Single Trip
 Route::get('/trips/{trip:slug}', [HomeController::class, 'show']);
 
-Route::post('/booking', [HomeController::class, 'store'])->name('booking');
+Route::post('/booking/{trip}', [HomeController::class, 'store'])->name('booking');
 
 Route::get('/booking', [HomeController::class, 'show']);
 
 // Contact Form Route
 Route::get('/contact', [HomeController::class, 'contactPage']);
 
+// About Uganda
+Route::get('/about-uganda', [HomeController::class, 'aboutUganda']);
+
 // Store contact form Data
 Route::post('/contact', [HomeController::class, 'storeContact'])->name('contact');
+
 
 
 

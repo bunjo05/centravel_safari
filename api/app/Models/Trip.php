@@ -63,6 +63,6 @@ class Trip extends Model
     }
 
     public function bookings() {
-        return $this->hasMany(Booking::class, 'trip_id', 'id');
+        return $this->hasMany(Booking::class);
     }
 }

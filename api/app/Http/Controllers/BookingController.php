@@ -20,7 +20,6 @@ class BookingController extends Controller
             'country' =>'required',
             'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
             'paymentMode' => '',
-            'trip_id' => request($trip->tripName)
         ]);
 
         // $formFields('trip_id');

@@ -48,37 +48,49 @@ class HomeController extends Controller
         ]);
     }
 
+    // Show About Uganda
+    public function aboutUganda(Request $request) {
+        return view('uganda.aboutUganda');
+    }
+
     // Store Booking
-    public function store(Request $request, Trip $trip) {
-        $formFields = $request->validate([
-            // 'tripName' => 'required',            
-            'name' => 'required',
-            'phone' => 'required',
-            'email' => 'required',
-            'date' => 'required',
-            'time' => 'required',
-            'travellerNumber' => 'required',
-            'children' => 'required',
-            'country' =>'required',
-            'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-            // 'minPrice' => '',
-            'paymentMode' => '',
-            // 'trip_id' => 'Hello World'
-            // 'trip_id' => Trip::class, 'trip_id', 'id'
-            // 'trips_id' => Booking::class, 'trip_id', 'id'
-            
-        ]);
+    public function store(Trip $trip) {
 
-        // $formFields('trip_id') -> {'Hello World'};
+        $booking = new Booking();
+        $booking->trip_id = $trip->id;
+        $booking->name = request()->name;
+        $booking->phone = request()->phone;
+        $booking->email = request()->email;
+        $booking->date = request()->date;
+        $booking->time = request()->time;
+        $booking->travellerNumber = request()->travellerNumber;
+        $booking->children = request()->children;
+        $booking->country = request()->country;
+        $booking->bookingStatus = request()->bookingStatus;
 
-        dd($formFields);
-        // $formFields
+        $booking->save();
 
-        // $formFields('trip_id') -> foreign('trip_id');
+
+        // $formFields = $request->validate([
+        //     // 'tripName' => 'required',            
+        //     'name' => 'required',
+        //     'phone' => 'required',
+        //     'email' => 'required',
+        //     'date' => 'required',
+        //     'time' => 'required',
+        //     'travellerNumber' => 'required',
+        //     'children' => 'required',
+        //     'country' =>'required',
+        //     'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
+           
+        //     'paymentMode' => '',
+
+        // ]);
+
       
-        Booking::create($formFields);
+        // Booking::create($formFields);
         
-        return redirect('/')->with('message', 'Booking create successfully');
+        return redirect('/')->with('message', 'Booking created successfully');
     }
 
     public function contactPage(Request $request) {

@@ -79,7 +79,7 @@
        </div>
        <hr/>
     
-    <form method="POST" action="{{url('booking')}}" enctype="multipart/form-data">
+    <form method="POST" action="{{url('booking', $trip->id)}}" enctype="multipart/form-data">
         
         @csrf
 
