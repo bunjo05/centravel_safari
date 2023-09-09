@@ -99,12 +99,12 @@
             <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="country" value="{{old('country')}}" type="text" placeholder="Country"/>
           </div>
 
-          <div class="w-full">
+          {{-- <div class="w-full">
             <label class="tracking-wide text-gray-700 mb-2" for="bookingStatus">
               Booking Status:
             </label>
             <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="bookingStatus" value="{{old('bookingStatus')}}" type="text" placeholder="Booking Status"/>
-          </div>
+          </div> --}}
 
         <div class="w-full">
        <label class="tracking-wide text-gray-700 mb-2" for="phone">Phone Number:</label>

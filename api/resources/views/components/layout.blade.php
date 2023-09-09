@@ -59,7 +59,7 @@
           <li>Excludes</li>
           </a>
 
-          <a href="/admin/suitable/create">
+          <a href="/admin/suitables">
             <li>Suitable</li>
             </a>
 

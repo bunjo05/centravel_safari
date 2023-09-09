@@ -75,6 +75,8 @@ Route::get('/admin/trip-type', [TripTypeController::class, 'index'])->middleware
 
 // Show Create Trip Type Form
 Route::get('/admin/suitable/create', [SuitableController::class, 'create'])->middleware('auth');
+
+Route::get('/admin/suitables', [SuitableController::class, 'index'])->middleware('auth');
 // Store Trip Data
 Route::post('/admin/suitable', [SuitableController::class, 'store'])->middleware('auth');
 

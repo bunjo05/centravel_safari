@@ -5,13 +5,13 @@
         <p class="mb-4">Booking for -- <span class="uppercase font-bold">{{$booking->name}}</span></p>
       </header>
   
-      <form method="POST" action="/bookings/{{$booking->id}}" enctype="multipart/form-data">
+      <form method="POST" action="/admin/bookings/{{$booking->id}}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="mb-6">
           <label for="tripName" class="inline-block text-lg mb-2">Trip Name</label>
           <input type="text" class="border border-gray-200 rounded p-2 w-full" name="tripName"
-            value="{{$booking->tripName}}" />
+            value="{{$booking->trip->tripName}}" />
   
           @error('tripName')
           <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -21,7 +21,7 @@
         <div class="mb-6">
           <label for="minDays" class="inline-block text-lg mb-2">Trip Duration</label>
           <input type="number" class="border border-gray-200 rounded p-2 w-full" name="minDays"
-          value="{{$booking->minDays}}" />
+          value="{{$booking->trip->minDays}}" />
   
           @error('minDays')
           <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -31,7 +31,7 @@
         <div class="mb-6">
           <label for="tripIncludes" class="inline-block text-lg mb-2">Trip Includes</label>
           <input type="text" class="border border-gray-200 rounded p-2 w-full" name="tripIncludes"
-           value="{{$booking->tripIncludes}}" />
+           value="{{$booking->trip->tripIncludes}}" />
   
           @error('tripIncludes')
           <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -42,7 +42,7 @@
           <label for="tripExcludes" class="inline-block text-lg mb-2">
            Trip Excludes
           </label>
-          <input type="text" class="border border-gray-200 rounded p-2 w-full" name="tripExcludes" value="{{$booking->tripExcludes}}" />
+          <input type="text" class="border border-gray-200 rounded p-2 w-full" name="tripExcludes" value="{{$booking->trip->tripExcludes}}" />
   
           @error('tripExcludes')
           <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -53,7 +53,7 @@
             <label for="soloPrice" class="inline-block text-lg mb-2">
              Solo Price
             </label>
-            <input type="number" class="border border-gray-200 rounded p-2 w-full" name="soloPrice" value="{{$booking->soloPrice}}" />
+            <input type="number" class="border border-gray-200 rounded p-2 w-full" name="soloPrice" value="{{$booking->trip->soloPrice}}" />
     
             @error('soloPrice')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>

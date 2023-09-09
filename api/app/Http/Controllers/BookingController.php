@@ -32,7 +32,7 @@ class BookingController extends Controller
     // Show Booking Page
     public function index() {
         return view('bookings.index', [
-            'bookings' => Booking::paginate(6)
+            'bookings' => Booking::paginate(5)
         ]);
     }
 
@@ -62,7 +62,7 @@ class BookingController extends Controller
             'paymentMode' => 'required'
         ]);
         $booking->update($formFields);
-        return redirect('/bookings')->with('message', 'Booking updated successfully!');
+        return redirect('/admin/bookings')->with('message', 'Booking updated successfully!');
     }
 
     // Delete Booking

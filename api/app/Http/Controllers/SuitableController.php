@@ -8,6 +8,13 @@ use Illuminate\Validation\Rule;
 
 class SuitableController extends Controller
 {
+
+    public function index() {
+        return view('suitable.index', [
+            'suitables' => Suitable::paginate(10)
+        ]);
+    }
+
     public function create() {
         return view('suitable.create');
     }
@@ -21,6 +28,6 @@ class SuitableController extends Controller
 
         Suitable::create($formFields);
 
-        return redirect('/admin/dashboard')->with('message', 'Suitable Item created Successfully');
+        return redirect('/admin/suitables')->with('message', 'Suitable Item created Successfully');
     }
 }

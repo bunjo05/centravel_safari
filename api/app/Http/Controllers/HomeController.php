@@ -66,7 +66,8 @@ class HomeController extends Controller
         $booking->travellerNumber = request()->travellerNumber;
         $booking->children = request()->children;
         $booking->country = request()->country;
-        $booking->bookingStatus = request()->bookingStatus;
+        $booking->bookingStatus = "Pending";
+        $booking->paymentMode = "Cash on Arrival";
 
         $booking->save();
 

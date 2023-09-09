@@ -39,6 +39,6 @@ class SpeciesController extends Controller
         $formFields['user_id'] = auth()->id();
 
         Specie::create($formFields);
-        return redirect('/species')->with('message', 'Specie created successfully');
+        return redirect('/admin/species')->with('message', 'Specie created successfully');
     }
 }

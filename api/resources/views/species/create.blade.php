@@ -1,7 +1,7 @@
 <x-layout>
 
     
-<form method="POST" action="/species" enctype="multipart/form-data" class="w-full px-[30px] py-[30px]">
+<form method="POST" action="/admin/species" enctype="multipart/form-data" class="w-full px-[30px] py-[30px]">
     @csrf
 
     <div class="flex flex-wrap -mx-3 mb-6">
@@ -72,7 +72,7 @@
 
     <div class="mb-6">
         <button
-            class="bg-laravel text-white rounded py-2 px-4 hover:bg-black"
+        class="bg-[#1C2434] text-white rounded py-2 px-4 hover:bg-black"
         >Add Specie</button>   
         <a href="/" class="text-black ml-4"> Back </a>
     </div>

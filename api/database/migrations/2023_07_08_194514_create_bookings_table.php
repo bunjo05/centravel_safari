@@ -26,7 +26,7 @@ return new class extends Migration
             $table->string('time');
             $table->integer('travellerNumber');
             $table->integer('children');
-             $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled']) -> default('Pending');
+             $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled'])->default('Pending');
             $table->enum('paymentMode', ['Cash on Arrival', 'Card Payment'])->nullable();
             
             

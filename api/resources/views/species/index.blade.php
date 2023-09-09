@@ -4,8 +4,8 @@
       <h2 class="text-[30px] font-bold mb-[15px]">Species </h2>
 
       <div>
-      <a href="/species/create">
-      <div class="flex align-end bg-laravel w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
+      <a href="/admin/species/create">
+        <div class="flex align-end bg-[#1C2434] w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
         <button>Add Specie</button>
       </div>
     </a>
@@ -36,10 +36,10 @@
               <td class="text-left py-3 px-4">{{$specie->animalCategory}}</td>
               <td class="text-left py-3 px-4">{{$specie->animalSubCategory}}</td>
               <td class="text-left py-3 px-4">
-                @if(strlen($specie->description) < 10)
+                @if(strlen($specie->description) < 100)
                 {{$specie->description}}</td>
                 @else
-                <h2>Text is longer than the text</h2>
+                <h2>Description is too long long to be displayed here.</h2>
                 @endunless
 
 

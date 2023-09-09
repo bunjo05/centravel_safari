@@ -35,20 +35,24 @@
         <tbody class="text-gray-700">
             <tr>
               <td class=" text-left py-3 px-4">{{$booking->id}}</td>
-              <td class="text-left py-3 px-4">{{$booking->tripName}}</td>
+              <td class="text-left py-3 px-4">  {{$booking->trip->tripName}}</td>
               <td class="text-left py-3 px-4">
                 <ul>
-                    <li>Adults: ({{$booking->travellerNumber}} * ${{$booking->soloPrice}})</li>
-                    <li>Children: ({{$booking->children}} * ${{$booking->minPrice}})</li>
+                    <li>Adults: ({{$booking->travellerNumber}} * ${{$booking->trip->minPrice}})</li>
+                @if ($booking->children <= 0)
+                    <li class="hidden">Children: ({{$booking->children}} * ${{$booking->trip->minPrice}})</li>
+                  @else
+                  <li>Children: ({{$booking->children}} * ${{$booking->trip->minPrice}})</li>
+                  @endunless
                 </ul>
             </td>
-            <td class="text-left py-3 px-4">{{$booking->minDays}}</td>
-            <td class="text-left py-3 px-4">${{$booking->soloPrice}}</td>
+            <td class="text-left py-3 px-4">{{$booking->trip->minDays}}</td>
+            <td class="text-left py-3 px-4">${{$booking->trip->minPrice}}</td>
 
             @if ($booking->children <= 0)
-            <td class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber}}</td>
+            <td class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber}}</td>
             @else
-            <td class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</td>
+            <td class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber + $booking->children * $booking->trip->minPrice}}</td>
             @endunless
           </tr>
           </tbody>       
@@ -68,18 +72,18 @@
               <div class="flex justify-between items-center">
                 <h2>Subtotal</h2>
                 @if ($booking->children <= 0)
-                <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber}}</p>
+                <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber}}</p>
                 @else
-                <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+                <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber + $booking->children * $booking->trip->minPrice}}</p>
                 @endunless              
               </div>
 
             <div class="flex justify-between items-center">
                 <h2>Tax (18%)</h2>
                 @if ($booking->children <= 0)
-              <p class="text-left py-3 px-4">${{$booking->soloPrice  * 0.05 * $booking->travellerNumber * 0.05}}</p>
+              <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber * 0.18}}</p>
               @else
-              <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber * 0.05 + $booking->children * $booking->minPrice  * 0.05}}</p>
+              <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber * 0.18 + $booking->children * $booking->trip->minPrice  * 0.18}}</p>
               @endunless 
             </div>
 
@@ -88,9 +92,9 @@
 
               <div class="font-bold">
               @if ($booking->children <= 0)
-              <p class="text-left py-3 px-4">${{$booking->soloPrice  * 0.05 * $booking->travellerNumber * 0.05 + $booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+              <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber * 0.18 + $booking->trip->minPrice * $booking->travellerNumber + $booking->children * $booking->trip->minPrice}}</p>
               @else
-              <p class="text-left py-3 px-4">${{$booking->soloPrice * $booking->travellerNumber * 0.05 + $booking->children * $booking->minPrice  * 0.05 + $booking->soloPrice * $booking->travellerNumber + $booking->children * $booking->minPrice}}</p>
+              <p class="text-left py-3 px-4">${{$booking->trip->minPrice * $booking->travellerNumber * 0.18 + $booking->children * $booking->trip->minPrice  * 0.18 + $booking->trip->minPrice * $booking->travellerNumber + $booking->children * $booking->trip->minPrice}}</p>
               @endunless 
             </div>
             </div>
@@ -122,7 +126,7 @@
           <p class="pt-[4px] font-bold">*****</p>
           @if($booking->date <= now()->toDateTimeString())
           <p class="uppercase font-bold">{{$booking->bookingStatus = "Completed"}}</p>
-          @else
+             @else
           <p class="uppercase font-bold">{{$booking->bookingStatus}}</p>
           @endunless
           <p class="pt-[4px] font-bold">*****</p>
