@@ -11,23 +11,37 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="//unpkg.com/alpinejs" defer></script>
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-</head>
 
-  {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
+</head>
 
   <title>Admin Dashboard || Centravel Safari</title>
 </head>
 
 <body>
-  <div class="flex fixed top-0 w-full justify-between px-[30px] py-[15px] bg-[#1C2434] text-[#fff]">
+  <div class="flex fixed top-0 w-full justify-between px-[30px] py-[10px] bg-[#1C2434] text-[#fff]">
     <div>
       <h2>Admin Dashboard</h2>
     </div>
+
+  <div class="flex gap-[40px]">
     <div>
       @auth
       Welcome back <span class="font-bold">{{auth()->user()->name}}</span>!
       @endauth
     </div>
+
+    
+      <div class="bg-[#fff] rounded-md hover:font-bold text-[#000] px-[15px] py-[5px]">
+        <form class="inline " method="POST" action="/logout">
+          @csrf
+        <button type="submit">
+        Logout
+      </button>
+    </form>
+  </div>
+
+</div>
+
   </div>
   <div class="mt-[60px] ml-[10px]">
   <div class="h-screen fixed w-[200px] text-[#fff] bg-[#1C2434] rounded-md px-[20px]">
@@ -63,26 +77,32 @@
             <li>Suitable</li>
             </a>
 
+            <a href="/admin/sites">
+              <li>Sites</li>
+              </a>
+
+            <a href="/admin/regions">
+              <li>Regions</li>
+              </a>
+
       <a href="/admin/contacts">
         <li>Contact</li>
       </a>
 
-      <a href="/admin/chats">
-        <li>Chat</li>
+      <a href="/admin/subscribe">
+        <li>Subscribe</li>
       </a>
+
+      {{-- <a href="/admin/chats">
+        <li>Chat</li>
+      </a> --}}
 
       <a href="/admin/users">
       <li>Users</li>
       </a>
 
      
-      <li>
-        <form class="inline" method="POST" action="/logout">
-          @csrf
-        <button type="submit">
-        Logout
-      </button>
-    </form></li>
+   
      
     </ul>
   </div>

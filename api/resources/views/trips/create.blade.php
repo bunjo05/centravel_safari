@@ -26,6 +26,8 @@
         </div>
     
         <div class="mb-6 w-full">
+
+            
             <label for="location" class="inline-block text-lg mb-2"
                 >Location</label
             >
@@ -44,46 +46,35 @@
     <div class="flex gap-5">
         <div class="mb-6 w-full">
             <label
-                for="rating"
-                class="inline-block text-lg mb-2"
-                >Trip Rating:</label
-            >
-            <input
-                type="text"
-                class="border border-gray-200 rounded p-2 w-full"
-                name="rating"
-                placeholder="Trip Rating" value="{{old('rating')}}"
-            />
-            @error('rating')
-            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-            @enderror
-        </div>
-
-        <div>
-            <select name="suitable" id="suitable">
-                @foreach($suitables as $suitable)
-                <option value="">{{$suitable->suitableName}}</option>
+                    for="region"
+                    class="inline-block text-lg mb-2"
+                    >Region:</label
+                >
+                <div>
+            <select class="border border-gray-200 rounded p-2 w-full" name="region" id="region">
+                @foreach($regions as $region)
+                <option value="{{$region->regionName}}">{{$region->regionName}}</option>
                 @endforeach
             </select>
         </div>
-    </div>
-            {{-- <div class="mb-6 w-full">
-                <label
+        </div>
+
+        <div class="mb-6 w-full">
+            <label
                     for="suitable"
                     class="inline-block text-lg mb-2"
                     >Suitable:</label
                 >
-                <input
-                    type="text"
-                    class="border border-gray-200 rounded p-2 w-full"
-                    name="suitable"
-                    placeholder="Family, Solo, Group, Couple" value="{{old('suitable')}}"
-                />
-                @error('suitable')
-                <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                @enderror
-            </div>
-        </div> --}}
+                <div>
+            <select class="border border-gray-200 rounded p-2 w-full selectpicker" data-live-search="true" name="suitable[]" multiple>
+                @foreach($suitables as $suitable)
+                    <option value="{{$suitable->suitableName}}">{{$suitable->suitableName}}</option>
+                @endforeach
+            </select>
+        </div>
+        </div>
+    </div>
+            
 
             <div class="flex gap-5">
                 <div class="mb-6 w-full">
@@ -92,12 +83,13 @@
                         class="inline-block text-lg mb-2"
                         >Trip Type:</label
                     >
-                    <input
-                        type="text"
-                        class="border border-gray-200 rounded p-2 w-full"
-                        name="type"
-                        placeholder="Safari, Waterfall, Hiking, Cultural, Religious Site" value="{{old('type')}}"
-                    />
+                    <select class="border border-gray-200 rounded p-2 w-full" name="type" id="type">
+                        @foreach($tripTypes as $triptype)
+                        <option value="{{$triptype->typeName}}">{{$triptype->typeName}}</option>
+                        @endforeach
+                    </select>
+
+                    
                     @error('type')
                     <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                     @enderror
@@ -107,12 +99,12 @@
             <label for="site" class="inline-block text-lg mb-2"
                 >Site</label
             >
-            <input
-                type="text"
-                class="border border-gray-200 rounded p-2 w-full"
-                placeholder="National Park, Reserve."
-                name="site" value="{{old('site')}}"
-            />
+
+            <select class="border border-gray-200 rounded p-2 w-full" name="site" id="site">
+                @foreach($sites as $site)
+                <option value="{{$site->siteName}}">{{$site->siteName}}</option>
+                @endforeach
+            </select>
             @error('site')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -177,12 +169,12 @@
             <label
                 for="minPrice"
                 class="inline-block text-lg mb-2"
-                >Minimum Price</label
+                >Child's Price</label
             >
             <input
                 type="number"
                 class="border border-gray-200 rounded p-2 w-full"
-                placeholder="Enter minimum Price"
+                placeholder="Enter Child's Price"
                 name="minPrice" value="{{old('minPrice')}}"
             />
             @error('minPrice')
@@ -213,7 +205,6 @@
         <div class="mb-6 w-full">
             <label
                 for="soloPrice"
-                class="inline-block text-lg mb-2"
                 >Solo Price</label
             >
             <input
@@ -235,12 +226,12 @@
                 class="inline-block text-lg mb-2"
                 >Species in this location (Comma Separated)</label
             >
-            <input
-                type="text"
-                class="border border-gray-200 rounded p-2 w-full"
-                placeholder="Enter Species in this location"
-                name="species" value="{{old('species')}}"
-            />
+
+            <select class="border border-gray-200 rounded p-2 w-full" name="species[]" multiple>
+                @foreach($species as $specie)
+                <option value="{{$specie->animalName}}">{{$specie->animalName}}</option>
+                @endforeach
+            </select>
             @error('species')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
@@ -259,13 +250,21 @@
         </div>
     </div>
     
+
+    <div class="flex gap-5">
         <div class="mb-6 w-full">
             <label
                 for="tripIncludes"
                 class="inline-block text-lg mb-2"
-                >Trip Fee includes (Comma Separated)</label>           
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripIncludes" placeholder="Enter Trip Fee includes" value="{{old('tripIncludes')}}">{{old('tripIncludes')}}</textarea>
-           @error('tripIncludes')
+                >Trip Fee includes (Comma Separated)</label>  
+                
+                <select class="border border-gray-200 rounded p-2 w-full selectpicker" data-live-search="true" name="tripIncludes[]" multiple>
+                    @foreach($includes as $include)
+                        <option value="{{$include->includesName}}">{{$include->includesName}}</option>
+                    @endforeach
+                </select>
+                
+          @error('tripIncludes')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
@@ -279,12 +278,19 @@
             >
                 Trip Excludes (Comma Separated)
             </label>
-            <textarea type="text" class="border border-gray-200 rounded p-2 w-full" name="tripExcludes" placeholder="Enter Trip Fee excludes" value="{{old('tripExcludes')}}">{{old('tripExcludes')}}</textarea>
-      
-            @error('tripExcludes')
+
+            <select class="border border-gray-200 rounded p-2 w-full selectpicker" data-live-search="true" name="tripExcludes[]" multiple>
+                @foreach($excludes as $exclude)
+                    <option value="{{$exclude->excludesName}}">{{$exclude->excludesName}}</option>
+                @endforeach
+            </select>
+             @error('tripExcludes')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
         </div>
+
+    </div>
+
     
         <div class="mb-6 w-full">
             <label

@@ -18,3 +18,7 @@
     background-repeat: no-repeat;
     background-image: url(/src/assets/volunteer.JPG);
 }
+
+.active {
+    background-color: blueviolet;
+}

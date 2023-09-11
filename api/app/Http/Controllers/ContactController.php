@@ -27,7 +27,7 @@ class ContactController extends Controller
     // Show Contact Page
     public function index() {
         return view('contacts.index', [
-            'contacts' => Contact::paginate(6)
+            'contacts' => Contact::paginate(10)
         ]);
     }
 

@@ -8,25 +8,24 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    public function store(Request $request, Trip $trip){
-       $formFields = $request->validate([
-            'name' => 'required',
-            'phone' => 'required',
-            'email' => 'required',
-            'date' => 'required',
-            'time' => 'required',
-            'travellerNumber' => 'required',
-            'children' => 'required',
-            'country' =>'required',
-            'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-            'paymentMode' => '',
-        ]);
+    public function store(Trip $trip) {
 
-        // $formFields('trip_id');
+        $booking = new Booking();
+        $booking->trip_id = $trip->id;
+        $booking->name = request()->name;
+        $booking->phone = request()->phone;
+        $booking->email = request()->email;
+        $booking->date = request()->date;
+        $booking->time = request()->time;
+        $booking->travellerNumber = request()->travellerNumber;
+        $booking->children = request()->children;
+        $booking->country = request()->country;
+        $booking->bookingStatus = "Pending";
+        $booking->paymentMode = "Cash on Arrival";
 
-        Booking::create($formFields);
-
-        return redirect('/')->with('message', 'Booking placed successfully.');
+        $booking->save();
+       
+        return redirect('/trips')->with('message', 'Booking made successfully');
     }
 
     // Show Booking Page

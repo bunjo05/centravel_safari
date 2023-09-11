@@ -23,10 +23,10 @@ class HomeController extends Controller
     }
 
     public function homePage() {
-        $westernTrip = Trip::where('location', '=', 'Western Uganda')->count();
-        $easternTrip = Trip::where('location', '=', 'Eastern Uganda')->count();
-        $northernTrip = Trip::where('location', '=', 'Northern Uganda')->count();
-        $centralTrip = Trip::where('location', '=', 'Central Uganda')->count();
+        $westernTrip = Trip::where('region', '=', 'Western Uganda')->count();
+        $easternTrip = Trip::where('region', '=', 'Eastern Uganda')->count();
+        $northernTrip = Trip::where('region', '=', 'Northern Uganda')->count();
+        $centralTrip = Trip::where('region', '=', 'Central Uganda')->count();
 
 
         return view('frontend.index', compact('westernTrip', 'easternTrip', 'northernTrip', 'centralTrip'));
@@ -70,27 +70,7 @@ class HomeController extends Controller
         $booking->paymentMode = "Cash on Arrival";
 
         $booking->save();
-
-
-        // $formFields = $request->validate([
-        //     // 'tripName' => 'required',            
-        //     'name' => 'required',
-        //     'phone' => 'required',
-        //     'email' => 'required',
-        //     'date' => 'required',
-        //     'time' => 'required',
-        //     'travellerNumber' => 'required',
-        //     'children' => 'required',
-        //     'country' =>'required',
-        //     'bookingStatus' => 'required|in:Pending,Confirmed,Completed,Canceled',
-           
-        //     'paymentMode' => '',
-
-        // ]);
-
-      
-        // Booking::create($formFields);
-        
+       
         return redirect('/')->with('message', 'Booking created successfully');
     }
 

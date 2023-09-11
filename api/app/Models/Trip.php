@@ -15,7 +15,7 @@ class Trip extends Model
     protected $fillable = [
     'tripName',
     'location', 
-    'rating',
+    'region',
     'site', 
     'suitable',
     'type',
@@ -37,6 +37,13 @@ class Trip extends Model
     'tripImage3',
     'shortDescription',
     'trending'];
+
+    public function setSuitableAttribut($value)
+
+    {
+        $this->attributes['suitable'] = json_encode($value);
+    }
+
 
     public function scopeFilter($query, array $fitlers) {
         if($fitlers['includes'] ?? false) {

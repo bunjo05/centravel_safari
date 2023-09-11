@@ -11,41 +11,37 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="//unpkg.com/alpinejs" defer></script>
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-  <title>Admin Dashboard || Centravel Safari</title>
+  
+  <title>Centravel Safari</title>
 </head>
 
 <body>
 
-    <div class="fixed top-0 z-10 w-full flex justify-between bg-[#814126] text-[#fff] px-[20px] py-[5px]">
-        <div class="flex gap-[10px] items-center">
+    <div class="fixed top-0 z-10 w-full md:flex justify-between bg-[#814126] text-[#fff] px-[20px] py-[5px]  ">
+        <div class="flex gap-[10px] justify-center items-center">
             <img class="w-[70px]" src="/images/centravel_logo.svg" alt="">
             <h1 class="text-[20px] uppercase w-[100px] font-bold">Centravel Safaris</h1>
         </div>
-        <ul class="flex gap-[30px] items-center">
-            <li><a href="/">Home</a></li>
+        <ul class="flex gap-[30px] justify-between py-[20px] items-center">
+            <li class="{{Request::is('/') ? 'active' : ""}}" ><a href="/">Home</a></li>
             <li><a href="/about-us">About Us</a></li>
             <li><a href="/trips">Destinations</a></li>
-            <li>Travel FAQs</li>
-            <li><a href="/about-uganda">About Uganda</a></li>
+            {{-- <li>Travel FAQs</li> --}}
+            {{-- <li><a href="/about-uganda">About Uganda</a></li> --}}
             {{-- <li>Hotel</li>
             <li>Volunteer</li>
             <li>Blog</li> --}}
             <li><a href="/contact"> Contact </a></li>
         </ul>
     </div>
- 
-  <div 
-  {{-- class="mt-[100px] px-[40px]" --}}
-  >
+  </div>
+  <div>
     {{$slot}}
   </div>
-</div>
-
-<x-flash-message />
 
   <x-flash-message />
   <footer class="mt-[20px] rounded-t-[20px] mx-[5px] shadow-[60px_0_35px_15px_rgba(0,0,0,0.3)]">
-    <div class="flex justify-between px-[40px] py-[50px]">
+    <div class="md:flex grid grid-auto-fit gap-[40px] justify-between px-[40px] py-[50px]">
       <div class="flex flex-col gap-[20px]">
         <div>
         <h2 class="uppercase text-[15px] font-bold pb-[20px]">Need help?</h2>

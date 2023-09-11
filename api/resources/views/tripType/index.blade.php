@@ -4,7 +4,7 @@
           <h2 class="text-[30px] font-bold mb-[15px]">Trip Types</h2>
     
           <div>
-          <a href="/admin/triptypes/create">
+          <a href="/admin/trip-type/create">
           <div class="flex align-end bg-[#1C2434] w-[150px] text-[#fff] justify-center text-center py-[5px] rounded-md">
             <button>Add New Trip Types</button>
           </div>

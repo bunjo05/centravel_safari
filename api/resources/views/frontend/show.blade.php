@@ -3,8 +3,8 @@
         <div class="grid grid-auto-fit gap-2">
             <img class="h-[300px] w-full object-cover" src="{{$trip->tripImage ? asset('storage/' . $trip->tripImage) : asset('/images/no-image.png')}}" alt="">
             <div class="flex flex-col gap-2">
-                <img class="h-[150px] w-full object-cover" src="{{$trip->tripImage ? asset('storage/' . $trip->tripImage) : asset('/images/no-image.png')}}" alt="">
-                <img class="h-[150px] w-full object-cover" src="{{$trip->tripImage ? asset('storage/' . $trip->tripImage) : asset('/images/no-image.png')}}" alt="">
+                <img class="md:h-[200px] h-[150px] w-full object-cover" src="{{$trip->tripImage2 ? asset('storage/' . $trip->tripImage2) : asset('/images/no-image.png')}}" alt="">
+                <img class="md:h-[200px] h-[150px] w-full object-cover" src="{{$trip->tripImage3 ? asset('storage/' . $trip->tripImage3) : asset('/images/no-image.png')}}" alt="">
             </div>
         </div>
     <section class="md:flex gap-5 mt-[20px]">
@@ -98,13 +98,6 @@
             </label>
             <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="country" value="{{old('country')}}" type="text" placeholder="Country"/>
           </div>
-
-          {{-- <div class="w-full">
-            <label class="tracking-wide text-gray-700 mb-2" for="bookingStatus">
-              Booking Status:
-            </label>
-            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-gray-500" name="bookingStatus" value="{{old('bookingStatus')}}" type="text" placeholder="Booking Status"/>
-          </div> --}}
 
         <div class="w-full">
        <label class="tracking-wide text-gray-700 mb-2" for="phone">Phone Number:</label>

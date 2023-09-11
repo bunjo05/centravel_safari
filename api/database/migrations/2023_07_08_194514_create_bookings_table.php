@@ -14,11 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::create('bookings', function (Blueprint $table) {
-            $table->id();
-            // $table->integer('trip_id')->constrained();
-             $table->string('country');
-             $table->foreignId('trip_id')->constrained()->onDelete('cascade');
-
+            $table->id();          
+            $table->foreignId('trip_id')->constrained()->onDelete('cascade');            
+            $table->string('country');
             $table->string('name');
             $table->string('phone');
             $table->string('email');
@@ -26,7 +24,7 @@ return new class extends Migration
             $table->string('time');
             $table->integer('travellerNumber');
             $table->integer('children');
-             $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled'])->default('Pending');
+            $table->enum('bookingStatus', ['Pending', 'Confirmed', 'Completed', 'Canceled'])->default('Pending');
             $table->enum('paymentMode', ['Cash on Arrival', 'Card Payment'])->nullable();
             
             

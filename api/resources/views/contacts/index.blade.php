@@ -15,7 +15,7 @@
                 <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Full Names</th>
                 <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Email</th>
                 <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Message</td>
-                  <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Status</td>
+                <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Status</td>
                 <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Action</td>
                  </tr>
             </thead>
@@ -33,10 +33,10 @@
 
               <td class="text-left py-3 px-4">
                 <ul class="flex gap-5">
-                  <a href="/contacts/{{$contact->id}}">
+                  <a href="/admin/contacts/{{$contact->id}}">
                     <li>View</li>
                     </a>
-                  <form method="POST" action="/contacts/{{$contact->id}}">
+                  <form method="POST" action="/admin/contacts/{{$contact->id}}">
                     @csrf
                     @method('DELETE')
                     <button class="text-red-500">Delete</button>
@@ -60,10 +60,10 @@
 
               <td class="text-left py-3 px-4">
                 <ul class="flex gap-5">
-                  <a href="/contacts/{{$contact->id}}">
+                  <a href="/admin/contacts/{{$contact->id}}">
                     <li>View</li>
                     </a>
-                  <form method="POST" action="/contacts/{{$contact->id}}">
+                  <form method="POST" action="/admin/contacts/{{$contact->id}}">
                     @csrf
                     @method('DELETE')
                     <button class="text-red-500">Delete</button>

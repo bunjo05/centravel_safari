@@ -4,13 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Excludes;
 use App\Models\Includes;
+use App\Models\Regions;
+use App\Models\Sites;
+use App\Models\Specie;
 use App\Models\Suitable;
 use App\Models\Trip;
 use App\Models\TripType;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
-use PhpParser\Node\Expr\Include_;
 
 class TripController extends Controller
 {
@@ -49,32 +51,27 @@ class TripController extends Controller
         $tripTypes = TripType::all();
         $includes = Includes::all();
         $excludes = Excludes::all();
-         return view('trips.create', compact('suitables', 'tripTypes', 'includes', 'excludes'));
+        $regions = Regions::all();
+        $sites = Sites::all();
+        $species = Specie::all();
+         return view('trips.create', compact('suitables', 'species' ,'regions', 'tripTypes', 'includes', 'excludes', 'sites'));
      }
  
      // Store Listing Data
      public function store(Request $request) {
 
-        // $suitable = 
-        
-        // $formFields ['suitable'] = Suitable::all();
-
          $formFields = $request->validate([
             'tripName' => ['required', Rule::unique('trips', 'tripName')],
             'location' => 'required', 
-            'rating'  => 'required', 
+            'region' => 'required',
             'site' => 'required', 
-            // 'suitable' => 'required',
             'type' => 'required',
             'minAge' => 'required', 
             'maxAge' => 'required', 
             'minPrice' => 'required',
             'couplePrice' => 'required',
             'soloPrice' => 'required', 
-            'species' => 'required', 
-            'tripAdvise' => 'required', 
-            'tripIncludes' => 'required', 
-            'tripExcludes' => 'required', 
+            'tripAdvise' => 'required',  
             'minDays' => 'required',
             'itinerary' => 'required', 
             'tripOverview' => 'required', 
@@ -85,7 +82,12 @@ class TripController extends Controller
             'shortDescription' => 'required',
             'trending' => 'required',
          ]);
- 
+
+        $formFields ['suitable'] = implode(',', $request->suitable);
+        $formFields ['tripIncludes'] = implode(',', $request->tripIncludes);
+        $formFields ['tripExcludes'] = implode(',', $request->tripExcludes);
+        $formFields ['species'] = implode(',', $request->species);
+       
          if($request->hasFile('tripImage')) {
             $formFields['tripImage'] = $request->file('tripImage')->store('tripImages','public');
           }
@@ -154,7 +156,7 @@ class TripController extends Controller
              Storage::disk('public')->delete($trip->tripImage);
          }
          $trip->delete();
-         return redirect('/trips')->with('message', 'Trip deleted successfully');
+         return redirect('/admin/trips')->with('message', 'Trip deleted successfully');
      } 
  }
  

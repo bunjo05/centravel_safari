@@ -8,6 +8,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExcludesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IncludesController;
+use App\Http\Controllers\RegionController;
+use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SpeciesController;
 use App\Http\Controllers\SubscribeController;
 use App\Http\Controllers\SuitableController;
@@ -50,9 +52,6 @@ Route::get('/trips', [HomeController::class, 'index']);
 // Single Trip
 Route::get('/trips/{trip:slug}', [HomeController::class, 'show']);
 
-Route::post('/booking/{trip}', [HomeController::class, 'store'])->name('booking');
-
-Route::get('/booking', [HomeController::class, 'show']);
 
 // Contact Form Route
 Route::get('/contact', [HomeController::class, 'contactPage']);
@@ -84,9 +83,16 @@ Route::post('/admin/suitable', [SuitableController::class, 'store'])->middleware
 // Show Create Trip Type Form
 Route::get('/admin/include/create', [IncludesController::class, 'create'])->middleware('auth');
 // Store Trip Data
-Route::post('/admin/includes', [IncludesController::class, 'store'])->middleware('auth');
+Route::post('/admin/include', [IncludesController::class, 'store'])->middleware('auth');
 // Show All Includes
 Route::get('/admin/includes', [IncludesController::class, 'index'])->middleware('auth');
+
+// Show Create Site Form
+Route::get('/admin/sites/create', [SiteController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/sites', [SiteController::class, 'store'])->middleware('auth');
+// Show All Includes
+Route::get('/admin/sites', [SiteController::class, 'index'])->middleware('auth');
 
 
 // Show Create Trip Type Form
@@ -97,11 +103,25 @@ Route::post('/admin/exclude', [ExcludesController::class, 'store'])->middleware(
 Route::get('/admin/excludes', [ExcludesController::class, 'index'])->middleware('auth');
 
 
+// Show Region Form
+Route::get('/admin/regions/create', [RegionController::class, 'create'])->middleware('auth');
+// Store Trip Data
+Route::post('/admin/region', [RegionController::class, 'store'])->middleware('auth');
+// All Excludes
+Route::get('/admin/regions', [RegionController::class, 'index'])->middleware('auth');
+
+Route::put('/admin/regions/{region}', [RegionController::class, 'update'])->middleware('auth');
+
+Route::get('/admin/regions/{region}/edit', [RegionController::class, 'edit'])->middleware('auth');
+
 
 
 // Subscribe
 Route::post('/subscribe', [SubscribeController::class, 'store'])->name('subscribe');
 
+Route::get('/admin/subscribe', [SubscribeController::class, 'index'])->middleware('auth');
+
+Route::delete('/admin/subscribe/{subscribe}', [SubscribeController::class, 'destroy'])->middleware('auth');
 
 // All Listings
 Route::get('/admin/trips', [TripController::class, 'index'])->middleware('auth');
@@ -143,17 +163,18 @@ Route::get('/admin/login', [UserController::class, 'login'])->name('login')->mid
 // Log In User
 Route::post('/admin/users/authenticate', [UserController::class, 'authenticate']);
 
-// Bookings Sections
-Route::get('/admin/bookings', [BookingController::class, 'index'])->middleware('auth');
 
-// Single Booking
+// ADMIN BOOKING ROUTES
+Route::get('/admin/bookings', [BookingController::class, 'index'])->middleware('auth');
 Route::get('/admin/bookings/{booking}', [BookingController::class, 'show'])->middleware('auth');
-// Delete Booking
 Route::delete('/admin/bookings/{booking}', [BookingController::class, 'destroy'])->middleware('auth');
-// Show Edit Form
 Route::get('/admin/bookings/{booking}/edit', [BookingController::class, 'edit'])->middleware('auth');
-// Update Booking
 Route::put('/admin/bookings/{booking}', [BookingController::class, 'update'])->middleware('auth');
+
+
+// CLIENT BOOKING ROUTES
+Route::post('/booking/{trip}', [BookingController::class, 'store'])->name('booking');
+Route::get('/booking', [BookingController::class, 'show']);
 
 
 // Messages Section

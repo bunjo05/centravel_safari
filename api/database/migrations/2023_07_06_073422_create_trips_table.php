@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('tripName');
             $table->string('slug')->unique();
             $table->string('location');
-            $table->string('rating', 5, 2);
+            $table->string('region');
             $table->string('site');
             $table->string('suitable');
             $table->string('type');

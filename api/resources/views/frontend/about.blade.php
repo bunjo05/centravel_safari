@@ -1,5 +1,5 @@
 <x-frontLayout>
-    <div class="mt-[100px]">
+    <div class="md:mt-[100px] mt-[100px] pt-[150px]">
         
         <div class="sampleBackground justify-center items-center flex text-[50px]">
           About Us
