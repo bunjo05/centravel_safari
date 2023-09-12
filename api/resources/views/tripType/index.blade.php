@@ -31,10 +31,10 @@
             <td class="text-left py-3 px-4">  <h2>{{$triptype->typeName}}</h2>
               <td class="text-left py-3 px-4">
               <ul class="flex gap-5">
-                <a href="/triptypes/{{$triptype->id}}/edit">
+                <a href="/admin/trip-type/{{$triptype->id}}/edit">
                   <li>Edit</li>
                 </a>
-                <form method="POST" action="/triptypes/{{$triptype->id}}">
+                <form method="POST" action="/admin/trip-type/{{$triptype->id}}">
                   @csrf
                   @method('DELETE')
                   <button class="text-red-500">Delete</button>

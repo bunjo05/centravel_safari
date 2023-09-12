@@ -28,6 +28,26 @@ class IncludesController extends Controller
 
         Includes::create($formFields);
 
-        return redirect('/admin/dashboard')->with('message', 'Include Item created Successfully');
+        return redirect('/admin/includes')->with('message', 'Include Item created Successfully');
     }
+
+    public function edit(Includes $includes) {
+        return view('include.edit', ['includes' => $includes]);
+    }
+
+    public function update (Request $request, Includes $includes) {
+        $formFields = $request->validate([
+            'includesName' => 'required',
+        ]);
+        
+        $includes->update($formFields);
+        
+        return redirect('/admin/includes')->with('message', 'Include updated successfully');
+    }
+
+    public function destroy(Includes $includes) {
+        $includes->delete();
+        return redirect('/admin/includes')->with('message', 'Include deleted successfully');
+    }
+
 }

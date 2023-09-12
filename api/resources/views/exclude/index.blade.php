@@ -34,7 +34,7 @@
                 <a href="/excludes/{{$exclude->id}}/edit">
                   <li>Edit</li>
                 </a>
-                <form method="POST" action="/excludes/{{$exclude->id}}">
+                <form method="POST" action="/admin/excludes/{{$exclude->id}}">
                   @csrf
                   @method('DELETE')
                   <button class="text-red-500">Delete</button>

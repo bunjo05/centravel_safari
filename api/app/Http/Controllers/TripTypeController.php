@@ -9,6 +9,10 @@ use Illuminate\Validation\Rule;
 class TripTypeController extends Controller
 {
 
+    public function edit (TripType $tripType) {
+        return view('tripType.edit', ['tripType' => $tripType]);
+    }
+
     public function index() {
         return view('tripType.index', [
             'triptypes' => TripType::paginate(10)
@@ -30,6 +34,11 @@ class TripTypeController extends Controller
         TripType::create($formFields);
         
         return redirect('/admin/dashboard')->with('message', 'Trip Type created Successfully');
+    }
+
+    public function destroy(TripType $tripType){
+        $tripType->delete();
+        return redirect('/admin/trip-type')->with('message', 'Trip Type deleted successfully');
     }
     
 }

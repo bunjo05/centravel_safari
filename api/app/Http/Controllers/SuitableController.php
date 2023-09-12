@@ -30,4 +30,9 @@ class SuitableController extends Controller
 
         return redirect('/admin/suitables')->with('message', 'Suitable Item created Successfully');
     }
+
+    public function destroy(Suitable $suitable) {
+        $suitable->delete();
+        return redirect('/admin/suitable')->with('message', 'Suitable Item deleted successfully');
+    }
 }

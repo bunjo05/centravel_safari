@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Specie;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 class SpeciesController extends Controller
 {
@@ -41,4 +42,33 @@ class SpeciesController extends Controller
         Specie::create($formFields);
         return redirect('/admin/species')->with('message', 'Specie created successfully');
     }
+
+    public function edit(Specie $specie) {
+        return view('species.edit', ['specie' => $specie]);
+    }
+
+    public function update(Request $request, Specie $specie){
+        $formFields = $request->validate([
+            'animalName' => 'required',
+            'animalCategory' => 'required',
+            'animalSubCategory' => 'required',
+            'description' => 'required'
+        ]);
+        if($request->hasFile('animalImage')){
+            $formFields['animalImage'] = $request->file('animalImage')->store('species', 'public');
+        }
+
+        $specie->update($formFields);
+
+        return redirect('/admin/species')->with('message', 'Specie updated successfully');
+    }
+
+    public function destroy(Specie $specie){
+        if($specie->animalImage && Storage::disk('public')->exists($specie->animalImage)) {
+            Storage::disk('public')->delete($specie->animalImage);
+        }
+        $specie->delete();
+        return redirect('/admin/species')->with('message', 'Specie deleted successfully');
+    }
+
 }

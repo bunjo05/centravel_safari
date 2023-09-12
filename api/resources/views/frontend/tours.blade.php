@@ -1,7 +1,7 @@
 <x-frontLayout>
 <div class="mt-[100px] px-[40px]">
    
-        <form action="" method="GET">
+        {{-- <form action="" method="GET">
             <div class="flex gap-5 items-center justify-between py-[20px] mb-[15px] rounded-lg px-[10px] border-b-2 ">
         <select class="w-full rounded-md px-[10px] py-[10px] shadow border text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="suitable" id="suitable">
             <option value="Family">Family</option>
@@ -25,7 +25,7 @@
          
         <button class="bg-[#1C776F] hover:bg-[#36BCA1] text-[#fff] py-[10px] px-[10px] rounded-md px-[40px]">Filter</button>
     </div>
-    </form>
+    </form> --}}
 
 
         @unless(count($trips) == 0)     

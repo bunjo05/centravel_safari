@@ -33,10 +33,10 @@
          
         <td class="text-left py-3 px-4">
           <ul class="flex gap-5">
-            <a href="/suitables/{{$suitable->id}}/edit">
+            <a href="/admin/suitables/{{$suitable->id}}/edit">
               <li>Edit</li>
             </a>
-            <form method="POST" action="/suitables/{{$suitable->id}}">
+            <form method="POST" action="/admin/suitables/{{$suitable->id}}">
               @csrf
               @method('DELETE')
               <button class="text-red-500">Delete</button>

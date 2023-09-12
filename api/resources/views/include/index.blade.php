@@ -24,17 +24,17 @@
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Action</th>
                </tr>
           </thead>
-          @foreach($includes as $exclude)
+          @foreach($includes as $include)
         <tbody class="text-gray-700">
           <tr>
-            <td class=" text-left py-3 px-4">{{$exclude->id}}</td>
-            <td class="text-left py-3 px-4">  <h2>{{$exclude->includesName}}</h2>
+            <td class=" text-left py-3 px-4">{{$include->id}}</td>
+            <td class="text-left py-3 px-4">  <h2>{{$include->includesName}}</h2>
               <td class="text-left py-3 px-4">
               <ul class="flex gap-5">
-                <a href="/includes/{{$exclude->id}}/edit">
+                <a href="/admin/includes/{{$include->id}}/edit">
                   <li>Edit</li>
                 </a>
-                <form method="POST" action="/includes/{{$exclude->id}}">
+                <form method="POST" action="/admin/includes/{{$include->id}}">
                   @csrf
                   @method('DELETE')
                   <button class="text-red-500">Delete</button>

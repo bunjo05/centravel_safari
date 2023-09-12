@@ -72,12 +72,22 @@ Route::post('/admin/trip-type', [TripTypeController::class, 'store'])->middlewar
 // Show All Trip Types Data
 Route::get('/admin/trip-type', [TripTypeController::class, 'index'])->middleware('auth');
 
+Route::put('/admin/trip-type/{trip-type}', [TripTypeController::class, 'update'])->middleware('auth');
+
+Route::get('/admin/trip-type/{tripType}/edit', [TripTypeController::class, 'edit'])->middleware('auth');
+
+Route::delete('/admin/trip-type/{tripType}', [TripTypeController::class, 'destroy'])->middleware('auth');
+
 // Show Create Trip Type Form
 Route::get('/admin/suitable/create', [SuitableController::class, 'create'])->middleware('auth');
 
 Route::get('/admin/suitables', [SuitableController::class, 'index'])->middleware('auth');
 // Store Trip Data
 Route::post('/admin/suitable', [SuitableController::class, 'store'])->middleware('auth');
+
+Route::get('/admin/suitables/{suitable}/edit', [SuitableController::class, 'edit'])->middleware('auth');
+
+Route::delete('/admin/suitables/{suitable}', [SuitableController::class, 'destroy'])->middleware('auth');
 
 
 // Show Create Trip Type Form
@@ -86,6 +96,13 @@ Route::get('/admin/include/create', [IncludesController::class, 'create'])->midd
 Route::post('/admin/include', [IncludesController::class, 'store'])->middleware('auth');
 // Show All Includes
 Route::get('/admin/includes', [IncludesController::class, 'index'])->middleware('auth');
+
+Route::put('/admin/includes/{includes}', [IncludesController::class, 'update'])->middleware('auth');
+
+Route::get('/admin/includes/{include}/edit', [IncludesController::class, 'edit'])->middleware('auth');
+
+Route::delete('/admin/includes/{include}', [IncludesController::class, 'destroy'])->middleware('auth');
+
 
 // Show Create Site Form
 Route::get('/admin/sites/create', [SiteController::class, 'create'])->middleware('auth');
@@ -101,6 +118,8 @@ Route::get('/admin/excludes/create', [ExcludesController::class, 'create'])->mid
 Route::post('/admin/exclude', [ExcludesController::class, 'store'])->middleware('auth');
 // All Excludes
 Route::get('/admin/excludes', [ExcludesController::class, 'index'])->middleware('auth');
+
+Route::delete('/admin/excludes/{exclude}', [ExcludesController::class, 'destroy'])->middleware('auth');
 
 
 // Show Region Form
@@ -218,3 +237,9 @@ Route::post('/admin/species', [SpeciesController::class, 'store'])->middleware('
 
 // Show Create Trip Form
 Route::get('/admin/species/create', [SpeciesController::class, 'create'])->middleware('auth');
+
+Route::put('/admin/species/{specie}', [SpeciesController::class, 'update'])->middleware('auth');
+
+Route::get('/admin/species/{specie}/edit', [SpeciesController::class, 'edit'])->middleware('auth');
+
+Route::delete('/admin/species/{specie}', [SpeciesController::class, 'destroy'])->middleware('auth');

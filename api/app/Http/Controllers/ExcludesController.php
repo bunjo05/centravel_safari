@@ -29,4 +29,9 @@ class ExcludesController extends Controller
 
         return redirect('/admin/dashboard')->with('message', 'Exclude Item created Successfully');
     }
+
+    public function destroy(Excludes $exclude){
+        $exclude->delete();
+        return redirect('/admin/excludes')->with('message', 'Exclude Item deleted successfully');
+    }
 }
