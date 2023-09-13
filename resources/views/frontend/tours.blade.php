@@ -1,4 +1,15 @@
 <x-frontLayout>
+
+@section('title')
+Destinations || {{config('app.name')}}
+@endsection
+@section('meta_description')
+Best memorable tour in Uganda.
+@endsection
+@section('meta_keyword')
+Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
+@endsection
+
 <div class="mt-[100px] px-[40px]">
    
         {{-- <form action="" method="GET">

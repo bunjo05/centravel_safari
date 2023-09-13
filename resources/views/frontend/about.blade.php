@@ -1,4 +1,16 @@
 <x-frontLayout>
+
+@section('title')
+About Us || {{config('app.name')}}
+@endsection
+@section('meta_description')
+Best memorable tour in Uganda.
+@endsection
+@section('meta_keyword')
+Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
+@endsection
+
+
     <div class="md:mt-[100px] mt-[100px] pt-[150px]">
         
         <div class="sampleBackground justify-center items-center flex text-[50px]">

@@ -12,7 +12,10 @@
   <script src="//unpkg.com/alpinejs" defer></script>
   <link href="{{ asset('css/app.css') }}" rel="stylesheet">
   
-  <title>Centravel Safari</title>
+  <title>@yield('title')</title>
+  <meta name="description" content="@yield('meta_description')">
+  <meta name="keywords" content="@yield('meta_keyword')">
+  <meta name="author" content="Centravel Safaris">
 </head>
 
 <body>
