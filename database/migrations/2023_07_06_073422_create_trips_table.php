@@ -31,10 +31,10 @@ return new class extends Migration
             $table->string('tripAdvise');
             $table->string('tripIncludes');
             $table->string('tripExcludes');
-            $table->string('itinerary');
-            $table->string('tripOverview');
+            $table->text('itinerary');
+            $table->text('tripOverview');
             $table->text('description');
-            $table->string('shortDescription');
+            $table->text('shortDescription');
             $table->string('tripImage');
             $table->string('tripImage2');
             $table->string('tripImage3');
