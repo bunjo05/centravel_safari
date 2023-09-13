@@ -20,13 +20,15 @@
 
 <body>
 
-    <div class="fixed top-0 z-10 w-full md:flex justify-between bg-[#814126] text-[#fff] px-[20px] py-[5px]  ">
+    <div class="fixed top-0 z-10 w-full md:flex justify-between bg-[#814126] text-[#fff] px-[20px] py-[5px] z-20">
         <div class="flex gap-[10px] justify-center items-center">
+          <a class="flex items-center" href="/">
             <img class="w-[70px]" src="/images/centravel_logo.svg" alt="">
             <h1 class="text-[20px] uppercase w-[100px] font-bold">Centravel Safaris</h1>
-        </div>
+          </a>
+          </div>
         <ul class="flex gap-[30px] justify-between py-[20px] items-center">
-            <li class="{{Request::is('/') ? 'active' : ""}}" ><a href="/">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/about-us">About Us</a></li>
             <li><a href="/trips">Destinations</a></li>
             {{-- <li>Travel FAQs</li> --}}
