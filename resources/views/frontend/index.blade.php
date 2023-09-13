@@ -162,7 +162,7 @@ Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
     <h2 class="text-[30px] font-bold">Regions</h2>
     <div class="grid grid-auto-fit gap-5 justify-evenly text-[#fff]">
         <div class="">
-            <img class="h-[200px] w-full object-cover" src="/images/screen.png" alt="">
+            <img class="h-[200px] w-full object-cover" src="/images/nile.jpg" alt="">
             <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Eastern Uganda</h2>
             <p>({{$easternTrip}})</p>
@@ -170,7 +170,7 @@ Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
         </div>
 
         <div>
-            <img class="h-[200px] w-full object-cover" src="/images/screen.png" alt="">
+            <img class="h-[200px] w-full object-cover" src="/images/homeImage.jpg" alt="">
             <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Western Uganda</h2>
             <p>({{$westernTrip}})</p>
@@ -178,7 +178,7 @@ Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
         </div>
 
         <div>
-            <img class="h-[200px] w-full object-cover" src="/images/screen.png" alt="">
+            <img class="h-[200px] w-full object-cover" src="/images/giraffe.jpg" alt="">
             <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Northern Uganda</h2>
             <p>({{$northernTrip}})</p>
@@ -186,7 +186,7 @@ Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda
         </div>
 
         <div>
-            <img class="h-[200px] w-full object-cover" src="/images/screen.png" alt="">
+            <img class="h-[200px] w-full object-cover" src="/images/central.png" alt="">
             <div class="bg-[#1C776F] gap-5 py-[5px] px-[10px] flex justify-between rounded-b-lg">         
             <h2>Central Uganda</h2>
             <p>({{$centralTrip}})</p>
