@@ -27,18 +27,18 @@ class HomeController extends Controller
         $easternTrip = Trip::where('region', '=', 'Eastern Uganda')->count();
         $northernTrip = Trip::where('region', '=', 'Northern Uganda')->count();
         $centralTrip = Trip::where('region', '=', 'Central Uganda')->count();
-
-
         return view('frontend.index', compact('westernTrip', 'easternTrip', 'northernTrip', 'centralTrip'));
     }
 
     public function TripCount() {
        
-        $totalTrips = Trip::count();    
-        $totalUsers = User::count();
-        $westernTrip = Trip::where('location', '=', 'Western Uganda')->count();
+        // $totalTrips = Trip::count();    
+        // $totalUsers = User::count();
+        // $westernTrip = Trip::where('location', '=', 'Western Uganda')->count();
 
-        return view('frontend.index', compact('westernTrip'));
+        return view('frontend.index', [
+            'trips' => Trip::latest()->filter(request(['region']))->paginate(10)
+        ]);
      }
 
     // Show Single Trip

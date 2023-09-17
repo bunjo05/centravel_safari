@@ -39,15 +39,13 @@ class Trip extends Model
     'trending'];
 
     public function setSuitableAttribut($value)
-
     {
         $this->attributes['suitable'] = json_encode($value);
     }
 
-
     public function scopeFilter($query, array $fitlers) {
-        if($fitlers['includes'] ?? false) {
-            $query->where('tripIncludes', 'like', '%' . request('includes') . '%');
+        if($fitlers['region'] ?? false) {
+            $query->where('region', 'like', '%' . request('region') . '%');
         }
     }
 

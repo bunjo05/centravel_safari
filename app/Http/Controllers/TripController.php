@@ -19,7 +19,7 @@ class TripController extends Controller
       // Show all listings
       public function index() {        
         return view('trips.index', [
-             'trips' => Trip::paginate(10)
+             'trips' => Trip::paginate(10)->filter(request(['region']))
          ]);
      }
 

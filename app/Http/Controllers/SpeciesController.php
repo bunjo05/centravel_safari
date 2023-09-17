@@ -12,7 +12,7 @@ class SpeciesController extends Controller
     // Show all Species
     public function index() {
         return view('species.index', [
-            'species' => Specie::paginate(6)
+            'species' => Specie::paginate(10)
         ]);
     }
 
