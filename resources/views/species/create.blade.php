@@ -1,6 +1,4 @@
-<x-layout>
-
-    
+<x-layout>    
 <form method="POST" action="/admin/species" enctype="multipart/form-data" class="w-full px-[30px] py-[30px]">
     @csrf
 
