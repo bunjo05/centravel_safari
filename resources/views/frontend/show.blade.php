@@ -5,7 +5,7 @@
 @endsection
 
 @section('meta_title')
-Animal species in Uganda :: {{config('app.name')}}
+What to know about {{$trip->tripName}} :: {{config('app.name')}}
 @endsection
 
 @section('meta_description')
