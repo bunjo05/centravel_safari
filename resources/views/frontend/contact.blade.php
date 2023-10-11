@@ -3,6 +3,11 @@
 @section('title')
 Contact Us || {{config('app.name')}}
 @endsection
+
+@section('meta_title')
+Cheapest safari in Uganda :: {{config('app.name')}}
+@endsection
+
 @section('meta_description')
 Best memorable tour in Uganda.
 @endsection

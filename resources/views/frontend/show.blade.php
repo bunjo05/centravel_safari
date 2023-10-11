@@ -1,14 +1,19 @@
 <x-frontLayout>
 
-    @section('title')
-    {{$trip->tripName}} || {{config('app.name')}}
-    @endsection
-    @section('meta_description')
-    Best memorable tour in Uganda.
-    @endsection
-    @section('meta_keyword')
-    Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda, {{$trip->tripName}}
-    @endsection
+@section('title')
+{{$trip->tripName}} || {{config('app.name')}}
+@endsection
+
+@section('meta_title')
+Animal species in Uganda :: {{config('app.name')}}
+@endsection
+
+@section('meta_description')
+Best memorable tour in Uganda.
+@endsection
+@section('meta_keyword')
+Pearl of Africa, Tour in Uganda, Best bird watching, About Uganda, {{$trip->tripName}}
+@endsection
     
         <section class="mt-[100px]  px-[40px]">
             <div class="grid grid-auto-fit gap-2">

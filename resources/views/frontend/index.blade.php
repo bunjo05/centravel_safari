@@ -3,6 +3,9 @@
 @section('title')
 Home || {{config('app.name')}}
 @endsection
+@section('meta_title')
+Best affordable safari in Uganda :: {{config('app.name')}}
+@endsection
 @section('meta_description')
 Best memorable tour in Uganda.
 @endsection

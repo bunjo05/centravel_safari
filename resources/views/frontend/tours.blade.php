@@ -3,6 +3,11 @@
 @section('title')
 Destinations || {{config('app.name')}}
 @endsection
+
+@section('meta_title')
+Cheapest Tour in Uganda :: {{config('app.name')}}
+@endsection
+
 @section('meta_description')
 Best memorable tour in Uganda.
 @endsection

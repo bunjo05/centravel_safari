@@ -3,6 +3,9 @@
 @section('title')
 About Us || {{config('app.name')}}
 @endsection
+@section('meta_title')
+Planning your safari to Uganda :: {{config('app.name')}}
+@endsection
 @section('meta_description')
 Best memorable tour in Uganda.
 @endsection
